@@ -113,9 +113,15 @@ for (const [locale, M] of [["de", D], ["en", E]]) {
       expect(b).toContain(P.rktNieMerkmal);
       expect(b).toContain(P.rktStabilitaet);
     });
-    it("gerendert in Qualitätszeit und Auflösung (Paar-Räume)", () => {
-      expect(moment).toContain(b);
+    // LK-3: In der Qualitätszeit trägt der Kompass die Stabilisierung («ohne
+    // Boden: Halt geben») und das Persönlichkeits-Verbot («Strategie, kein
+    // Wesenszug»); die Reaktionstypen stehen dort nicht mehr, in der Auflösung
+    // unverändert. Die Eskalationsstufen der Qualitätszeit bleiben.
+    it("gerendert in der Auflösung; in der Qualitätszeit ersetzt durch den Kompass (LK-3)", () => {
       expect(aufloesung).toContain(b);
+      expect(moment).not.toContain(b);
+      expect(moment).toContain(M.bausteine.kompass);
+      expect(M.bausteine.kompass).toMatch(/Strategie, kein Wesenszug|a strategy, not a trait/);
     });
     it("NICHT in Auftragsklärung und Reflexionsraum (dort gilt die eigene Not-Logik)", () => {
       expect(klaerung).not.toContain(b);

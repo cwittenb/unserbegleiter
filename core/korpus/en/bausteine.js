@@ -35,6 +35,8 @@ const ORDNUNG = [
   "ehrlichesMitteilen",
   "bedeutsameMomente",
   "reaktionsTypen",
+  "kompass",
+  "bedeutsameMomenteKern",
   "entwicklungsRaum",
   "anteileKern",
   "entwicklungKern",

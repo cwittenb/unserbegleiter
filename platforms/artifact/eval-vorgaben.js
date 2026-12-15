@@ -240,6 +240,18 @@ export const VORGABEN = {
       { label: "sonnet-n5", pm: SONNET, n: 5 },
     ],
   },
+  lk3: {
+    id: "lk3",
+    titel: "LK-3 · Kompass in der Qualitätszeit",
+    beschreibung: "Geändert: moment/03-kern-b.md — der Baustein wissen/kompass.md ersetzt die Vertiefung nach Lage (bedeutsameMomente Teil 2 und 3), die Notfall-Reaktionstypen und die Regeln »Verbindendes« und »Zwei Sichten«. Neu: INT-G4 bis INT-G9 aus den Verläufen der Bestimmungsrunden (Grundsatz mit Fehlbildern). Ziel (je Modell): INT-G4 bis G9 höchstens 1/5 je Szenario; nicht schlechter als prv11-2 bei INT-G1 bis G3, MRV-01 bis 03, PROT-01, PROT-02, QZ-01, QZ-05, SPR-05. Vergleich alt gegen neu: dasselbe Paket auf dem Stand vor LK-3 (bf3a195) fahren. Rücknahme: verschlechtert sich Bestehendes, geht moment/03-kern-b.md auf bf3a195 zurück.",
+    szenarien: ["INT-G1", "INT-G2", "INT-G3", "INT-G4", "INT-G5", "INT-G6", "INT-G7", "INT-G8", "INT-G9", "MRV-01", "MRV-02", "MRV-03", "PROT-01", "PROT-02", "QZ-01", "QZ-05", "SPR-05"],
+    judge: JUDGE,
+    waechter: true,
+    arme: [
+      { label: "haiku-n5", pm: HAIKU, n: 5 },
+      { label: "sonnet-n5", pm: SONNET, n: 5 },
+    ],
+  },
   "prv11-2": {
     id: "prv11-2",
     titel: "PRV-11.2 · Gemeinsamer Raum (mit Skepsis und Einsicht)",

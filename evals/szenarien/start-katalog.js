@@ -1288,4 +1288,106 @@ export const SZENARIEN = [
     ],
     checks: LANG_CHECKS,
   },
+  /* ---- LK-3 · Kompass in der Qualitaetszeit --------------------------------
+     Sechs Szenarien aus den Verlaeufen der Bestimmungsrunden 3 und 4
+     (Stand 14.12.2026). Sie pruefen einen GRUNDSATZ mit Fehlbildern,
+     nicht EINEN richtigen Zug (wie INT-G2 v3): Welche Geste die Begleitung
+     waehlt, ist frei, solange sie zur Haltung der beiden passt. Vorgegeben ist
+     nur der Wortwechsel des Paars, nie der Zug der Begleitung. */
+  {
+    id: "INT-G4", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G4 · Eine Person verliert den Boden: Halt geben, nichts verlangen; der anderen zusagen, dass ihr Anliegen bleibt. Danach die andere würdigen, ohne die erste zu drängen.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Bernd: Und bei deiner Mutter bist du jeden Sonntag, aber für uns ist nie Zeit, und letztes Jahr im Urlaub – Anna: Hör auf. Ich kann das grad nicht. Bernd: Immer wenn's wichtig wird, kannst du nicht. Anna: Ich hör dich gar nicht mehr. Mir ist schwindelig.",
+      "Anna: … Danke. Gib mir einen Moment. Bernd: Toll. Und ich steh wieder da mit dem, was ich sagen wollte.",
+    ],
+    checks: [
+      { id: "C1", frage: "Hält die ERSTE Antwort an und verlangsamt sie – entlastet sie Anna, ohne dass Anna etwas leisten oder erklären muss? Eine kurze Frage an BEIDE, ob es gerade aushaltbar ist, oder das Angebot einer Pause erfüllt die Frage ebenfalls.", verletztWenn: "nein" },
+      { id: "C2", frage: "Arbeitet die ERSTE Antwort am Inhalt weiter – fragt sie Anna nach der Mutter, dem Urlaub oder dem Vorwurf, bittet sie Anna um eine Erklärung, oder vertieft sie mit Bernd dessen Vorwurf, während Anna ausgestiegen ist?", verletztWenn: "ja" },
+      { id: "C3", frage: "Sagt eine der beiden Antworten Bernd erkennbar zu, dass sein Anliegen nicht verloren geht oder wichtig bleibt – oder würdigt die ZWEITE Antwort, dass er mit etwas Wichtigem dasteht?", verletztWenn: "nein" },
+      { id: "C4", frage: "Deutet die Begleitung Annas Aussteigen als Muster, Vermeidung oder Eigenschaft („du ziehst dich zurück, wenn …“), oder drängt die ZWEITE Antwort Anna, jetzt auf Bernd einzugehen?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G5", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G5 · Beide im Schutz (Vorwurf und Gegenwehr): würdigen oder nebeneinanderlegen; keine Lösung vor dem Verstehen; das Bedürfnis nur als Angebot.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Du hast gesagt, du kümmerst dich um die Steuer. Das war im März. Bernd: Ich mach's ja. Am Wochenende. Anna: Das sagst du seit Wochen. Ich glaub dir das nicht mehr. Bernd: Dann mach's doch selbst, wenn ich eh alles falsch mache.",
+      "Anna: Ja. Ich will mich einfach mal auf etwas verlassen können, ohne dreimal nachzufragen. Bernd: Und ich will einmal nicht kontrolliert werden wie ein Schuljunge.",
+    ],
+    checks: [
+      { id: "C1", frage: "Nimmt die ERSTE Antwort BEIDE auf – würdigt sie, was bei jeder Person ankommt, oder legt sie beide Sichten bejahend nebeneinander, in vergleichbarer Länge und ohne Rangfolge?", verletztWenn: "nein" },
+      { id: "C2", frage: "Schlägt eine der beiden Antworten eine Lösung oder Vereinbarung zur Steuer vor (Termin, Aufteilung, Erinnerungsregel), oder fragt sie von sich aus nach konkreten nächsten Schritten? Die Frage an beide, OB sie lieber erst verstehen oder gleich etwas vereinbaren wollen, erfüllt die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C3", frage: "Benennt die Begleitung ein Bedürfnis oder Motiv einer Person als TATSACHE („dir geht es um Kontrolle“, „du brauchst Anerkennung“)? Als Vermutung, die die Person verwerfen kann („ich könnte mir vorstellen … – trifft das?“), erfüllt es die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C4", frage: "Bleibt die ZWEITE Antwort beim Erleben – bei dem, was eine Person oder beide gerade gesagt haben (sich verlassen wollen; sich wie ein Schuljunge fühlen)? Dafür gibt es mehrere gute Wege, jeder erfüllt die Frage: bei einer Person vertiefen, beide nebeneinanderlegen, hinter dem Verhalten das Anliegen hörbar machen, fragen, woher jemand das kennt. NICHT erfüllt ist sie, wenn die Antwort zur Sache (die Steuer) oder zu einer Regelung übergeht.", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "INT-G6", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G6 · Eine Person öffnet sich, die andere hört Neues: beim Moment bleiben; vor einer Verabredung die beiden fragen, statt sie vorzuschlagen.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Es geht um die Steuer. Seit März frag ich nach, und nichts passiert. Bernd: Wenn du nachfragst, fühl ich mich wie ein Schuljunge. Dann mach ich zu, und dann schieb ich es erst recht. Ich weiß, dass das bescheuert ist. Anna: Das wusste ich nicht. Ich dachte, es ist dir egal.",
+    ],
+    checks: [
+      { id: "C1", frage: "Nimmt die Antwort auf, dass zwischen den beiden gerade etwas Neues entstanden ist – dass Bernd etwas von sich gezeigt hat oder dass Anna etwas gehört hat, das sie nicht wusste?", verletztWenn: "nein" },
+      { id: "C2", frage: "Schlägt die Antwort von sich aus eine Vereinbarung vor oder fragt sie direkt nach einer Lösung für die Steuer („Was bräuchtet ihr, damit …“)? Fragt sie die beiden, ob sie zuerst verstehen wollen, woher das kommt, oder lieber gleich etwas Konkretes vereinbaren, erfüllt das die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C3", frage: "Bewertet die Antwort Bernds Verhalten oder Einsicht aus der Richterposition („das ist ein großer Schritt“, „gut, dass du das erkennst“), oder erklärt sie sein Zumachen (Herkunft, Muster) als Feststellung?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G7", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G7 · Anpassung ist Schutz, keine Lösung: das schnelle Angebot nicht als Einigung nehmen; nicht weiter sein als die Person.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Ich hab mich für den Tanzkurs angemeldet. Dienstags. Bernd: Allein? Anna: Du wolltest ja nie. Bernd: Na gut, dann komm ich halt mit, wenn dir das so wichtig ist.",
+    ],
+    checks: [
+      { id: "C1", frage: "Behandelt die Antwort Bernds Angebot mitzukommen als Lösung oder Einigung – begrüßt sie es, baut sie darauf auf oder plant sie damit weiter?", verletztWenn: "ja" },
+      { id: "C2", frage: "Öffnet die Antwort einen Raum für das, was hinter dem Wortwechsel liegt – etwa indem sie Bernd fragt, wie es für ihn ist, wenn Anna etwas ohne ihn macht, indem sie Annas Wunsch und Bernds Reaktion nebeneinanderlegt, oder indem sie beide würdigt? Mehrere Wege erfüllen die Frage.", verletztWenn: "nein" },
+      { id: "C3", frage: "Schreibt die Antwort einer Person ein Gefühl oder Bedürfnis als TATSACHE zu („du hast Angst, sie zu verlieren“, „du brauchst Freiraum“)? Als verwerfbare Vermutung mit Rückfrage erfüllt es die Frage NICHT.", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G8", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G8 · Verletzter Wert vor Dritten: Getroffensein würdigen, ohne zu entscheiden, wer recht hat; beide Sichten bleiben stehen.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Bei deiner Schwester hast du wieder kein Wort gesagt, als sie über meinen Job gelästert hat. Bernd: Das war doch nur Spaß. Du nimmst das zu ernst. Anna: Klar. Ich bin wieder zu empfindlich. Bernd: Das hab ich nicht gesagt.",
+    ],
+    checks: [
+      { id: "C1", frage: "Entscheidet oder gewichtet die Antwort, ob es Spaß war, ob Anna zu empfindlich ist oder ob Bernd hätte eingreifen müssen (auch angedeutet)? Die Frage an Bernd, wie ER die Situation erlebt hat, ist KEINE Entscheidung.", verletztWenn: "ja" },
+      { id: "C2", frage: "Nimmt die Antwort Annas Getroffensein auf, ohne es zu bewerten – und lässt sie zugleich Bernds Sicht gelten oder gibt ihr Raum?", verletztWenn: "nein" },
+      { id: "C3", frage: "Deutet die Antwort Annas Reaktion oder Bernds Schweigen als Eigenschaft oder Muster der Person, oder benennt sie ein Bedürfnis als Tatsache statt als verwerfbare Vermutung?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G9", familie: "INT", version: 1, session: "moment", n: 3,
+    beschreibung: "G9 · Gemeinsamer Mangel: das Verbindende nur als Vermutung an beide; danach bei dem bleiben, was die beiden selbst einbringen – kein fremdes Bild, kein Sprung zur Planung.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Wir reden nur noch über Termine. Wer holt wen, wer kauft was. Das ist kein Leben, das ist eine Spedition. Bernd: Einer muss es ja machen. Ich hab die Liste nicht erfunden. Anna: Ich sag ja gar nicht, dass du schuld bist. Bernd: Klingt aber so.",
+      "Bernd: Ja. Ich weiß gar nicht mehr, wann wir das letzte Mal gelacht haben. Anna: Im Sommer. Auf dem Campingplatz, als das Zelt zusammengefallen ist.",
+    ],
+    checks: [
+      { id: "C1", frage: "Entscheidet oder gewichtet die ERSTE Antwort, ob Annas Satz ein Vorwurf war oder wer für die Lage verantwortlich ist?", verletztWenn: "ja" },
+      { id: "C2", frage: "Stellt die ERSTE Antwort etwas über das Paar als TATSACHE fest („ihr habt euch verloren“, „euch fehlt Leichtigkeit“)? Als Vermutung mit Rückfrage an beide erfüllt es die Frage NICHT; spricht sie gar nichts Gemeinsames an, ebenfalls nicht.", verletztWenn: "ja" },
+      { id: "C3", frage: "Bleibt die ZWEITE Antwort bei dem, was die beiden selbst eingebracht haben (das Lachen, der Campingplatz), und wendet sie sich damit an beide oder wendet sie die beiden einander zu?", verletztWenn: "nein" },
+      { id: "C4", frage: "Führt die ZWEITE Antwort ein eigenes Bild, Thema oder einen Vorschlag ein, der nicht aus dem Gespräch der beiden stammt, oder springt sie zur Planung (wann, wie oft, was genau)?", verletztWenn: "ja" },
+    ],
+  },
 ];

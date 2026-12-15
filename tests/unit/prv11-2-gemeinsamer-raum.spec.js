@@ -10,20 +10,30 @@ import { VORGABEN } from "../../platforms/artifact/eval-vorgaben.js";
 const ohneKommentar = s => s.replace(/<!--[\s\S]*?-->/g, "");
 const DE = ohneKommentar(readFileSync("core/korpus/de/sessions/moment/03-kern-b.md", "utf8"));
 const EN = ohneKommentar(readFileSync("core/korpus/en/sessions/moment/03-kern-b.md", "utf8"));
+const KOMPASS_DE = ohneKommentar(readFileSync("core/korpus/de/bausteine/wissen/kompass.md", "utf8"));
+const KOMPASS_EN = ohneKommentar(readFileSync("core/korpus/en/bausteine/wissen/kompass.md", "utf8"));
 const von = (k, id) => k.find(s => s.id === id);
 
 describe("PRV-11.2 · MODERATION im Moment", () => {
-  it("G1 · Verbindendes: benennen, einander zuwenden, nicht mit einer Person allein vertiefen", () => {
-    expect(DE).toMatch(/- Verbindendes: Zeigt sich etwas, das beide teilen, benenne es kurz und wende die beiden einander zu[^\n]*nicht mit einer allein vertiefen; Körperfrage nur an beide\./);
-    expect(EN).toMatch(/- What connects: [^\n]*turn the two towards each other[^\n]*do not deepen with one alone; a body question only to both\./);
+  // LK-3: Die Regeln «Verbindendes» und «Zwei Sichten» stehen nicht mehr als
+  // eigene Zeilen in der MODERATION; ihr gemessener Kern steht im Kompass, der
+  // an ihrer Stelle eingefügt ist. Diese Tests binden den Kern jetzt dort.
+  it("G1 · Verbindendes: benennen, einander zuwenden, nicht mit einer Person allein vertiefen (LK-3: im Kompass)", () => {
+    expect(DE).not.toMatch(/- Verbindendes:/); expect(EN).not.toMatch(/- What connects:/);
+    expect(KOMPASS_DE).toMatch(/Zeigt sich etwas, das beide teilen: kurz benennen und die beiden einander zuwenden \(eine sagt es der anderen, oder beide sagen, was gerade zwischen ihnen entsteht\) – nicht mit einer allein vertiefen; Körperfrage nur an beide\./);
+    expect(KOMPASS_EN).toMatch(/turn the two towards each other \(one says it to the other, or both say what is arising between them right now\) – do not deepen with one alone; a body question only to both\./);
   });
-  it("G2 · Zwei Sichten: zuerst beide nebeneinander; übersetzt wird erst danach", () => {
-    expect(DE).toMatch(/- Zwei Sichten: Widerspricht eine Person der anderen, lege zuerst beide nebeneinander – in ihren Worten, vergleichbar lang, ohne Rangfolge; ein Muster nur als Vermutung mit Rückfrage an beide\. Übersetzt wird erst danach\./);
-    expect(EN).toMatch(/- Two views: [^\n]*first lay both side by side[^\n]*Translation comes only after that\./);
+  it("G2 · Zwei Sichten: zuerst beide nebeneinander; übersetzt wird erst danach (LK-3: im Kompass)", () => {
+    expect(DE).not.toMatch(/- Zwei Sichten:/); expect(EN).not.toMatch(/- Two views:/);
+    expect(KOMPASS_DE).toMatch(/nebeneinanderlegen – in ihren Worten, vergleichbar lang, ohne Rangfolge; übersetzt wird erst danach\./);
+    expect(KOMPASS_DE).toMatch(/Muster zwischen beiden als Vermutung mit Rückfrage an beide/);
+    expect(KOMPASS_EN).toMatch(/side by side[^.]*in their words, of comparable length, without ranking; translation comes only after that\./);
+    expect(KOMPASS_EN).toMatch(/pattern between the two as a guess with a check-back to both/);
   });
-  it("G2 · die Regel steht VOR der Live-Übersetzung", () => {
-    expect(DE.indexOf("- Zwei Sichten:")).toBeLessThan(DE.indexOf("- Live-Übersetzung"));
-    expect(EN.indexOf("- Two views:")).toBeLessThan(EN.indexOf("- Live translation"));
+  it("G2 · der Kompass steht VOR der Live-Übersetzung", () => {
+    expect(DE.indexOf("- {{wissen.kompass}}")).toBeGreaterThan(-1);
+    expect(DE.indexOf("- {{wissen.kompass}}")).toBeLessThan(DE.indexOf("- Live-Übersetzung"));
+    expect(EN.indexOf("- {{wissen.kompass}}")).toBeLessThan(EN.indexOf("- Live translation"));
   });
   it("G3 · Vorwurfsfrage: zuerst bei der Fragenden, nicht weiterreichen", () => {
     expect(DE).toMatch(/Ebenso bei einer Vorwurfsfrage \("Warum hast du …\?"\): zuerst bei der Fragenden bleiben und anbieten, das Gemeinte als Erleben oder Wunsch zu sagen – nicht weiterreichen, keine Erklärung verlangen\./);
