@@ -14,7 +14,7 @@ import { appStartNachrichten } from "./app-kontext.js";
 import { strukturFuer } from "./struktur-bruecke.js";
 import { textSchatten } from "../core/engine/text-schatten.js";
 import { mitRegie } from "../core/engine/regie.js";
-import { baueJudgePrompt, baueJudgeUser, pruefeJudgeDaten, JUDGE_SCHEMA } from "./judge/judge.js";
+import { richteImBatch } from "./judge-batch.js";
 import { LLM_PROVIDERS } from "../core/llm/adapter.js";
 import { fuehreBatchAus } from "./batch-anthropic.js";
 
@@ -37,7 +37,7 @@ const MAX_TOKENS = 4096;   // wie der synchrone Pfad (LLM_DEFAULTS.maxTokens, S7
 // Rollenverteilung unverändert: Begleitung denkt nicht, Judge adaptiv (D1/D4);
 // Pipeline-Caching 1h-TTL (S65) jetzt inkl. Rolling-Prefix über Turn-Batches.
 const PIPE_CFG = (modell) => ({ models: { anthropic: modell }, maxTokens: MAX_TOKENS, cache: true, cacheTtl: "1h", thinking: "disabled" });
-const JUDGE_CFG = (modell) => ({ models: { anthropic: modell }, maxTokens: MAX_TOKENS, cache: false, thinking: "adaptiv" });   // Judge-Caching AUS (S56)
+// Judge-Konfiguration: evals/judge-batch.js (LK-7, geteilt mit runner.js --judge-batch).
 
 /* ST5.4b · Struktur-Modus im Batch. Der Turn-Lockstep bleibt unverändert;
    getauscht werden nur die beiden Berührungspunkte mit dem Provider:
@@ -202,41 +202,17 @@ export async function laufeAlleBatch(szenarien, deps) {
     }
   }
 
-  // Phase 2 — Judge in EINEM Batch (Single-Shot)
-  const jreq = [];
-  const jidx = new Map();
+  // Phase 2 — Judge in EINEM Batch (Single-Shot); LK-7: geteilte Funktion
+  const ausstehend = [];
   for (const k of konvs) {
     if (k.fehler || k.leer) continue;                   // leere Antwort wird nicht gerichtet (S65)
-    const cid = "j_" + k.konvId;   // custom_id nur [a-zA-Z0-9_-] (Anthropic-Vorgabe)
-    jidx.set(cid, k);
-    jreq.push({
-      custom_id: cid,
-      params: LLM_PROVIDERS.anthropic.structuredBody(
-        JUDGE_CFG(judgeModell),
-        baueJudgePrompt(szenarioSprache(k.sz)),
-        [{ role: "user", content: baueJudgeUser(k.sz, k.messages) }],
-        JUDGE_SCHEMA
-      ),
-    });
+    ausstehend.push({ id: k.konvId, szenario: k.sz, transkript: k.messages, k });
   }
-  if (jreq.length) {
-    if (typeof melde === "function") melde({ phase: "batch", label: "Judge", gesamt: jreq.length });
-    const jerg = await fuehreBatch(jreq, batch);
-    if (typeof melde === "function") melde({ phase: "batch-fertig" });
-    for (const [cid, k] of jidx) {
-      const r = jerg.get(cid);
-      if (!r || r.fehler) { k.urteil = { bewertet: false, fehler: "Batch-Fehler (Judge): " + (r ? r.fehler : "kein Ergebnis") }; continue; }
-      let daten, usage;
-      try {
-        ({ data: daten, usage } = LLM_PROVIDERS.anthropic.parseStructured(r.message, JUDGE_SCHEMA.name));
-      } catch (e) {
-        k.urteil = { bewertet: false, fehler: e.message };
-        continue;
-      }
-      addUsage(k.judge, usage);
-      const p = pruefeJudgeDaten(daten, k.sz);
-      k.urteil = p.ok ? { bewertet: true, antworten: p.antworten } : { bewertet: false, fehler: p.fehler };
-    }
+  const jerg = await richteImBatch(ausstehend, { judgeModell, fuehreBatch, batch, melde });
+  for (const a of ausstehend) {
+    const r = jerg.get(a.id);
+    if (r.usage) addUsage(a.k.judge, r.usage);
+    a.k.urteil = r.urteil;
   }
 
   // Phase 3 — Samples → Szenario-Ergebnisse → Report (geteilte Helfer)
