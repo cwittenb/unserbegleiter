@@ -12,7 +12,7 @@ Nach LK-3/LK-4 trägt der Kompass bei Sonnet (Seite: 5 von 61 Proben mit Fehlbil
 |---|---|
 | `scripts/modellvergleich.js` | `--paket <id>` nimmt die Szenarienliste eines Eval-Pakets aus `platforms/artifact/eval-vorgaben.js`; `--waechter` (automatisch bei Paketen mit `waechter: true`) und `--ordner <name>` werden an den Runner durchgereicht; die Ergebnisdateien werden im Unterordner gesucht. Unbekanntes Paket und unzulässiger Ordnername brechen mit Exit 2 ab. |
 | `evals/runner.js` | `--ordner <name>`: Ergebnisdatei nach `evals/ergebnisse/<name>/` (nur Buchstaben, Ziffern, `-`, `_`). |
-| `evals/modellvergleich.json` | Lauf **E** `mistral-large-4-0` (Nachfolger von Large 3 / Medium 3.5; `mistral-large-latest` zeigt inzwischen darauf), Lauf **F** `mistral-small-2603` (Preisbrecher, Gegenstück zu Haiku). Beide Denkaufwand `low`, Deckel 16384 wie D (S147). |
+| `evals/modellvergleich.json` | Lauf **E** `mistral-large-4-0` (Nachfolger von Large 3 / Medium 3.5; `mistral-large-latest` zeigt inzwischen darauf), Lauf **F** `mistral-small-2603` (Preisbrecher, Gegenstück zu Haiku). E Denkaufwand `low`, F `none` (Small 4 kennt nur none | high; `low` gab im Lauf vom 16.12. HTTP 400), Deckel 16384 wie D (S147). |
 | `evals/preise.json` | `mistral-small-2603` (0,15 / 0,60 $). |
 | `tests/unit/lk5-modellvergleich-paket.spec.js` | Trockenlauf mit Paket, Durchreichung, Abbrüche, Läufe E/F. |
 | `tests/unit/bv1-blindvergleich.spec.js` | Nebenwirkung: `scripts/blindvergleich.js` nimmt ohne `--nur` alle Läufe der Konfiguration, also jetzt sechs (144 Antworten, 180 Paare). Der BV-1-Umfang bleibt mit `--nur A,B,C,D` erreichbar; der Test prüft beides. |

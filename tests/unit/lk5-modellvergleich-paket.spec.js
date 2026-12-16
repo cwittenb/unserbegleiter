@@ -40,9 +40,9 @@ describe("LK-5 · --paket im Trockenlauf", () => {
 
 describe("LK-5 · Läufe E und F in evals/modellvergleich.json", () => {
   const E = KONFIG.laeufe.find(l => l.kennung === "E"), F = KONFIG.laeufe.find(l => l.kennung === "F");
-  it("E = Mistral Large 4, F = Mistral Small 4, beide über Mistral mit kleinstem Denkaufwand und Deckel", () => {
+  it("E = Mistral Large 4 (low), F = Mistral Small 4 (none), beide über Mistral mit kleinstem Denkaufwand und Deckel", () => {
     expect(E).toMatchObject({ provider: "mistral", modell: "mistral-large-4-0", denkaufwand: "low", maxTokens: 16384 });
-    expect(F).toMatchObject({ provider: "mistral", modell: "mistral-small-2603", denkaufwand: "low", maxTokens: 16384 });
+    expect(F).toMatchObject({ provider: "mistral", modell: "mistral-small-2603", denkaufwand: "none", maxTokens: 16384 });   // Small 4 kennt nur none | high
   });
   it("beide haben Preise und keinen -latest-Alias", () => {
     for (const l of [E, F]) { expect(PREISE[l.modell], l.modell).toBeTruthy(); expect(l.modell).not.toMatch(/-latest$/); }

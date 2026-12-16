@@ -52,10 +52,10 @@
     },
     {
       "kennung": "F",
-      "was": "LK-5 · Mistral Small 4 (Preisbrecher der EU-Seite, 6,5B aktiv) — Gegenstück zu Haiku; Hauptfrage: trägt es den Kompass überhaupt?",
+      "was": "LK-5 · Mistral Small 4 (Preisbrecher der EU-Seite, 6,5B aktiv) — Gegenstück zu Haiku; Hauptfrage: trägt es den Kompass überhaupt? Kennt nur Denkaufwand none | high (Lauf 16.12.: low → HTTP 400).",
       "provider": "mistral",
       "modell": "mistral-small-2603",
-      "denkaufwand": "low",
+      "denkaufwand": "none",
       "maxTokens": 16384,
       "drossel": true
     }
