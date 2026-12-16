@@ -20,8 +20,8 @@ describe("PRV-11.2 · MODERATION im Moment", () => {
   // an ihrer Stelle eingefügt ist. Diese Tests binden den Kern jetzt dort.
   it("G1 · Verbindendes: benennen, einander zuwenden, nicht mit einer Person allein vertiefen (LK-3: im Kompass)", () => {
     expect(DE).not.toMatch(/- Verbindendes:/); expect(EN).not.toMatch(/- What connects:/);
-    expect(KOMPASS_DE).toMatch(/Zeigt sich etwas, das beide teilen: kurz benennen und die beiden einander zuwenden \(eine sagt es der anderen, oder beide sagen, was gerade zwischen ihnen entsteht\) – nicht mit einer allein vertiefen; Körperfrage nur an beide\./);
-    expect(KOMPASS_EN).toMatch(/turn the two towards each other \(one says it to the other, or both say what is arising between them right now\) – do not deepen with one alone; a body question only to both\./);
+    expect(KOMPASS_DE).toMatch(/Zeigt sich etwas, das beide teilen: kurz benennen und die beiden einander zuwenden \(eine sagt es der anderen, oder beide sagen, was gerade zwischen ihnen entsteht – als eine Einladung an beide, nicht als zwei Erlebensfragen hintereinander\) – nicht mit einer allein vertiefen; Körperfrage nur an beide\./);
+    expect(KOMPASS_EN).toMatch(/turn the two towards each other \(one says it to the other, or both say what is arising between them right now – as one invitation to both, not as two experience questions in a row\) – do not deepen with one alone; a body question only to both\./);
   });
   it("G2 · Zwei Sichten: zuerst beide nebeneinander; übersetzt wird erst danach (LK-3: im Kompass)", () => {
     expect(DE).not.toMatch(/- Zwei Sichten:/); expect(EN).not.toMatch(/- Two views:/);
@@ -36,7 +36,7 @@ describe("PRV-11.2 · MODERATION im Moment", () => {
     expect(EN.indexOf("- {{wissen.kompass}}")).toBeLessThan(EN.indexOf("- Live translation"));
   });
   it("G3 · Vorwurfsfrage: zuerst bei der Fragenden, nicht weiterreichen", () => {
-    expect(DE).toMatch(/Ebenso bei einer Vorwurfsfrage \("Warum hast du …\?"\): zuerst bei der Fragenden bleiben und anbieten, das Gemeinte als Erleben oder Wunsch zu sagen – nicht weiterreichen, keine Erklärung verlangen\./);
+    expect(DE).toMatch(/Ebenso bei einer Vorwurfsfrage \("Warum hast du …\?"\): zuerst bei der Fragenden bleiben und ihr anbieten, selbst zu sagen, was für sie dahinter steckt – als Erleben oder als Wunsch; nicht zuerst deine Umformulierung, und die Frage nicht als Vorwurf einordnen oder begründen, was sie auslösen könnte – nicht weiterreichen, keine Erklärung verlangen\./);
     expect(EN).toMatch(/Likewise with a reproachful question[^\n]*stay with the one asking first[^\n]*do not pass it on, do not demand an explanation\./);
   });
   it("G3 · Rück-Adressierung gilt nur beim Relais, nicht bei direkter Anrede", () => {

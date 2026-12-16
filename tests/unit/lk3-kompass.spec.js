@@ -23,6 +23,8 @@ const faelle = [
     vorsicht: /ein erster offener Satz macht noch keine offene Person/, stufen: "Stufe 3 strukturierte Pause",
     fehlbilder: "Fehlbilder:",
     f4: [/eher eine Stille im Gespräch als eine Unterbrechung/, /Zwiegespräch nur angekündigt/, /lass beide wählen, ob sie einen Schritt weitergehen/, /dabei bewenden lassen/, /Wie viel du spiegelst, bestimmt die Lage/, /spiegelst du nicht noch einmal/],
+    g3: [/ihr anbieten, selbst zu sagen, was für sie dahinter steckt/, /nicht zuerst deine Umformulierung/, /nicht als Vorwurf einordnen/],
+    f5: [/als eine Einladung an beide, nicht als zwei Erlebensfragen hintereinander/, /auch nicht das Bedürfnis oder der Wunsch, den du aus ihren Worten liest, in einer Zusammenfassung/, /Die Markierung gilt für jeden Satz, nicht nur für den letzten/],
     nbKein: /Kein Marker ist die Verletzlichkeits-Unsicherheit[\s\S]*etwas falsch zu machen/, nbAngebot: /mit mir vorzusortieren/, nbAlt: "dafür ist dein eigener geschützter Raum da",
     pause: "5 Minuten, dann entscheiden wir", pauseAlt: "20 Minuten", stille: "zuerst eine Stille im Gespräch",
     teil2: "(2) ", dosierung: "DOSIERUNG", lagebild: "VERTIEFUNG NACH LAGE", ebene: "BEZIEHUNGSEBENE", name: "KOMPASS",
@@ -37,6 +39,8 @@ const faelle = [
     vorsicht: /one open sentence does not yet make an open person/, stufen: "Stage 3 structured break",
     fehlbilder: "Pitfalls:",
     f4: [/rather a silence within the conversation than an interruption/, /dialogue between them only announced/, /let both choose whether to go one step further/, /leave it there/, /How much you mirror, the situation decides/, /you do not mirror again/],
+    g3: [/offer them to say themselves what lies behind it for them/, /not your rephrasing first/, /do not label the question as a reproach/],
+    f5: [/as one invitation to both, not as two experience questions in a row/, /not the need or wish you read from their words either, in a summary/, /the marking holds for every sentence, not only the last one/],
     nbKein: /Not a marker is the vulnerability unease[\s\S]*fear of getting it wrong/, nbAngebot: /sort it out with me first/, nbAlt: "your own protected space is there for this",
     pause: "5 minutes, then we decide", pauseAlt: "20 minutes", stille: "first a silence within the conversation",
     teil2: "(2) ", dosierung: "DOSAGE", lagebild: "DEEPENING BY SITUATION", ebene: "RELATIONSHIP LEVEL", name: "COMPASS",
@@ -59,6 +63,9 @@ for (const [sprache, B, P, T] of faelle) {
     it("Grundsatz mit Fehlbildern statt Wenn-dann-Regel", () => expect(k).toContain(T.fehlbilder));
     it("Fassung 4 (Blindlesen 15.12.): Stille vor Unterbrechung, Zwiegespräch angekündigt, Wahl nach etwas Gemeinsamem, Abschluss als Wahl, Spiegeln nach Lage", () => {
       for (const r of T.f4) expect(k).toMatch(r);
+    });
+    it("Fassung 5 (LK-4, 16.12.): Zuwendung als eine Einladung an beide, Markierung auch für gelesene Bedürfnisse in Zusammenfassungen", () => {
+      for (const r of T.f5) expect(k).toMatch(r);
     });
     it("keine zitierfähige Beispielfrage, keine Anführung (Echo, s. PRV-11.1)", () => {
       expect(k).not.toMatch(/\?/);
@@ -96,6 +103,9 @@ for (const [sprache, B, P, T] of faelle) {
     it("Eskalationsstufen und Krisen-Vorrang bleiben in der Qualitätszeit", () => {
       expect(moment).toContain(T.stufen);
       expect(moment).toContain(B.krisenVorrangGemeinsam("x").slice(0, 30));
+    });
+    it("Fassung 5 (LK-4): bei einer Vorwurfsfrage sagt die Fragende es selbst, nicht zuerst die Umformulierung, kein Vorwurfs-Etikett", () => {
+      for (const r of T.g3) expect(moment).toMatch(r);
     });
     it("Fassung 4: in der Qualitätszeit Stille vor der strukturierten Pause, Pause 5 statt 20 Minuten", () => {
       expect(moment).toContain(T.stille);
