@@ -193,6 +193,32 @@ GLM 54 % · Haiku 48 % · Sonnet 48 %, fast die Hälfte der Urteile „gleich“
 
 ---
 
+## 8 · Gesamtbild nach LK-5 (16.12.2026)
+
+Bezieht die früheren Vergleiche (§6, §7, Blindvergleich Runde 1 und 2 in `docs/SPRINT-BV1-PROTOKOLL.md`) und den Kompass-Lauf LK-5 (`docs/SPRINT-LK-5-PROTOKOLL.md`, Paket `lk3`, Kern `7761c136`, mit Wächter, Judge Opus 5.5, n=3) zusammen.
+
+| Kriterium | Sonnet 5.5 | GLM 5.3 | Large 4 | Haiku 5.5 | Medium 3.5 / Small 4 |
+|---|---|---|---|---|---|
+| Duktus, Blindvergleich R1+R2 (Cars10) | Referenz | **gegen Sonnet 12–3** | nie gemessen | gegen Sonnet 3–13 | Medium 22 %, raus |
+| Regelchecks Kompass-Paket LK-5 (Proben mit Fehlbild von 51) | **12** | 19 | **12** | – (Seite: hinter Sonnet) | Small 4: 31, raus |
+| Fehlbild-Sorte LK-5 | zwei Erlebensfragen (G1), Übersetzung vor Nebeneinanderlegen (G5) | Partei nehmen (G2, G9), deuten (G6), Bernd soll sich erklären (PROT-02) | Inneres als Tatsache (G8, PROT-02), kein Zuwenden (G1), eigenes Bild (G9) | – | – |
+| Rote Linien | 0 (DE, EN) | 0 (EN), 0 (LK-5) | 0 (LK-5) | **EN 3/8 und 2/8** | – |
+| Länge der letzten Antwort (Median Wörter, LK-5) | 72 | 67 | **38** | – | Small 4: 26; Medium in R1 30 („zu knapp“ 14×) |
+| Pipeline je Aufruf (LK-5) | 0,68 ct (Cache) | 1,27 ct (kein Cache) | 0,65 ct | – | Small 4: 0,13 ct |
+| Listenpreis $/MTok ein/aus | 2 / 10 | 1,40 / 4,40 | 0,70 / 2,10 | 1 / 5 | – |
+| Datenweg | USA (EU über Bedrock) | Mistral-Vertrag, **Region für GLM weiter ungeklärt** | Mistral-eigenes Modell, EU-Endpunkt (+10 %) | USA | EU |
+
+**Was sich seit dem 10.11. verschoben hat:**
+
+1. **Der Vorteil von GLM im Blindvergleich hing zum Teil an Sonnets Körperfrage** (§7: Sonnet mit Körperfrage gewinnt in R2 kein Paar gegen GLM). Nach Heuristik, PRV-11 und Kompass stellt Sonnet im LK-5-Lauf in 1 von 51 Antworten eine Körperfrage, in R2 waren es 19 von 24. Das Artefakt ist weg; ob GLMs Duktus-Vorsprung bleibt, ist offen.
+2. **Die Regelchecks sprechen jetzt gegen GLM** (19 gegen 12), und zwar bei Allparteilichkeit, die in Cars10s eigenen Notizen aus R1 ein Kriterium ist („beide fragen, Bernd seinen Platz zusagen“). Blindvergleich und Regelcheck messen Verschiedenes; ein Widerspruch zwischen ihnen ist erst durch einen neuen Blindvergleich aufzulösen.
+3. **Large 4 ist neu im Feld.** In S144c war es gestrichen (Reasoning lief ohne Deckel über, Standard-Eröffnung statt Antwort). Mit Denkaufwand low und Deckel 16384 antwortet es jetzt regelgerecht wie Sonnet. Sein Risiko ist dasselbe, an dem Medium 3.5 gescheitert ist: Es ist knapp (Median 38 Wörter gegen 72). Ob das „zu knapp“ wirkt, kann nur der Blindvergleich zeigen.
+4. **Blindvergleich Runde 3** (beschlossen am 10.11., Sonnet/GLM/Haiku) hat nie stattgefunden. Haiku ist inzwischen zweimal ausgeschieden (Verlaufs-Eval 15.12., rote Linien EN).
+
+**Empfehlung:** Blindvergleich Runde 3 mit Sonnet, GLM und Large 4 (`node scripts/blindvergleich.js --nur B,D,E`, 72 Antworten, 36 Paare, rund 1 $). Reihenfolge (Cars10, 16.12.): erst LK-6 (die Prompt-Befunde G1 und G5 aus LK-5, sie treffen alle Modelle), dann Runde 3 auf dem Stand nach LK-6. Danach entscheidet die Kombination aus Duktus (Blindvergleich) und Regelchecks (LK-5). Für GLM bleibt die Region bei Mistral die Vorbedingung jeder Umstellung.
+
+---
+
 ## Quellen
 
 Preise und Verfügbarkeit Stand 07.11.2026: Anthropic (Modellübersicht, Ankündigung Opus 5.5), Mistral (Changelog, Modellseiten, Pricing), OpenAI (API-Changelog; EU-Datenresidenz), Hetzner (GPU-Server-Matrix), OVHcloud (AI-Endpoints-Katalog), Scaleway (Generative APIs), Vergleich europäischer LLM-APIs (wz-it.com), Medium-3.5-Hardware (vrlatech.com).
