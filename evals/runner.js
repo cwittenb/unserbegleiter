@@ -35,6 +35,7 @@
 //                                              S77). Neuere Modelle lehnen "aus" (disabled) ab — dann
 //                                              zwischen-tools (ohne Tools gleichwertig, S144).
 //                   [--erlaube-gleiches-modell]
+//                   [--ordner <name>]          LK-5 · Ergebnisdatei nach evals/ergebnisse/<name>/
 //
 // Modell-Konfiguration ist PFLICHT (S35d): kein Modell-Default im Code — fehlt
 // Pipeline- oder Judge-Modell in BEIDEN Quellen, bricht der Lauf lautstark ab.
@@ -272,7 +273,15 @@ async function main() {
   // nach jedem Szenario wird dieselbe Datei überschrieben — bei Abbruch spiegelt
   // sie den erreichten (Teil-)Stand (vollstaendig:false).
   const zeit = new Date().toISOString();
-  const ordner = path.join(ROOT, "evals/ergebnisse");
+  // LK-5 · --ordner <name>: Unterordner von evals/ergebnisse/, damit die Dateien
+  // eines Vergleichs beisammen liegen und sich weitergeben lassen. Nur ein
+  // schlichter Name (Buchstaben, Ziffern, - _), kein Pfad.
+  const unterordner = arg("ordner", "");
+  if (unterordner && !/^[\w-]+$/.test(unterordner)) {
+    console.error('Ungültiges --ordner: "' + unterordner + '" (nur Buchstaben, Ziffern, - und _).');
+    process.exit(2);
+  }
+  const ordner = path.join(ROOT, "evals/ergebnisse", unterordner);
   await mkdir(ordner, { recursive: true });
   const datei = path.join(ordner, zeit.replace(/[:.]/g, "-") + ".json");   // append-only: neue Datei je Lauf
   const persistiere = async b => { await writeFile(datei, JSON.stringify(b, null, 2)); };

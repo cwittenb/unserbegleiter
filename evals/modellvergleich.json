@@ -40,6 +40,24 @@
       "denkaufwand": "low",
       "maxTokens": 16384,
       "drossel": true
+    },
+    {
+      "kennung": "E",
+      "was": "LK-5 · Mistral Large 4 (GA seit 10/2026; Nachfolger von Large 3 und Medium 3.5, auf das mistral-large-latest inzwischen zeigt). Reasoning kleinste Stufe, Deckel wie bei D.",
+      "provider": "mistral",
+      "modell": "mistral-large-4-0",
+      "denkaufwand": "low",
+      "maxTokens": 16384,
+      "drossel": true
+    },
+    {
+      "kennung": "F",
+      "was": "LK-5 · Mistral Small 4 (Preisbrecher der EU-Seite, 6,5B aktiv) — Gegenstück zu Haiku; Hauptfrage: trägt es den Kompass überhaupt? Kennt nur Denkaufwand none | high (Lauf 16.12.: low → HTTP 400).",
+      "provider": "mistral",
+      "modell": "mistral-small-2603",
+      "denkaufwand": "none",
+      "maxTokens": 16384,
+      "drossel": true
     }
   ],
   "_ausgeschieden": "S144c (07.11.) · D mistral-large-4-0 gestrichen: Reasoning nicht abschaltbar (Minimum 'low'), verbrauchte bei GATE/ANT das Token-Budget vor dem ersten Text; SYC-05 3/3 wortgleiche Standard-Eröffnung statt Antwort auf Anna; 20–60 s je Antwort; faire Messung bräuchte Reasoning-Blöcke im Verlauf (Adapter verwirft sie). Details: docs/modellentscheidung.md 6.2.",
