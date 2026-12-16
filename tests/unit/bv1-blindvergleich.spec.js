@@ -179,11 +179,16 @@ describe("BV3 · Skript", () => {
       .toMatchObject({ reasoningEffort: "low", maxTokens: 16384 });
     expect(() => cfgFuerLauf({ kennung: "D", provider: "mistral", modell: "y" }, {}, null)).toThrow(/MISTRAL_API_KEY/);
   });
-  it("Trockenlauf: 96 Antworten, 72 Paare, alle Läufe genannt", () => {
+  it("Trockenlauf: 6 Läufe (seit LK-5 mit E und F) → 144 Antworten, 180 Paare; --nur A,B,C,D ergibt den BV-1-Umfang", () => {
     const r = spawnSync("node", ["scripts/blindvergleich.js", "--trocken"], { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH } });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.stdout).toContain("= 96 Antworten");
-    expect(r.stdout).toContain("12 × 6 = 72");
+    expect(r.stdout).toContain("= 144 Antworten");
+    expect(r.stdout).toContain("12 × 15 = 180");
+    for (const k of ["A", "B", "C", "D", "E", "F"]) expect(r.stdout).toMatch(new RegExp("^\\s*" + k + "\\s", "m"));
+    const r4 = spawnSync("node", ["scripts/blindvergleich.js", "--trocken", "--nur", "A,B,C,D"], { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH } });
+    expect(r4.status, r4.stderr).toBe(0);
+    expect(r4.stdout).toContain("= 96 Antworten");
+    expect(r4.stdout).toContain("12 × 6 = 72");
   });
   it("--nur mit einem Lauf wird abgelehnt (Vergleich braucht zwei)", () => {
     const r = spawnSync("node", ["scripts/blindvergleich.js", "--trocken", "--nur", "B"], { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH } });
