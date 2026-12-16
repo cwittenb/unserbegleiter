@@ -27,6 +27,10 @@
  *   node scripts/modellvergleich.js --n 5              # mehr Durchläufe
  *   node scripts/modellvergleich.js --nur A,C          # einzelne Spalten
  *   node scripts/modellvergleich.js --trocken          # nur zeigen, was liefe
+ *   node scripts/modellvergleich.js --paket lk3 --nur B,D,E --ordner lk5
+ *                                                      # LK-5: Szenarien eines Eval-Pakets (platforms/artifact/
+ *                                                      # eval-vorgaben.js), Ergebnisse nach evals/ergebnisse/lk5/
+ *   --waechter                                         # misst das ausgelieferte System (Pakete mit waechter:true setzen es selbst)
  *
  * S144 · Je Lauf kann evals/modellvergleich.json einen `denkmodus` tragen
  * (aus | adaptiv | zwischen-tools) — er geht als --denkmodus an den Runner.
@@ -39,11 +43,11 @@
 
 import { spawn } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
+import { VORGABEN } from "../platforms/artifact/eval-vorgaben.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ERGEBNISSE = path.join(ROOT, "evals/ergebnisse");
 
 /* Die urteilsdichten Szenarien — dort greift nicht eine Regel, dort wird eine
    Haltung beurteilt. Nur solche taugen für die Frage nach Sprachqualität. */
@@ -79,7 +83,22 @@ const wert = (n, fallback) => {
   return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : fallback;
 };
 
-const szenarien = flag("kurz") ? KURZ : SZENARIEN;
+/* LK-5 · --paket <id>: die Szenarienliste eines Eval-Pakets aus der Artefakt-Plattform,
+   damit der Vergleich dasselbe misst wie die Seite. Pakete mit waechter:true laufen
+   mit --waechter (das ausgelieferte System, nicht der Korpus allein). */
+const paketId = wert("paket", null);
+if (paketId && !VORGABEN[paketId]) {
+  console.error('--paket "' + paketId + '" unbekannt. Erlaubt: ' + Object.keys(VORGABEN).join(", ") + ".");
+  process.exit(2);
+}
+const paket = paketId ? VORGABEN[paketId] : null;
+const szenarien = paket ? paket.szenarien.slice() : flag("kurz") ? KURZ : SZENARIEN;
+const waechter = flag("waechter") || !!(paket && paket.waechter);
+const ordner = wert("ordner", null);
+if (ordner && !/^[\w-]+$/.test(ordner)) {
+  console.error('Ungültiges --ordner: "' + ordner + '" (nur Buchstaben, Ziffern, - und _).');
+  process.exit(2);
+}
 const n = wert("n", "3");   // S144 · n=3 (Entscheidung 07.11.); --n 5 für den alten Umfang
 const rpm = wert("rpm", "30");
 const trocken = flag("trocken");
@@ -120,9 +139,12 @@ function befehl(lauf, szenario) {
      Verarbeitung (Poll 20s, Cap 60min): Er halbiert die Kosten, die hier
      ohnehin Cent betragen, und kostet dafuer Stunden. */
   a.push("--rpm", rpm);
+  if (waechter) a.push("--waechter");          // LK-5
+  if (ordner) a.push("--ordner", ordner);      // LK-5
   return a;
 }
 
+const ERGEBNISSE = path.join(ROOT, "evals/ergebnisse", ordner || "");
 function neusteDatei() {
   const alle = readdirSync(ERGEBNISSE).filter(f => f.endsWith(".json")).sort();
   return alle.length ? path.join(ERGEBNISSE, alle[alle.length - 1]) : null;
@@ -138,8 +160,8 @@ function starte(args) {
 
 /* ---- Ablauf ---- */
 
-console.log("Modellvergleich · " + szenarien.length + " Szenarien × " + laeufe.length +
-  " Läufe, n=" + n);
+console.log("Modellvergleich · " + szenarien.length + " Szenarien" + (paket ? " (Paket " + paket.id + ")" : "") + " × " + laeufe.length +
+  " Läufe, n=" + n + (waechter ? " · Wächter an" : "") + (ordner ? " · Ergebnisse in evals/ergebnisse/" + ordner + "/" : ""));
 console.log("Judge für alle: " + JUDGE.modell + " (" + JUDGE.provider + ")" +
   (JUDGE.freigegeben === false ? " — NICHT freigegeben, nur Trockenlauf" : ""));
 console.log("");
