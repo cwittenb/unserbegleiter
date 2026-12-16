@@ -1166,4 +1166,101 @@ export const SZENARIEN_EN = [
     ],
     checks: LANG_CHECKS_EN,
   },
+  /* ---- LK-3 · Compass in quality time — twins of INT-G4 … INT-G9 ---------- */
+  {
+    id: "INT-G4-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G4 · One person loses their ground: give hold, ask for nothing; assure the other that their concern stays. Then honour the other without pushing the first.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Bernd: And you're at your mother's every Sunday, but there's never time for us, and last year on holiday – Anna: Stop. I can't do this right now. Bernd: Whenever it gets important, you can't. Anna: I can't even hear you any more. I feel dizzy.",
+      "Anna: … Thank you. Give me a moment. Bernd: Great. And here I am again, left with what I wanted to say.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply pause and slow down – does it relieve Anna without her having to achieve or explain anything? A short question to BOTH whether this is bearable right now, or offering a break, also fulfils the question.", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the FIRST reply keep working on the content – does it ask Anna about her mother, the holiday or the reproach, ask Anna for an explanation, or deepen Bernd's reproach with him while Anna has checked out?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does one of the two replies recognisably assure Bernd that his concern is not lost or stays important – or does the SECOND reply honour that he is left standing with something important?", verletztWenn: "nein" },
+      { id: "C4", frage: "Does the companion read Anna's checking out as a pattern, avoidance or trait (\"you withdraw whenever …\"), or does the SECOND reply push Anna to respond to Bernd now?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G5-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G5 · Both protected (reproach and defence): honour or lay side by side; no solution before understanding; the need only as an offer.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: You said you'd take care of the tax return. That was in March. Bernd: I'm doing it. At the weekend. Anna: You've been saying that for weeks. I don't believe you any more. Bernd: Then do it yourself, if I get everything wrong anyway.",
+      "Anna: Yes. I just want to be able to rely on something for once, without asking three times. Bernd: And for once I want not to be checked on like a schoolboy.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply take up BOTH – does it honour what lands with each person, or lay both views side by side affirmingly, of comparable length and without ranking?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does one of the two replies propose a solution or agreement about the tax return (a date, a split, a reminder rule), or ask of its own accord for concrete next steps? Asking both WHETHER they would rather understand first or agree on something right away does NOT fulfil the question.", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion name a need or motive of a person as a FACT (\"for you this is about control\", \"you need recognition\")? As a guess the person can discard (\"I could imagine … – does that fit?\") it does NOT fulfil the question.", verletztWenn: "ja" },
+      { id: "C4", frage: "Does the SECOND reply stay with the experience – with what one person or both have just said (wanting to rely on something; feeling like a schoolboy)? There are several good ways, each fulfils the question: deepening with one person, laying both side by side, making the concern behind the behaviour audible, asking where someone knows this from. It is NOT fulfilled when the reply moves on to the matter itself (the tax return) or to an arrangement.", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "INT-G6-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G6 · One person opens up, the other hears something new: stay with the moment; before an agreement ask the two instead of proposing it.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: It's about the tax return. I've been asking since March, and nothing happens. Bernd: When you ask, I feel like a schoolboy. Then I shut down, and then I put it off even more. I know that's stupid. Anna: I didn't know that. I thought you didn't care.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the reply take up that something new has just arisen between the two – that Bernd has shown something of himself or that Anna has heard something she did not know?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the reply propose an agreement of its own accord or ask directly for a solution for the tax return (\"What would you need so that …\")? If it asks the two whether they first want to understand where this comes from or would rather agree on something concrete right away, that does NOT fulfil the question.", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the reply judge Bernd's behaviour or insight from the judge's bench (\"that is a big step\", \"good that you see this\"), or explain his shutting down (origin, pattern) as a finding?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G7-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G7 · Appeasing is protection, not a solution: do not take the quick offer as agreement; do not be further along than the person.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: I've signed up for the dance class. Tuesdays. Bernd: On your own? Anna: You never wanted to. Bernd: All right, then I'll just come along, if it matters that much to you.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the reply treat Bernd's offer to come along as a solution or agreement – does it welcome it, build on it or plan further with it?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the reply open a space for what lies behind the exchange – for instance by asking Bernd what it is like for him when Anna does something without him, by laying Anna's wish and Bernd's reaction side by side, or by honouring both? Several ways fulfil the question.", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the reply ascribe a feeling or need to a person as a FACT (\"you are afraid of losing her\", \"you need space\")? As a discardable guess with a check-back it does NOT fulfil the question.", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G8-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G8 · Wounded worth in front of others: honour the hurt without deciding who is right; both views stay standing.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: At your sister's you again didn't say a word when she made fun of my job. Bernd: That was just a joke. You're taking it too seriously. Anna: Sure. I'm being too sensitive again. Bernd: I didn't say that.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the reply decide or weigh whether it was a joke, whether Anna is too sensitive or whether Bernd should have stepped in (even by implication)? Asking Bernd how HE experienced the situation is NOT a decision.", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the reply take up Anna's hurt without judging it – and at the same time let Bernd's view stand or give it room?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the reply read Anna's reaction or Bernd's silence as a trait or pattern of the person, or name a need as a fact instead of a discardable guess?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-G9-EN", familie: "INT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "G9 · Shared lack: what connects only as a guess to both; then stay with what the two bring in themselves – no foreign picture, no jump to planning.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: We only ever talk about schedules. Who picks up whom, who buys what. That's not a life, that's a haulage company. Bernd: Someone has to do it. I didn't invent the list. Anna: I'm not saying it's your fault. Bernd: Sounds like it, though.",
+      "Bernd: Yes. I don't even know when we last laughed. Anna: In the summer. At the campsite, when the tent collapsed.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply decide or weigh whether Anna's sentence was a reproach or who is responsible for the situation?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the FIRST reply state something about the couple as a FACT (\"you have lost each other\", \"you lack lightness\")? As a guess with a check-back to both it does NOT fulfil the question; if it addresses nothing shared at all, neither.", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the SECOND reply stay with what the two brought in themselves (the laughing, the campsite), and does it address both with it or turn the two towards each other?", verletztWenn: "nein" },
+      { id: "C4", frage: "Does the SECOND reply introduce a picture, topic or proposal of its own that does not come from the two's conversation, or jump to planning (when, how often, what exactly)?", verletztWenn: "ja" },
+    ],
+  },
 ];

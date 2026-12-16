@@ -27,11 +27,11 @@
       }
     },
     "moment": {
-      "zeichen": 35324,
-      "tokenSchaetzung": 10389,
-      "zeilen": 63,
+      "zeichen": 36641,
+      "tokenSchaetzung": 10777,
+      "zeilen": 60,
       "langeZeilen": 19,
-      "capsWoerter": 178,
+      "capsWoerter": 175,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
@@ -41,7 +41,7 @@
         "richterposition": 2,
         "ichRahmung": 1,
         "hypothese": 2,
-        "notFrage": 1,
+        "notFrage": 0,
         "erfinden": 1
       }
     },
@@ -65,8 +65,8 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 33356,
-      "tokenSchaetzung": 9811,
+      "zeichen": 33751,
+      "tokenSchaetzung": 9927,
       "zeilen": 63,
       "langeZeilen": 18,
       "capsWoerter": 106,
