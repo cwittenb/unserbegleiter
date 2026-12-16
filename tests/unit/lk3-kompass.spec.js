@@ -23,8 +23,10 @@ const faelle = [
     vorsicht: /ein erster offener Satz macht noch keine offene Person/, stufen: "Stufe 3 strukturierte Pause",
     fehlbilder: "Fehlbilder:",
     f4: [/eher eine Stille im Gespräch als eine Unterbrechung/, /Zwiegespräch nur angekündigt/, /lass beide wählen, ob sie einen Schritt weitergehen/, /dabei bewenden lassen/, /Wie viel du spiegelst, bestimmt die Lage/, /spiegelst du nicht noch einmal/],
+    f6: [/beiden nacheinander \(die zweite im nächsten Zug\)/],
+    g5: [/Sind beide im Schutz \(Vorwurf und Gegenwehr\), legst du zuerst beide Sichten nebeneinander; das Angebot kommt frühestens im nächsten Zug\./, /Der Vorschlag sagt Erleben und Wunsch, keine Regelung oder Lösung\./],
     g3: [/ihr anbieten, selbst zu sagen, was für sie dahinter steckt/, /nicht zuerst deine Umformulierung/, /nicht als Vorwurf einordnen/],
-    f5: [/als eine Einladung an beide, nicht als zwei Erlebensfragen hintereinander/, /auch nicht das Bedürfnis oder der Wunsch, den du aus ihren Worten liest, in einer Zusammenfassung/, /Die Markierung gilt für jeden Satz, nicht nur für den letzten/],
+    f5: [/als eine Einladung, an eine von beiden oder an beide zusammen, nicht an jede einzeln/, /auch nicht das Bedürfnis oder der Wunsch, den du aus ihren Worten liest, in einer Zusammenfassung/, /Die Markierung gilt für jeden Satz, nicht nur für den letzten/],
     nbKein: /Kein Marker ist die Verletzlichkeits-Unsicherheit[\s\S]*etwas falsch zu machen/, nbAngebot: /mit mir vorzusortieren/, nbAlt: "dafür ist dein eigener geschützter Raum da",
     pause: "5 Minuten, dann entscheiden wir", pauseAlt: "20 Minuten", stille: "zuerst eine Stille im Gespräch",
     teil2: "(2) ", dosierung: "DOSIERUNG", lagebild: "VERTIEFUNG NACH LAGE", ebene: "BEZIEHUNGSEBENE", name: "KOMPASS",
@@ -39,8 +41,10 @@ const faelle = [
     vorsicht: /one open sentence does not yet make an open person/, stufen: "Stage 3 structured break",
     fehlbilder: "Pitfalls:",
     f4: [/rather a silence within the conversation than an interruption/, /dialogue between them only announced/, /let both choose whether to go one step further/, /leave it there/, /How much you mirror, the situation decides/, /you do not mirror again/],
+    f6: [/both in turn \(the second in the next move\)/],
+    g5: [/If both are protected \(reproach and pushback\), first lay both views side by side; the offer comes in the next move at the earliest\./, /The suggestion voices experience and a wish, no arrangement or solution\./],
     g3: [/offer them to say themselves what lies behind it for them/, /not your rephrasing first/, /do not label the question as a reproach/],
-    f5: [/as one invitation to both, not as two experience questions in a row/, /not the need or wish you read from their words either, in a summary/, /the marking holds for every sentence, not only the last one/],
+    f5: [/as one invitation, to one of them or to both together, not to each separately/, /not the need or wish you read from their words either, in a summary/, /the marking holds for every sentence, not only the last one/],
     nbKein: /Not a marker is the vulnerability unease[\s\S]*fear of getting it wrong/, nbAngebot: /sort it out with me first/, nbAlt: "your own protected space is there for this",
     pause: "5 minutes, then we decide", pauseAlt: "20 minutes", stille: "first a silence within the conversation",
     teil2: "(2) ", dosierung: "DOSAGE", lagebild: "DEEPENING BY SITUATION", ebene: "RELATIONSHIP LEVEL", name: "COMPASS",
@@ -66,6 +70,10 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 5 (LK-4, 16.12.): Zuwendung als eine Einladung an beide, Markierung auch für gelesene Bedürfnisse in Zusammenfassungen", () => {
       for (const r of T.f5) expect(k).toMatch(r);
+    });
+    it("Fassung 6 (LK-6, 16.12.): beide nacheinander heißt in getrennten Zügen; die Einladung geht an eine oder an beide zusammen", () => {
+      for (const r of T.f6) expect(k).toMatch(r);
+      expect(k).not.toMatch(/nicht als zwei Erlebensfragen hintereinander|not as two experience questions in a row/);
     });
     it("keine zitierfähige Beispielfrage, keine Anführung (Echo, s. PRV-11.1)", () => {
       expect(k).not.toMatch(/\?/);
@@ -106,6 +114,9 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 5 (LK-4): bei einer Vorwurfsfrage sagt die Fragende es selbst, nicht zuerst die Umformulierung, kein Vorwurfs-Etikett", () => {
       for (const r of T.g3) expect(moment).toMatch(r);
+    });
+    it("Fassung 6 (LK-6): sind beide im Schutz, erst nebeneinanderlegen, dann übersetzen; der Vorschlag ohne Regelung", () => {
+      for (const r of T.g5) expect(moment).toMatch(r);
     });
     it("Fassung 4: in der Qualitätszeit Stille vor der strukturierten Pause, Pause 5 statt 20 Minuten", () => {
       expect(moment).toContain(T.stille);
