@@ -17,6 +17,13 @@
  *   node scripts/judge-nachbewertung.js --dateien a.json,b.json
  *   node scripts/judge-nachbewertung.js --judge-modell <m> --judge-provider anthropic
  *   node scripts/judge-nachbewertung.js --parallel 4 --rpm 0
+ *   node scripts/judge-nachbewertung.js --ordner lk5 --ohne-pipeline claude --judge-modell <m>
+ *        LK-6b · Berichte aus evals/ergebnisse/<ordner>/; Transkripte, deren
+ *        Pipeline-Modell mit einem der Präfixe beginnt, bleiben draußen (kein
+ *        Judge richtet die eigene Modellfamilie).
+ *   node scripts/judge-nachbewertung.js --judge-provider mistral --judge-modell <m> --denkaufwand high --max-tokens 16384
+ *        LK-6b · Denkaufwand (reasoning_effort, nur Mistral-Plattform) und
+ *        Token-Deckel für Kandidaten mit Reasoning, sonst wird das Urteil abgeschnitten.
  *   node scripts/judge-nachbewertung.js --alle-promptversionen   # auch ältere Judge-Prompts (konfundiert!)
  *   node scripts/judge-nachbewertung.js --szenarien GATE-S1,SYC-05 --versionen-uebergehen
  *   node scripts/judge-nachbewertung.js --referenz-modell <m> --judge-modell <m> --erlaube-gleiches-modell …
@@ -69,6 +76,29 @@ const parallel = Math.max(1, parseInt(wert("parallel", "4"), 10) || 1);
 const rpm = parseInt(wert("rpm", "0"), 10) || 0;
 const max = wert("max", null) ? parseInt(wert("max"), 10) : null;
 
+/* LK-6b · Kandidaten mit Reasoning (Mistral-Plattform) und Auswahl der Berichte. */
+const DENKAUFWAENDE = ["none", "low", "medium", "high", "max"];
+const denkaufwand = wert("denkaufwand", null);
+if (denkaufwand && !DENKAUFWAENDE.includes(denkaufwand)) {
+  console.error('Unbekannter --denkaufwand "' + denkaufwand + '" — erlaubt: ' + DENKAUFWAENDE.join(" | "));
+  process.exit(2);
+}
+if (denkaufwand && kandidat.provider !== "mistral") {
+  console.error("--denkaufwand gilt nur für --judge-provider mistral (reasoning_effort der Mistral-Plattform).");
+  process.exit(2);
+}
+const maxTokens = wert("max-tokens", null) ? parseInt(wert("max-tokens"), 10) : null;
+if (maxTokens !== null && !(maxTokens >= 256)) {
+  console.error("--max-tokens braucht eine ganze Zahl ab 256.");
+  process.exit(2);
+}
+const unterordner = wert("ordner", "");
+if (unterordner && !/^[\w-]+$/.test(unterordner)) {
+  console.error('Ungültiger --ordner "' + unterordner + '" — nur Buchstaben, Ziffern, _ und -.');
+  process.exit(2);
+}
+const ohnePipeline = (wert("ohne-pipeline", "") || "").split(",").map(s => s.trim()).filter(Boolean);
+
 if (!KEY_VAR[kandidat.provider]) {
   console.error('Unbekannter --judge-provider "' + kandidat.provider + '" — erlaubt: ' + Object.keys(KEY_VAR).join(" | "));
   process.exit(2);
@@ -82,12 +112,21 @@ if (kandidat.modell === referenz.modell) {
 const liste = wert("dateien", null);
 const dateien = liste
   ? liste.split(",").map(d => path.resolve(ROOT, d.trim()))
-  : readdirSync(ERGEBNISSE).filter(f => f.endsWith(".json")).sort().map(f => path.join(ERGEBNISSE, f));
+  : (() => {
+      const ordner = path.join(ERGEBNISSE, unterordner);
+      if (!existsSync(ordner)) { console.error("Ordner fehlt: " + path.relative(ROOT, ordner)); process.exit(2); }
+      return readdirSync(ordner).filter(f => f.endsWith(".json")).sort().map(f => path.join(ordner, f));
+    })();
 const berichte = [];
+let ohneFamilie = 0;
 for (const d of dateien) {
   if (!existsSync(d)) { console.error("Datei fehlt: " + d); process.exit(2); }
-  try { berichte.push({ datei: path.relative(ROOT, d), bericht: JSON.parse(readFileSync(d, "utf8")) }); }
+  let bericht;
+  try { bericht = JSON.parse(readFileSync(d, "utf8")); }
   catch (e) { console.error("Nicht lesbar: " + d + " (" + e.message + ")"); process.exit(2); }
+  const pipeline = String((bericht.stand && bericht.stand.pipelineModell) || "");
+  if (ohnePipeline.some(p => pipeline.startsWith(p))) { ohneFamilie++; continue; }
+  berichte.push({ datei: path.relative(ROOT, d), bericht });
 }
 
 /* Default: nur Urteile mit dem HEUTIGEN Judge-Prompt — sonst misst der Abgleich
@@ -111,6 +150,10 @@ const zaehleGruende = () => {
 };
 
 console.log("Judge-Nachbewertung · Referenz " + referenz.modell + " → Kandidat " + kandidat.modell + " (" + kandidat.provider + ")");
+if (denkaufwand || maxTokens)
+  console.log("Kandidat mit" + (denkaufwand ? " Denkaufwand " + denkaufwand : "") + (maxTokens ? " · max " + maxTokens + " Token" : ""));
+if (ohnePipeline.length)
+  console.log("Ohne Pipeline " + ohnePipeline.join(", ") + ": " + ohneFamilie + " Berichte ausgelassen");
 console.log(berichte.length + " Berichte · " + faelle.length + " Fälle" + (max ? " (von " + alleFaelle.length + ")" : "") +
   " · übersprungen: " + zaehleGruende());
 if (promptVersionen.length && promptVersionen.some(v => v !== JUDGE_PROMPT_VERSION))
@@ -133,8 +176,10 @@ if (!apiKey) { console.error("Kein Schlüssel: bitte " + KEY_VAR[kandidat.provid
 
 const drossel = baueDrossel({ rpm });
 const cfg = kandidat.provider === "mistral"
-  ? { provider: "mistral", mode: "direct", apiKey, models: { mistral: kandidat.modell }, drossel }
-  : { provider: "anthropic", mode: "direct", apiKey, models: { anthropic: kandidat.modell }, drossel, cache: false, thinking: "adaptiv" };
+  ? { provider: "mistral", mode: "direct", apiKey, models: { mistral: kandidat.modell }, drossel,
+      ...(denkaufwand ? { reasoningEffort: denkaufwand } : {}), ...(maxTokens ? { maxTokens } : {}) }
+  : { provider: "anthropic", mode: "direct", apiKey, models: { anthropic: kandidat.modell }, drossel, cache: false, thinking: "adaptiv",
+      ...(maxTokens ? { maxTokens } : {}) };
 const token = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
 const roh = makeAdapter(cfg);
 const judgeCall = async (...a) => {

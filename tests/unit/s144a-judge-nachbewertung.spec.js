@@ -125,6 +125,32 @@ describe("S144a · Konfiguration und Skript", () => {
     expect(r.stdout).toMatch(/Referenz test-referenz → Kandidat test-referenz/);
   });
 
+  const lauf = (...a) => spawnSync("node", ["scripts/judge-nachbewertung.js", "--trocken", ...a], { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH } });
+
+  it("LK-6b · --denkaufwand nur mit bekanntem Wert und nur für die Mistral-Plattform", () => {
+    expect(lauf("--judge-provider", "mistral", "--judge-modell", "x", "--denkaufwand", "sehr").status).toBe(2);
+    expect(lauf("--judge-modell", "claude-x", "--denkaufwand", "low").stderr).toMatch(/nur für --judge-provider mistral/);
+    const r = lauf("--judge-provider", "mistral", "--judge-modell", "zai-x", "--denkaufwand", "low", "--max-tokens", "16384", "--max", "1");
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/Kandidat mit Denkaufwand low · max 16384 Token/);
+  });
+
+  it("LK-6b · --max-tokens verlangt eine Zahl ab 256", () => {
+    expect(lauf("--max-tokens", "100").status).toBe(2);
+    expect(lauf("--max-tokens", "viel").status).toBe(2);
+  });
+
+  it("LK-6b · --ordner liest einen Unterordner von evals/ergebnisse/ und prüft den Namen", () => {
+    expect(lauf("--ordner", "../x").status).toBe(2);
+    expect(lauf("--ordner", "gibt-es-nicht-lk6b").stderr).toMatch(/Ordner fehlt/);
+  });
+
+  it("LK-6b · --ohne-pipeline lässt Berichte der eigenen Modellfamilie aus und meldet es", () => {
+    const r = lauf("--ohne-pipeline", "claude", "--max", "1");
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/Ohne Pipeline claude: \d+ Berichte ausgelassen/);
+  });
+
   it("Ergebnisse gehen NICHT nach evals/ergebnisse/ (modellvergleich greift dort die neueste Datei)", () => {
     const quelle = readFileSync(path.join(ROOT, "scripts/judge-nachbewertung.js"), "utf8");
     expect(quelle).toMatch(/"evals\/nachbewertungen"/);
