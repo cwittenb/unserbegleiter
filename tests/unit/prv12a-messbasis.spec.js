@@ -29,7 +29,7 @@ describe("C12 · phaseSolo liest die Person, nicht den Kontext", () => {
 
   it("versteckter Kontext mit »(shared, active)« lädt weder Teilen noch Abruf", () => {
     const ms = [u(KONTEXT, { hidden: true }), u("Beginne.", { hidden: true }), a("Willkommen."), u("Heute war ein zäher Tag im Büro.")];
-    expect(phaseSolo(ms, P)).toEqual({ einstieg: false, teilen: false, abruf: false });
+    expect(phaseSolo(ms, P)).toEqual({ einstieg: false, teilen: false, abruf: false, abschluss: false });
   });
 
   it("dieselben Worte von der Person selbst laden das Modul weiterhin (und es klebt)", () => {

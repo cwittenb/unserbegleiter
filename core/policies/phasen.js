@@ -91,7 +91,15 @@ const ABSCHLUSS_TOKEN = /^\s*\[(close session|close moment|checkpoint)/i;
  *   abruf    — Bezug auf ein frueheres Gespraech in den letzten 3 Nachrichten,
  *              ein RECALL-RESULT, oder die eigene letzte Antwort setzte den
  *              RECALL-BLOCK
- * @returns {{einstieg:boolean, teilen:boolean, abruf:boolean}}
+ *   abschluss — AR-1 · S2: der Abschlussweg (Zeitleisten-Block, Gabelung,
+ *              End-Signale, CHECKPOINT). Bis AR-1 stand er im Kern, also in
+ *              jedem Zug (4,8 k). Jetzt wie in der Qualitätszeit nur bei Anlass:
+ *              End-Signal in einer der letzten zwei Nachrichten der Person
+ *              (traegt Klaerungsfrage und Gabelung über den naechsten Zug),
+ *              oder ein Steuertext ([CLOSE SESSION…], [CHECKPOINT]) als
+ *              letzte Nutzernachricht — oder als vorletzte, solange die
+ *              Antwort darauf noch keinen TIMELINE-BLOCK gesetzt hat.
+ * @returns {{einstieg:boolean, teilen:boolean, abruf:boolean, abschluss:boolean}}
  */
 export function phaseSolo(messages, signale) {
   const ms = messages || [];
@@ -104,13 +112,17 @@ export function phaseSolo(messages, signale) {
     teilen: person.some(t => signale.teilen.test(t)) || signale.ende.test(letzte) || steuer.some(t => ABSCHLUSS_TOKEN.test(t)),
     abruf: person.slice(-3).some(t => signale.abruf.test(t))
       || alleNutzer.slice(-3).some(t => t.trim().startsWith("RECALL-RESULT")) || /RECALL-BLOCK/.test(letzteAntwort),
+    abschluss: person.slice(-2).some(t => signale.ende.test(t))
+      || ABSCHLUSS_TOKEN.test(alleNutzer.at(-1) || "")
+      || (ABSCHLUSS_TOKEN.test(alleNutzer.at(-2) || "") && !/TIMELINE-BLOCK/.test(letzteAntwort)),
   };
 }
 
 /** Kern = alles Uebrige + Themenrahmen; Modul = die aktiven Teile in Textreihenfolge. */
 export function bloeckeSolo(teile, phase) {
-  const kern = teile["kern-a"] + teile["kern-b"] + teile["kern-c"] + (teile.rahmen || "");
-  const modul = (phase.einstieg ? teile.einstieg : "") + (phase.teilen ? teile.teilen : "") + (phase.abruf ? teile.abruf : "");
+  const kern = teile["kern-a"] + teile["kern-b"] + (teile.rahmen || "");
+  const modul = (phase.einstieg ? teile.einstieg : "") + (phase.teilen ? teile.teilen : "") + (phase.abruf ? teile.abruf : "")
+    + (phase.abschluss ? teile.abschluss : "");
   return modul ? [kern, modul] : [kern];
 }
 

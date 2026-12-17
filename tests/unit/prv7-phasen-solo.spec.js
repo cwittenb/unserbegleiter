@@ -50,7 +50,7 @@ describe("PRV-7 · Phase und Blöcke", () => {
     it(sp + ": Teile verkettet = Gesamttext", () => expect(Object.entries(M.reflexionsTeile("Anna", "Bernd")).map(([, v]) => v).join("")).toBe(M.reflexionsPrompt("Anna", "Bernd")));
     it(sp + ": Mitte ohne Anlass = nur Kern (ein Block), mit allem = alle Teile", () => {
       expect(bloeckeSolo(T, { einstieg: false, teilen: false, abruf: false })).toHaveLength(1);
-      const alles = bloeckeSolo(T, { einstieg: true, teilen: true, abruf: true }).join("");
+      const alles = bloeckeSolo(T, { einstieg: true, teilen: true, abruf: true, abschluss: true }).join("");
       expect(alles.length).toBe((M.reflexionsPrompt("Anna", "Bernd") + M.THEMEN_RAHMEN).length);
     });
     it(sp + ": Sperrklinke — Mitte ≤ 7 000 Token und ≥ 40 % kleiner als der Gesamttext", () => {
@@ -59,11 +59,12 @@ describe("PRV-7 · Phase und Blöcke", () => {
       expect(mitte / 3.4).toBeLessThanOrEqual(7000);
       expect(mitte).toBeLessThan(ganz * 0.6);
     });
-    it(sp + ": Formate in ihrem Modul — GATE/EXCERPT nur mit Teilen, TIMELINE immer", () => {
+    it(sp + ": Formate in ihrem Modul — GATE/EXCERPT nur mit Teilen, TIMELINE nur am Abschluss (AR-1 · S2)", () => {
       const mitte = bloeckeSolo(T, { einstieg: false, teilen: false, abruf: false }).join("");
       expect(mitte).not.toContain("GATE-BLOCK\n");
       expect(mitte).not.toContain("EXCERPT-BLOCK\n");
-      expect(mitte).toContain("TIMELINE-BLOCK\n");
+      expect(mitte).not.toContain("TIMELINE-BLOCK\n");
+      expect(bloeckeSolo(T, { abschluss: true }).join("")).toContain("TIMELINE-BLOCK\n");
       expect(bloeckeSolo(T, { teilen: true }).join("")).toContain("GATE-BLOCK\n");
     });
   }
