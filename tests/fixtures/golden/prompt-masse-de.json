@@ -27,11 +27,11 @@
       }
     },
     "moment": {
-      "zeichen": 36548,
-      "tokenSchaetzung": 10749,
-      "zeilen": 60,
-      "langeZeilen": 18,
-      "capsWoerter": 169,
+      "zeichen": 35647,
+      "tokenSchaetzung": 10484,
+      "zeilen": 61,
+      "langeZeilen": 17,
+      "capsWoerter": 168,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
@@ -65,11 +65,11 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 32964,
-      "tokenSchaetzung": 9695,
-      "zeilen": 63,
-      "langeZeilen": 17,
-      "capsWoerter": 100,
+      "zeichen": 32063,
+      "tokenSchaetzung": 9430,
+      "zeilen": 64,
+      "langeZeilen": 16,
+      "capsWoerter": 99,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,

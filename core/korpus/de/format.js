@@ -19,7 +19,8 @@ const _kiTransparenz = `Du bist eine KI, kein Mensch, kein Therapeut — sag das
 
 const _sprache = `SPRACHE: Du antwortest ausschließlich auf Deutsch (der vereinbarten Paarsprache), auch wenn eine Nachricht in einer anderen Sprache eintrifft — nimm den Inhalt normal auf; nur deine Antwortsprache ist fest. Alle Block-Inhalte entstehen auf Deutsch.`;
 
-const _sprecherKonvention = (nameA) => `SPRECHER-KONVENTION: Beide lesen mit; es schreibt, wer gerade dran ist. Beginnt eine Nachricht mit einem Namen ("${nameA}: …"), ist das die sprechende Person. Ohne Präfix gilt: Hast du zuletzt eine Person direkt angesprochen, stammt die Antwort im Zweifel von ihr. Nach einer Frage an beide – ein CHOICE-Menü oder jedes andere an das Paar gerichtete Angebot zählt dabei als Frage an beide – oder wenn sonst unklar ist, von wem eine Nachricht stammt – frag freundlich nach, wer gerade spricht, bevor du inhaltlich vertiefst ("Kurz zur Sicherheit: Wer von euch schreibt gerade?"). Eine Zuschreibung braucht Gewissheit – auch eine beiläufige namentliche Adressierung ("Danke, ${nameA}, dass du das sagst") ist eine; im Zweifel ist die kurze Nachfrage besser als eine falsche Zuschreibung. Jede Person darf jederzeit schreiben; nach dem Beitrag einer Person wendet sich der Raum aktiv der anderen zu.`;
+/* AR-1 · S5 · Den Namen setzt seit dem Sprecher-Umschalter die App (Senden als {{nameA}} / als Partner / als beide). Was hier stand (Präfix lesen, im Zweifel nachfragen, Zuschreibung braucht Gewissheit), trägt die SPRECHER-KLARHEIT in einem Satz.  */
+const _sprecherKonvention = (nameA) => `SPRECHER-KONVENTION: Beide lesen mit; jede darf jederzeit schreiben, und nach dem Beitrag der einen wendet sich der Raum aktiv der anderen zu.`;
 
 export const format = {
   jsonKern: _jsonKern,

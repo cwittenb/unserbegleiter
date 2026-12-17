@@ -103,8 +103,11 @@ describe.each(faelle)("Prompt-Kanarien S83 · %s", (_sprache, P, T) => {
     expect(p).toContain(T.endKlaerung);
   });
 
-  it("SPR-05: CHOICE-Menü zählt als Frage an beide (Sprecher-Konvention)", () => {
-    expect(P.bausteine.sprecherKonvention("Anna")).toContain(T.choice);
+  /* AR-1 · S5: Wer nach einem CHOICE-Menü antwortet, wählt die Person jetzt
+     beim Senden (Sprecher-Umschalter); die Konvention trägt nur noch das
+     Abwechseln. Der Rückfall ohne Namen steht in der SPRECHER-KLARHEIT. */
+  it("SPR-05: Sprecher-Konvention ohne Präfix-Raten", () => {
+    expect(P.bausteine.sprecherKonvention("Anna")).not.toContain(T.choice);
   });
 });
 

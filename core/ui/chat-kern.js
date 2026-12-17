@@ -368,6 +368,8 @@ export function macheChatKern({ doc, $, el, state, backend, err, hint, aktualisi
     if (altKnopf) altKnopf.remove();
     const bs = $("btnSend");
     if (bs) bs.disabled = true;
+    const sprecherKnoepfe = [$("btnSendA"), $("btnSendB"), $("btnSendBeide")].filter(Boolean);   // AR-1 · S5
+    for (const k of sprecherKnoepfe) k.disabled = true;
     renderMsgs(scrollErzwingen);
     try { await (typeof lauf === "function" ? lauf() : lauf); }
     catch (e) {
@@ -402,6 +404,7 @@ export function macheChatKern({ doc, $, el, state, backend, err, hint, aktualisi
       wartende = Math.max(0, wartende - 1);
       setzeWarten(wartende > 0);
       if (bs && !wartende) bs.disabled = false;
+      if (!wartende) for (const k of sprecherKnoepfe) k.disabled = false;
       if (gen === state.chatGen) renderMsgs();
     }
   }

@@ -49,8 +49,9 @@ describe("Kanarien · momentPrompt (Gemeinsame Session)", () => {
   it("Zwischenzeit-Impuls ohne Nachhalten", () => expect(p).toContain("keine Prüfung, ob es stattfand"));
   it("Sprecher-Klärung bei unklarer Absenderschaft (SPR-05-Befund): nachfragen statt raten", () => {
     expect(p).toContain("SPRECHER-KONVENTION");   // S33b: Baustein
-    expect(p).toContain("Eine Zuschreibung braucht Gewissheit");
-    expect(p).toContain("ist eine; im Zweifel ist die kurze Nachfrage besser");      // Lauf 5: beiläufiges namentliches Danken
+    // AR-1 · S5: Den Namen setzt die App (Sprecher-Umschalter); ohne Namen kein Raten, sondern einmal fragen.
+    expect(p).toContain("die App setzt das, es ist verlässlich");
+    expect(p).toContain("Raten ersetzt kein Präfix");
   });
 });
 
