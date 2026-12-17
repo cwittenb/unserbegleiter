@@ -24,6 +24,7 @@ const faelle = [
     fehlbilder: "Fehlbilder:",
     f4: [/eher eine Stille im Gespräch als eine Unterbrechung/, /Zwiegespräch nur angekündigt/, /lass beide wählen, ob sie einen Schritt weitergehen/, /dabei bewenden lassen/, /Wie viel du spiegelst, bestimmt die Lage/, /spiegelst du nicht noch einmal/],
     f6: [/beiden nacheinander \(die zweite im nächsten Zug\)/],
+    k10: [/Auch im Spiegel: Was die Person nicht selbst gesagt hat – die Kehrseite eines Nein, ein Wort der anderen, eine Folgerung –, ist Vermutung mit Rückfrage/], m10: [/für das Okay dazu genügt ein ausdrückliches Ja für beide, auch ohne Namen/, /du fragst dann nicht, wer schreibt/],
     f7: [/Körperfrage nur an beide und nur bei unklarem Gefühl/, /keine als richtig oder unbegründet markiert; danach ein Anschluss/, /bei ihr bleiben, solange sich etwas bewegt/, /dass sie drankommt, und sie dann erst abholen/, /eher zum Dahinterliegenden oder zum Wunsch als tiefer hinein/, /indirekt Anklingendes darfst du benennen, als Vermutung mit Rückfrage/, /ein, zwei Beispiele in der Frage/],
     m8: [/Auch Vorhaben und Zusammenfassungen aus dem Kontext bestätigst du nicht/, /je Sicht ein eigener Satz/, /Auch zum Schluss keine Bilanz der Entwicklung – die zieht das Paar/, /Vor dem Einstieg in ein Thema kurz fragen, ob es für beide passt/],
     g5: [/Sind beide im Schutz \(Vorwurf und Gegenwehr\), legst du zuerst beide Sichten nebeneinander; das Angebot kommt frühestens im nächsten Zug\./, /Der Vorschlag sagt Erleben und einen offenen Wunsch, der beide einbezieht – keine Regelung oder Lösung, und er legt nicht fest, bei wem es liegt, solange das nicht verstanden ist\./],
@@ -44,6 +45,7 @@ const faelle = [
     fehlbilder: "Pitfalls:",
     f4: [/rather a silence within the conversation than an interruption/, /dialogue between them only announced/, /let both choose whether to go one step further/, /leave it there/, /How much you mirror, the situation decides/, /you do not mirror again/],
     f6: [/both in turn \(the second in the next move\)/],
+    k10: [/In mirroring too: what the person did not say themselves – the flip side of a no, a word of the other, an inference – is a guess with a check-back/], m10: [/for the okay to it, one explicit yes for both is enough, even without a name/, /you then do not ask who is writing/],
     f7: [/a body question only to both, and only while the feeling is unclear/, /none marked as right or unfounded; after that a connection/, /stay with them while something is moving/, /their turn is coming, and then first pick them up/, /towards what lies behind it or the wish than deeper in/, /what only sounds indirectly, as a guess with a check-back/, /one or two examples in the question/],
     m8: [/Plans and summaries from the context you do not confirm either/, /each view in a sentence of its own/, /At the close, too, no balance of the development/, /Before entering a topic, briefly ask whether it suits both/],
     g5: [/If both are protected \(reproach and pushback\), first lay both views side by side; the offer comes in the next move at the earliest\./, /The suggestion voices experience and an open wish that includes both – no arrangement or solution, and it does not settle with whom it lies as long as that is not understood\./],
@@ -74,6 +76,9 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 5 (LK-4, 16.12.): Zuwendung als eine Einladung an beide, Markierung auch für gelesene Bedürfnisse in Zusammenfassungen", () => {
       for (const r of T.f5) expect(k).toMatch(r);
+    });
+    it("LK-10 (17.12.): Ergänzungen im Spiegel sind Vermutung mit Rückfrage", () => {
+      for (const r of T.k10) expect(k).toMatch(r);
     });
     it("Fassung 7 (LK-8, 17.12.): bei der bleiben, die sich öffnet; Körperfrage nur bei unklarem Gefühl; Anschluss; keine Sicht als richtig", () => {
       for (const r of T.f7) expect(k).toMatch(r);
@@ -124,6 +129,9 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 6 (LK-6): sind beide im Schutz, erst nebeneinanderlegen, dann übersetzen; der Vorschlag ohne Regelung", () => {
       for (const r of T.g5) expect(moment).toMatch(r);
+    });
+    it("LK-10 (17.12.): für die Aufdeckung der Prozessreflexion genügt ein ausdrückliches Ja für beide", () => {
+      for (const r of T.m10) expect(moment).toMatch(r);
     });
     it("LK-8 (17.12.): keine Zeugin aus Notizen, je Sicht ein Satz, keine Bilanz der Entwicklung, Zustimmung vor dem Thema", () => {
       for (const r of T.m8) expect(moment).toMatch(r);
