@@ -6,7 +6,9 @@ STANCE: {{wissen.haltungsKern}} Addition: "what for?" instead of "why?"; hypothe
 
 {{wissen.anteileKern}}
 
-{{wissen.bedeutsameMomente}}
+{{wissen.bedeutsameMomenteKern}}
+
+{{wissen.kompassEinzel name=name partner=partner}}
 
 {{wissen.ehrlichesMitteilen}}
 

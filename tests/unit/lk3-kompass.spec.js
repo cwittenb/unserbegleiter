@@ -60,7 +60,8 @@ const faelle = [
 for (const [sprache, B, P, T] of faelle) {
   const k = B.kompass, kern = B.bedeutsameMomenteKern, voll = B.bedeutsameMomente;
   const moment = P.momentPrompt("Anna", "Bernd");
-  const andere = [P.klaerungsPrompt("Anna", "Bernd"), P.aufloesungsPrompt("Anna", "Bernd"), P.reflexionsPrompt("Anna", "Bernd")];
+  // LK-12: Das Reflexionsgespräch (reflexionsPrompt) hat jetzt den Einzel-Kompass (tests/unit/lk12-kompass-einzel.spec.js).
+  const andere = [P.klaerungsPrompt("Anna", "Bernd"), P.aufloesungsPrompt("Anna", "Bernd")];
 
   describe(`LK-3 · der Kompass (${sprache})`, () => {
     it("nennt die Reihenfolge der Sterne, drei Haltungen, vier Bedürfnisse und neun Gesten", () => {

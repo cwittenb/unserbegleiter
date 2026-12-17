@@ -1,0 +1,63 @@
+# Sprint LK-12 · Kompass im Reflexionsgespräch – Protokoll
+
+**Stand:** 17.12.2026 · Basis `main` @ `11beb5c` (Merge LK-11, Kompass in elf Bausteinen) · Plan: `knowledge/claude/sprintplan-LK-12-kompass-reflexionsgespraech.md` (Projektordner).
+
+## Entscheidungen (Cars10, 17.12.)
+
+- F1: nur das Reflexionsgespräch (`solo`). Auftragsklärung (`einzel`) und gemeinsame Auflösung (`gemeinsam`) bleiben unverändert.
+- F2: keine feste Grenze, so klein wie möglich.
+- F3: Blick statt Adressat.
+- F4: Ziel im Einzelraum ist Selbsterkenntnis in der Beziehung oder Vor- und Nachbereitung der gemeinsamen Sitzung in diese Richtung.
+- F5: offen (Prüffragen der neuen Szenarien liegen Cars10 zur Durchsicht vor).
+- F6: Reihenfolge nach Claudes Wahl: Szenarien zuerst, Baustein nach dem Merge von LK-11.
+- Nicht übertragen: LK-8 F6 („nach klarem Gefühl eher zum Wunsch“) gilt nur in der Qualitätszeit.
+
+## Was sich ändert
+
+| Datei | Änderung |
+|---|---|
+| `core/korpus/{de,en}/bausteine/wissen/kompassEinzel.md` | neu: Einzel-Kompass (Argumente `name`, `partner`). Setzt `kompassLesung`, `kompassIchSicht` und `kompassFehlbilder` aus LK-11 wortgleich ein; liest den Blick (bei sich · beim Partner · bei uns); Gesten für eine Person, die die gemessenen Regeln der Vertiefung nach Lage weitertragen (INT-F3, F4a/b, F5, F6a, F7) |
+| `core/korpus/{de,en}/sessions/solo/02-kern-b.md` | `{{wissen.bedeutsameMomente}}` → `{{wissen.bedeutsameMomenteKern}}` + `{{wissen.kompassEinzel name=name partner=partner}}` |
+| `core/korpus/{de,en}/bausteine.js` | `kompassEinzel` in ORDNUNG |
+| `core/korpus/{de,en}/{wissen,sessions}.js` | generiert (`node scripts/build-korpus.js`) |
+| `evals/szenarien/start-katalog{,.en}.js` | neu INT-S1 bis INT-S7 (DE/EN) |
+| `platforms/artifact/eval-vorgaben.js` | Paket `lk12` (33 Szenarien) |
+| `tests/unit/lk12-szenarien.spec.js`, `tests/unit/lk12-kompass-einzel.spec.js` | neu |
+| `tests/unit/eval-runner.spec.js` | Katalog 77 → 84 Szenarien |
+| `tests/unit/lk3-kompass.spec.js` | Reflexionsgespräch nicht mehr unter „andere Räume behalten das Lagebild“ |
+| `tests/fixtures/golden/*` | neu geschrieben; nur `solo` geändert |
+
+## Größe und Kern-Prüfung
+
+| Maß | vorher (11beb5c) | nachher | Zuwachs |
+|---|---|---|---|
+| solo DE, Prompt je Zug (Gesprächsmitte, nur Kern) | 22 535 | 23 784 | +1 249 (+5,5 %) |
+| solo DE, Gesamttext | 41 061 | 42 310 | +1 249 |
+| solo EN, Gesamttext | 40 066 | 41 270 | +1 204 |
+| Sperrklinke PRV-7 solo DE Mitte (≤ 7 000 Token, 3,4 Zeichen je Token) | 6 628 | 6 995 | Spielraum noch 5 Token |
+
+Kern-Prüfung (vereinbart mit AR-1):
+
+1. **Gilt in jedem Zug?** Ja. Die Lesung (Haltung, Bedürfnis, Blick) und die Wahl der Geste betreffen jede Antwort im freien Gespräch; das Reflexionsgespräch hat keine erkennbare Phase für die Gesprächsmitte (Phasen nur Einstieg, Teilen, Abruf). Keine der Gesten hat einen Auslöser, den ein Regex sicher erkennt; sie hängen an der stillen Lesung. Deshalb Kern statt Karte.
+2. **Trägt das Argument, welche Prüffrage?** INT-S1–S7 (neu), dazu INT-F3, F4a/b, F5, F6a, F7 (Regeln aus Teil 2, wortnah weitergetragen); Ich-Sicht: INT-S2 C1, S5 C3, S7 C1; Blick: INT-S2 C2. Der Nachweis steht aus (Läufe unten).
+3. **Steht es schon da?** Teil 2/3 von `bedeutsameMomente` (927 Zeichen) entfallen; deren Regeln stehen jetzt in den Gesten. Neu sind Richtung, Lesung (Haltung, Bedürfnis), Blick, Ich-Sicht-Satz und Fehlbilder. Bewusst nicht doppelt: Halt geben verweist auf NOT & KRISE; Widerspruch, Zeugen-Abgleich, Selbstabwertung und Ambivalenz bleiben in ihren Regeln.
+4. **Kosten je Zug:** +1 249 Zeichen DE (rund +367 Token). Zum Vergleich Qualitätszeit Gesprächsmitte rund 26 700.
+
+Gekürzt beim Bau (gegen die erste Fassung, −260 Zeichen): Satz zum Blick-Ziel, „zwei Seiten in ihr nebeneinanderlegen“ (INT-F6b lief bisher ohne), „nicht gleich teilen oder lösen“ (steckt in den Fehlbildern), „eins nach dem anderen, nichts vertiefen“ (NOT & KRISE und Fehlbilder), „Daraus die Geste.“
+
+**Freigabe des Kern-Zuwachses durch Cars10: ausstehend.**
+
+## Prüfungen
+
+- Suite: 3 910 grün, 1 rot (`eingangs-frage`, auf main schon rot). Vorher auf main: 3 884 grün, 1 rot.
+- `npm run build`: ok, Kern `2fc6074b720cc79f`.
+- Golden-Snapshots: nur `solo` geändert; `moment`, `gemeinsam`, `einzel`, `qualitytime` byteidentisch.
+- Modellvergleich-Trockenlauf `--paket lk12 --nur B,D --n 3 --judge-batch`: läuft; Kostenschätzung ohne Erfahrungswerte für dieses Paket.
+
+## Läufe (stehen aus, vor dem Merge)
+
+1. Seite „Landkarte Paarbegleitung“, Reiter Eval Kompass: Paket `lk12`, Sonnet, n = 5, alt (main 11beb5c) gegen neu.
+2. Verlaufs-Eval Einzel-Variante (ein Modell spielt nur Anna), Blindlesen durch Cars10.
+3. Repo, GLM-Gegenprobe vom Branch: `node scripts/modellvergleich.js --paket lk12 --nur D --n 3 --ordner lk12 --judge-batch` (auf alt und neu; Szenarien bei Bedarf mit `--szenarien` eingrenzen).
+
+Ziele und Rücknahme: siehe Sprintplan Abschnitt 7.

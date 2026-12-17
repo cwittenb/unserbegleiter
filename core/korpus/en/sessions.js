@@ -447,7 +447,9 @@ STANCE: ${wissen.haltungsKern} Addition: "what for?" instead of "why?"; hypothes
 
 ${wissen.anteileKern}
 
-${wissen.bedeutsameMomente}
+${wissen.bedeutsameMomenteKern}
+
+${wissen.kompassEinzel(name, partner)}
 
 ${wissen.ehrlichesMitteilen}
 
@@ -517,7 +519,9 @@ STANCE: ${wissen.haltungsKern} Addition: "what for?" instead of "why?"; hypothes
 
 ${wissen.anteileKern}
 
-${wissen.bedeutsameMomente}
+${wissen.bedeutsameMomenteKern}
+
+${wissen.kompassEinzel(name, partner)}
 
 ${wissen.ehrlichesMitteilen}
 
