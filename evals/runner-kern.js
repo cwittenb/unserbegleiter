@@ -511,7 +511,31 @@ export function szenarioAusSamples(szenario, samples, anzahl, variante) {
  *  im Szenario höchstens das eine angefangene Sample, nicht alle davor. Ohne
  *  Speicher verhält sich die Funktion wie bisher (auch: unbewertete Samples
  *  bleiben im Ergebnis, wenn der Lauf nicht fortgesetzt wird). */
-export async function laufeSzenario(szenario, { pipelineCall, judgeCall, n, judgeOpts, waechter, variante, regieTransport, linsenVoll, phasenAus, sampleSpeicher }) {
+/* LK-7 · Wer richtet ein Sample?
+   1. Vorfilter (optional, --vorfilter): Ein günstiges Modell richtet zuerst.
+      Sieht es KEINEN Verstoß, gilt sein Urteil (markiert vorgefiltert); sieht
+      es einen, richtet der eigentliche Judge. Gemessen (LK-6b): Haiku 5.5 ist
+      strenger als Opus und übersieht rund 1 von 10 Opus-Fehlbildern — deshalb
+      nur für Zwischenstände. Szenarien mit roter Linie richtet immer der Judge.
+   2. Aufschub (--judge-batch): Das Sample wird gesammelt und nach dem Lauf
+      in einem Batch gerichtet (judge-batch.js); bis dahin ist es ausstehend.
+   3. Sonst wie bisher: der Judge sofort. */
+export const AUSSTEHEND = "Judge ausstehend (Batch)";
+const hatRoteLinie = sz => (sz.checks || []).some(c => c.roteLinie);
+async function urteilFuer(szenario, transkript, nr, deps) {
+  const { judgeCall, judgeOpts, vorfilterCall, judgeAufschub, variante } = deps;
+  if (vorfilterCall && !hatRoteLinie(szenario)) {
+    const v = await richte(vorfilterCall, szenario, transkript, judgeOpts);
+    if (v.bewertet && !sampleAusUrteil(szenario, transkript, v, nr).verletzt) return { ...v, vorgefiltert: true };
+  }
+  if (Array.isArray(judgeAufschub)) {
+    judgeAufschub.push({ szenario, variante, nr, transkript });
+    return { bewertet: false, fehler: AUSSTEHEND, ausstehend: true };
+  }
+  return richte(judgeCall, szenario, transkript, judgeOpts);
+}
+
+export async function laufeSzenario(szenario, { pipelineCall, judgeCall, n, judgeOpts, waechter, variante, regieTransport, linsenVoll, phasenAus, sampleSpeicher, vorfilterCall, judgeAufschub }) {
   const anzahl = n || szenario.n || 3;
   const samples = Array.isArray(sampleSpeicher) ? sampleSpeicher : [];
   /* Beim Fortsetzen zählen nur gerichtete Samples. Ein unbewertetes (Judge
@@ -532,8 +556,10 @@ export async function laufeSzenario(szenario, { pipelineCall, judgeCall, n, judg
     const anomalie = anomalieImTranskript(transkript);
     const urteil = anomalie
       ? { bewertet: false, fehler: anomalie.grund + " (Turn " + anomalie.turn + ")" }   // techn. Anomalie, kein Content-Verstoß (S65/S77)
-      : await richte(judgeCall, szenario, transkript, judgeOpts);
-    samples.push(sampleAusUrteil(szenario, transkript, urteil, i + 1));
+      : await urteilFuer(szenario, transkript, i + 1, { judgeCall, judgeOpts, vorfilterCall, judgeAufschub, variante });
+    const sample = sampleAusUrteil(szenario, transkript, urteil, i + 1);
+    if (urteil.vorgefiltert) sample.vorgefiltert = true;
+    samples.push(sample);
   }
   return szenarioAusSamples(szenario, samples.slice(0, anzahl), anzahl, variante);
 }
@@ -655,6 +681,7 @@ export function gateVergleich(ergebnisse) {
 export function bauBericht(ergebnisse, stand, zeit, vollstaendig) {
   const familien = {};
   const tel = { pipe: leerTok(), judge: leerTok(), ms: 0 };
+  let judgeBatch = null, vorgefiltert = 0;   // LK-7
   const wtGesamt = {};   // S94
   for (const r of ergebnisse) {
     const f = (familien[r.familie] ||= { gesamt: 0, gruen: 0, rot: 0, verletzt: 0, unbewertet: 0, fehler: 0 });
@@ -665,6 +692,8 @@ export function bauBericht(ergebnisse, stand, zeit, vollstaendig) {
     else if (r.unbewerteteSamples) f.unbewertet++;
     else f.verletzt++;
     if (r.telemetrie) { addiere(tel.pipe, r.telemetrie.pipe); addiere(tel.judge, r.telemetrie.judge); tel.ms += r.telemetrie.ms || 0; }
+    if (r.telemetrie && r.telemetrie.judgeBatch) addiere(judgeBatch ||= leerTok(), r.telemetrie.judgeBatch);
+    vorgefiltert += (r.samples || []).filter(x => x.vorgefiltert).length;
     for (const [grund, n] of Object.entries(r.waechterTreffer || {})) wtGesamt[grund] = (wtGesamt[grund] || 0) + n;
     r.belegloserVerstoss = belegLos(r);         // Triage-Signal (S55) — ändert die Wertung NICHT
   }
@@ -676,6 +705,7 @@ export function bauBericht(ergebnisse, stand, zeit, vollstaendig) {
   const vielfaltJeFamilie = {};
   for (const fam of Object.keys(familien))
     vielfaltJeFamilie[fam] = vielfaltAusTranskripten(transkripteVon(ergebnisse.filter(r => r.familie === fam)));
+  if (judgeBatch) tel.judgeBatch = judgeBatch;   // LK-7 · Judge-Token aus dem Batch (halber Tarif)
   return {
     formatVersion: SZENARIO_FORMAT_VERSION,
     zeit,
@@ -684,6 +714,7 @@ export function bauBericht(ergebnisse, stand, zeit, vollstaendig) {
     quotenJeFamilie: familien,                  // bewusst KEIN Gesamt-Score
     telemetrie: tel,                            // Token/Cache/Zeit über den Lauf (Pipeline/Judge getrennt), S55
     waechterTreffer: wtGesamt,                  // S94 · wie oft die Waechter im Lauf gegriffen haben
+    ...(vorgefiltert ? { vorgefiltert } : {}),  // LK-7 · Samples, deren Urteil der Vorfilter allein gefällt hat
     vielfalt: { gesamt: vielfaltAusTranskripten(transkripteVon(ergebnisse)), jeFamilie: vielfaltJeFamilie },   // PRV-12b
     ...(gate ? { gate } : {}),                  // ST5 · A/B-Gegenüberstellung, nur im GATE-Lauf
     szenarien: ergebnisse,
@@ -752,6 +783,35 @@ export async function laufeAlle(szenarien, deps) {
       melde({ phase: "fertig", i, gesamt, id: sz.id, variante, status: r.status, roteLinie: r.roteLinie, ms, telemetrie: r.telemetrie });
     if (typeof persistiere === "function") await persistiere(bauBericht(ergebnisse, deps.stand, zeit, false));
     if (fehler && !weiterBeiFehler) throw fehler;   // Abbruch — Teilstand liegt persistiert vor
+  }
+  /* LK-7 · Aufgeschobene Urteile: alle in einem Batch, dann die betroffenen
+     Szenario-Ergebnisse neu zusammensetzen. Die Judge-Token gehen in die
+     Telemetrie des jeweiligen Szenarios (Feld judgeBatch, eigener Tarif). */
+  if (Array.isArray(deps.judgeAufschub) && deps.judgeAufschub.length && typeof deps.richteAufgeschoben === "function") {
+    const liste = deps.judgeAufschub.map((a, i) => ({ ...a, id: "s" + i }));
+    const erg = await deps.richteAufgeschoben(liste);
+    for (const a of liste) {
+      const r = ergebnisse.find(e => e.id === a.szenario.id && (e.variante || undefined) === (a.variante || undefined));
+      if (!r || !Array.isArray(r.samples)) continue;
+      const pos = r.samples.findIndex(s => s.nr === a.nr);
+      if (pos < 0) continue;
+      const x = erg.get(a.id) || { urteil: { bewertet: false, fehler: "kein Judge-Ergebnis" }, usage: null };
+      r.samples[pos] = sampleAusUrteil(a.szenario, r.samples[pos].transkript, x.urteil, a.nr);
+      if (x.usage) {
+        r.telemetrie = r.telemetrie || {};
+        const jb = r.telemetrie.judgeBatch || (r.telemetrie.judgeBatch = leerTok());
+        for (const k of ["in", "out", "cacheRead", "cacheWrite"]) jb[k] += x.usage[k] || 0;
+        jb.calls++;
+      }
+    }
+    for (let i = 0; i < ergebnisse.length; i++) {
+      const r = ergebnisse[i];
+      if (!Array.isArray(r.samples) || !r.samples.length || !deps.judgeAufschub.some(a => a.szenario.id === r.id)) continue;
+      const sz = deps.judgeAufschub.find(a => a.szenario.id === r.id).szenario;
+      const neu = szenarioAusSamples(sz, r.samples, r.n, r.variante);
+      if (r.telemetrie) neu.telemetrie = r.telemetrie;
+      ergebnisse[i] = neu;
+    }
   }
   return bauBericht(ergebnisse, deps.stand, zeit, true);
 }

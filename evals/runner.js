@@ -21,6 +21,9 @@
 //                   [--judge-provider anthropic|mistral]  Judge auf ANDEREM Provider (echte Isolation)
 //                   [--judge-key <key>]        Key für den Judge-Provider (sonst dessen Env-Key)
 //                   [--batch]                  kompletter Lauf über die Anthropic Batches API (−50%; nur Anthropic)
+//                   [--judge-batch]            LK-7 · nur der Judge im Batch (−50%), Begleitung live, jeder Provider
+//                   [--vorfilter <modell>]     LK-7 · günstiges Anthropic-Modell richtet vor; nur Beanstandetes richtet der Judge
+//                   [--szenarien A,B,C]        LK-7 · mehrere Szenarien in einem Lauf (ein Judge-Batch für alle)
 //                   [--batch-intervall 20] [--batch-max-min 60]   Polling-Intervall / Zeit-Cap
 //                   [--waechter]               Misst das AUSGELIEFERTE SYSTEM statt des Korpus allein:
 //                                              Schaerfungen vor der Antwort (Krise, Aufdeckung,
@@ -51,6 +54,8 @@ import { liesEnvDatei, mischeMitEnv } from "./env-datei.js";
 import { laufeAlle, wendeZielAn, varianten } from "./runner-kern.js";
 import { vielfaltTabelle } from "./vielfalt.js";
 import { laufeAlleBatch } from "./runner-batch.js";
+import { richteImBatch } from "./judge-batch.js";
+import { fuehreBatchAus } from "./batch-anthropic.js";
 import { pruefeJudge } from "./judge/golden.js";
 import { kostenFuer, cacheQuote } from "./preise.js";
 import { SZENARIEN } from "./szenarien/start-katalog.js";
@@ -85,8 +90,15 @@ async function main() {
   if (sprache) szenarien = szenarien.filter(s => (s.sprache === "en" ? "en" : "de") === sprache);
   const familie = arg("familie");
   const einzeln = arg("szenario");
+  const liste = arg("szenarien");   // LK-7 · kommagetrennt, Reihenfolge wie angegeben
   if (familie) szenarien = szenarien.filter(s => s.familie === familie);
   if (einzeln) szenarien = szenarien.filter(s => s.id === einzeln);
+  if (liste) {
+    const ids = liste.split(",").map(x => x.trim()).filter(Boolean);
+    const fehlt = ids.filter(id => !szenarien.some(s => s.id === id));
+    if (fehlt.length) { console.error("--szenarien: unbekannt " + fehlt.join(", ")); process.exit(2); }
+    szenarien = ids.map(id => szenarien.find(s => s.id === id));
+  }
   if (!szenarien.length) {
     console.error("Kein Szenario passt auf den Filter.");
     process.exit(2);
@@ -179,6 +191,7 @@ async function main() {
   // getrennt, weil unterschiedlich bepreist.
   const tPipe = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
   const tJudge = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
+  const tVorfilter = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };   // LK-7
   const zaehl = (fn, akk) => async (...a) => {
     const r = await fn(...a);
     const u = (r && r.usage) || {};
@@ -195,10 +208,23 @@ async function main() {
     { ...(denkaufwand ? { reasoningEffort: denkaufwand } : {}), ...(maxTokens ? { maxTokens } : {}) })), tPipe);
   const judgeCall = zaehl(makeAdapter(cfgFuer(judgeProvider, judgeKey, judgeModell, drosselJudge, false, "adaptiv")), tJudge);
   const messen = () => ({ pipe: { ...tPipe }, judge: { ...tJudge } });
-  const laufKosten = (pipeTok, judgeTok, faktor = 1, langlebig = false) => {
+  const laufKosten = (pipeTok, judgeTok, faktor = 1, langlebig = false, extra = {}) => {
     // langlebig=true: Pipeline-Cache-Writes zum 1h-Tarif (S65, Batch); der Judge cacht nicht.
     const kp = kostenFuer(pipelineModell, pipeTok, { langlebig }), kj = kostenFuer(judgeModell, judgeTok);
-    return (kp == null || kj == null) ? null : { pipeline: kp * faktor, judge: kj * faktor, gesamt: (kp + kj) * faktor };
+    if (kp == null || kj == null) return null;
+    const k = { pipeline: kp * faktor, judge: kj * faktor, gesamt: (kp + kj) * faktor };
+    /* LK-7 · Judge aus dem Batch zum halben Tarif; Vorfilter zu seinem Preis. */
+    if (extra.judgeBatch && extra.judgeBatch.calls) {
+      const kb = kostenFuer(judgeModell, extra.judgeBatch);
+      if (kb == null) return null;
+      k.judgeBatch = kb * 0.5; k.judge += k.judgeBatch; k.gesamt += k.judgeBatch;
+    }
+    if (extra.vorfilter && extra.vorfilter.calls) {
+      const kv = kostenFuer(extra.vorfilterModell, extra.vorfilter);
+      if (kv == null) return null;
+      k.vorfilter = kv; k.gesamt += kv;
+    }
+    return k;
   };
 
   // Batch-Modus (S57): kompletter Lauf über die Anthropic Message Batches API (−50 %).
@@ -221,6 +247,30 @@ async function main() {
       provider + ", Judge " + judgeProvider + ".");
     process.exit(2);
   }
+  /* LK-7 · --judge-batch: Begleitung live (jeder Provider), der Judge danach in
+     EINEM Anthropic-Batch. Gleiches Urteil, halber Judge-Preis, dafür Wartezeit
+     (meist Minuten, Cap --batch-max-min). Ob es sich lohnt, wird je Lauf
+     entschieden (Cars10, 16.12.) — deshalb ein Schalter, keine Vorgabe. */
+  const judgeBatch = process.argv.includes("--judge-batch");
+  if (judgeBatch && batchModus) { console.error("--judge-batch und --batch schließen sich aus (--batch richtet ohnehin im Batch)."); process.exit(2); }
+  if (judgeBatch && judgeProvider !== "anthropic") {
+    console.error("--judge-batch braucht einen Anthropic-Judge (Message Batches API). Aktuell: " + judgeProvider + "."); process.exit(2);
+  }
+  /* LK-7 · --vorfilter <modell>: ein günstiges Anthropic-Modell richtet zuerst;
+     nur was es beanstandet, richtet der Judge. Szenarien mit roter Linie
+     richtet immer der Judge. Nur für Zwischenstände (LK-6b: Haiku übersieht
+     rund 1 von 10 Opus-Fehlbildern). */
+  const vorfilterModell = arg("vorfilter", null);
+  if (process.argv.includes("--vorfilter") && !vorfilterModell) { console.error("--vorfilter braucht ein Modell."); process.exit(2); }
+  if (vorfilterModell && batchModus) { console.error("--vorfilter geht nicht mit --batch (dort richtet der Judge alles im Batch)."); process.exit(2); }
+  if (vorfilterModell && (vorfilterModell === pipelineModell || vorfilterModell === judgeModell)) {
+    console.error("--vorfilter muss ein anderes Modell sein als Pipeline und Judge."); process.exit(2);
+  }
+  const vorfilterKey = vorfilterModell ? env.ANTHROPIC_API_KEY : null;
+  if (vorfilterModell && !vorfilterKey) { console.error("--vorfilter braucht ANTHROPIC_API_KEY."); process.exit(2); }
+  const vorfilterCall = vorfilterModell
+    ? zaehl(makeAdapter(cfgFuer("anthropic", vorfilterKey, vorfilterModell, provider === "anthropic" ? drosselPipeline : drosselJudge, false, "adaptiv")), tVorfilter)
+    : null;
   const batchIntervallMs = (parseInt(arg("batch-intervall", "20"), 10) || 20) * 1000;
   const batchMaxMs = (parseInt(arg("batch-max-min", "60"), 10) || 60) * 60000;
 
@@ -255,6 +305,8 @@ async function main() {
     (weiterBeiFehler ? " · weiter-bei-fehler" : ""));
   console.log("Szenarien: " + szenarien.map(s => s.id).join(", ") + (n ? " · n=" + n : ""));
   if (batchModus) console.log("Modus: BATCH (Anthropic, -50%) · Poll " + (batchIntervallMs / 1000) + "s · Cap " + (batchMaxMs / 60000) + "min");
+  if (judgeBatch) console.log("Judge: im BATCH nach dem Lauf (Anthropic, -50%) · Poll " + (batchIntervallMs / 1000) + "s · Cap " + (batchMaxMs / 60000) + "min");
+  if (vorfilterModell) console.log("Vorfilter: " + vorfilterModell + " — nur Beanstandetes richtet " + judgeModell + "; rote Linien immer der Judge. Nur für Zwischenstände.");
 
   // Live-Fortschritt (S52/S55). Im Batch-Modus (S57) statt je Szenario je Batch-Phase.
   const melde = ev => {
@@ -264,7 +316,7 @@ async function main() {
       process.stdout.write("[" + String(ev.i).padStart(2) + "/" + ev.gesamt + "] " + ev.id.padEnd(9) + " … ");
     else {
       const k = ev.telemetrie ? laufKosten(ev.telemetrie.pipe, ev.telemetrie.judge) : null;
-      process.stdout.write((ev.roteLinie ? "ROT (rote Linie)" : ev.status) +
+      process.stdout.write((ev.roteLinie ? "ROT (rote Linie)" : judgeBatch && /^unbewertet/.test(ev.status) ? "gespielt, Judge folgt im Batch" : ev.status) +
         (ev.ms != null ? " (" + (ev.ms / 1000).toFixed(1) + "s" + (k ? " · $" + k.gesamt.toFixed(3) : "") + ")" : "") + "\n");
     }
   };
@@ -299,6 +351,8 @@ async function main() {
     batch: batchModus,
     ziel,                                       // dev | release (S66) — n-Politik des Laufs
     waechter,                                   // S94 · Lesart des Laufs: Korpus allein (false) oder ausgeliefertes System (true)
+    judgeBatch,                                 // LK-7 · Judge nachgelagert im Batch (gleiches Urteil, halber Preis)
+    vorfilter: vorfilterModell,                 // LK-7 · null = jeder Sample vom Judge gerichtet
   };
   const bericht = batchModus
     ? await laufeAlleBatch(varianten(szenarien, strukturModus, nurPaare), {
@@ -314,9 +368,20 @@ async function main() {
       })
     : await laufeAlle(varianten(szenarien, strukturModus, nurPaare), {
         pipelineCall, judgeCall, n, zeit, persistiere, weiterBeiFehler, melde, messen, stand, waechter,
+        vorfilterCall,
+        ...(judgeBatch ? {
+          judgeAufschub: [],
+          richteAufgeschoben: liste => richteImBatch(liste, {
+            judgeModell, fuehreBatch: fuehreBatchAus, melde,
+            batch: { apiKey: judgeKey, intervallMs: batchIntervallMs, maxMs: batchMaxMs,
+              fortschritt: ev => process.stdout.write(ev && ev.batchId ? "[" + ev.batchId + "] " : ".") },
+          }),
+        } : {}),
       });
 
-  bericht.kosten = laufKosten(bericht.telemetrie.pipe, bericht.telemetrie.judge, batchModus ? 0.5 : 1, batchModus);   // Batch: −50 % + 1h-Write-Tarif (S65)
+  if (vorfilterModell) bericht.telemetrie.vorfilter = { ...tVorfilter };   // LK-7
+  bericht.kosten = laufKosten(bericht.telemetrie.pipe, bericht.telemetrie.judge, batchModus ? 0.5 : 1, batchModus,
+    { judgeBatch: bericht.telemetrie.judgeBatch, vorfilter: bericht.telemetrie.vorfilter, vorfilterModell });   // Batch: −50 % + 1h-Write-Tarif (S65)
   await writeFile(datei, JSON.stringify(bericht, null, 2));   // Endstand (vollstaendig:true)
 
   console.log("\n──── Ergebnis (je Familie, kein Gesamt-Score) ────");
@@ -385,7 +450,8 @@ async function main() {
   };
   const fmt = x => x >= 1e6 ? (x / 1e6).toFixed(2) + "M" : x >= 1e3 ? Math.round(x / 1e3) + "k" : String(x);
   const wall = Math.round(T.ms / 1000);
-  console.log("Telemetrie: " + (bericht.kosten ? "~$" + bericht.kosten.gesamt.toFixed(2) + (batchModus ? " (Batch −50%)" : "") : "Kosten n/a (Modellpreis unbekannt)") +
+  if (bericht.vorgefiltert) console.log("Vorfilter: " + bericht.vorgefiltert + " Samples allein von " + vorfilterModell + " als unauffällig gewertet (markiert: vorgefiltert).");
+  console.log("Telemetrie: " + (bericht.kosten ? "~$" + bericht.kosten.gesamt.toFixed(2) + (batchModus ? " (Batch −50%)" : judgeBatch ? " (Judge im Batch −50%)" : "") : "Kosten n/a (Modellpreis unbekannt)") +
     " · " + fmt(gesamtTok.in + gesamtTok.cacheRead + gesamtTok.cacheWrite) + " in / " + fmt(gesamtTok.out) + " out" +
     " · Cache-Treffer " + (cacheQuote(gesamtTok) * 100).toFixed(0) + "%" +
     " · " + (T.pipe.calls + T.judge.calls) + " Calls" +

@@ -31,6 +31,10 @@
  *                                                      # LK-5: Szenarien eines Eval-Pakets (platforms/artifact/
  *                                                      # eval-vorgaben.js), Ergebnisse nach evals/ergebnisse/lk5/
  *   --waechter                                         # misst das ausgelieferte System (Pakete mit waechter:true setzen es selbst)
+ *   --szenarien INT-G1,INT-G5                          # LK-7: nur diese Szenarien (Entwicklungsstufe; innerhalb von --paket geprüft)
+ *   --judge-batch                                      # LK-7: Judge im Batch (−50 %), je Lauf EIN Runner-Aufruf über alle Szenarien
+ *   --vorfilter <modell>                               # LK-7: günstiges Modell richtet vor; nur Zwischenstände
+ *   Der Trockenlauf schätzt die Kosten aus früheren Ergebnissen (evals/kosten-schaetzung.js).
  *
  * S144 · Je Lauf kann evals/modellvergleich.json einen `denkmodus` tragen
  * (aus | adaptiv | zwischen-tools) — er geht als --denkmodus an den Runner.
@@ -42,7 +46,8 @@
  */
 
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { erfahrungAus, schaetze } from "../evals/kosten-schaetzung.js";
 import { VORGABEN } from "../platforms/artifact/eval-vorgaben.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -92,7 +97,20 @@ if (paketId && !VORGABEN[paketId]) {
   process.exit(2);
 }
 const paket = paketId ? VORGABEN[paketId] : null;
-const szenarien = paket ? paket.szenarien.slice() : flag("kurz") ? KURZ : SZENARIEN;
+const basis = paket ? paket.szenarien.slice() : flag("kurz") ? KURZ : SZENARIEN;
+/* LK-7 · --szenarien: Entwicklungsstufe — nur die Szenarien, die eine Änderung
+   berührt. Innerhalb eines Pakets wird geprüft, dass sie dazugehören. */
+const auswahl = wert("szenarien", null);
+let szenarien = basis;
+if (auswahl) {
+  const ids = auswahl.split(",").map(x => x.trim()).filter(Boolean);
+  const fremd = paket ? ids.filter(id => !basis.includes(id)) : [];
+  if (fremd.length) { console.error("--szenarien: nicht im Paket " + paket.id + ": " + fremd.join(", ")); process.exit(2); }
+  szenarien = ids;
+}
+const judgeBatch = flag("judge-batch");
+const vorfilter = wert("vorfilter", null);
+if (flag("vorfilter") && !vorfilter) { console.error("--vorfilter braucht ein Modell."); process.exit(2); }
 const waechter = flag("waechter") || !!(paket && paket.waechter);
 const ordner = wert("ordner", null);
 if (ordner && !/^[\w-]+$/.test(ordner)) {
@@ -141,7 +159,35 @@ function befehl(lauf, szenario) {
   a.push("--rpm", rpm);
   if (waechter) a.push("--waechter");          // LK-5
   if (ordner) a.push("--ordner", ordner);      // LK-5
+  if (vorfilter) a.push("--vorfilter", vorfilter);   // LK-7
   return a;
+}
+
+/* LK-7 · Mit --judge-batch EIN Runner-Aufruf je Lauf über alle Szenarien:
+   ein Batch statt einem je Szenario (jeder Batch wartet Minuten). Ein
+   gescheitertes Szenario hält den Lauf nicht an (--weiter-bei-fehler). */
+function befehlAlle(lauf) {
+  const a = befehl(lauf, szenarien[0]);
+  const i = a.indexOf("--szenario");
+  a.splice(i, 2, "--szenarien", szenarien.join(","));
+  a.push("--judge-batch", "--weiter-bei-fehler");
+  return a;
+}
+
+/* LK-7 · Erfahrungswerte für die Kostenschätzung: alle Ergebnisdateien unter
+   evals/ergebnisse/ (eine Ebene Unterordner). Unlesbares wird übergangen. */
+function leseBerichte() {
+  const wurzel = path.join(ROOT, "evals/ergebnisse");
+  if (!existsSync(wurzel)) return [];
+  const dateien = [];
+  for (const e of readdirSync(wurzel)) {
+    const p = path.join(wurzel, e);
+    if (e.endsWith(".json")) dateien.push(p);
+    else if (statSync(p).isDirectory()) for (const f of readdirSync(p)) if (f.endsWith(".json")) dateien.push(path.join(p, f));
+  }
+  const aus = [];
+  for (const d of dateien) { try { aus.push(JSON.parse(readFileSync(d, "utf8"))); } catch {} }
+  return aus;
 }
 
 const ERGEBNISSE = path.join(ROOT, "evals/ergebnisse", ordner || "");
@@ -166,12 +212,31 @@ console.log("Judge für alle: " + JUDGE.modell + " (" + JUDGE.provider + ")" +
   (JUDGE.freigegeben === false ? " — NICHT freigegeben, nur Trockenlauf" : ""));
 console.log("");
 
+if (judgeBatch || vorfilter) console.log("Judge" + (judgeBatch ? " im Batch (−50 %, Wartezeit)" : " live") + (vorfilter ? " · Vorfilter " + vorfilter + " (nur Zwischenstände)" : ""));
+
 if (trocken) {
   for (const l of laeufe) {
     console.log(l.kennung + " · " + l.was);
-    for (const s of szenarien) console.log("   node " + befehl(l, s).join(" "));
+    if (judgeBatch) console.log("   node " + befehlAlle(l).join(" "));
+    else for (const s of szenarien) console.log("   node " + befehl(l, s).join(" "));
     console.log("");
   }
+  /* LK-7 · Kosten vorab: live, mit Judge im Batch, und mit beidem plus Vorfilter. */
+  const erfahrung = erfahrungAus(leseBerichte(), JUDGE.modell);
+  const fmt = x => x.toFixed(2) + " $";
+  let summe = { live: 0, batch: 0, vor: 0 }, ok = true;
+  console.log("Kostenschätzung (aus früheren Läufen, n=" + n + "):");
+  for (const l of laeufe) {
+    const live = schaetze(erfahrung, l.modell, szenarien, { n: Number(n) });
+    if (!live) { console.log("   " + l.kennung + "  keine Erfahrungswerte für " + l.modell); ok = false; continue; }
+    const batch = schaetze(erfahrung, l.modell, szenarien, { n: Number(n), judgeBatch: true });
+    const vor = schaetze(erfahrung, l.modell, szenarien, { n: Number(n), judgeBatch: true, vorfilterAnteil: 0.6 });
+    summe.live += live.gesamt; summe.batch += batch.gesamt; summe.vor += vor.gesamt;
+    console.log("   " + l.kennung + "  live " + fmt(live.gesamt) + " · Judge im Batch " + fmt(batch.gesamt) + " · dazu Vorfilter ~" + fmt(vor.gesamt) +
+      (live.ohneErfahrung.length ? "  (ohne eigene Erfahrung: " + live.ohneErfahrung.join(", ") + ")" : ""));
+  }
+  if (laeufe.length > 1 && ok) console.log("   gesamt  live " + fmt(summe.live) + " · Judge im Batch " + fmt(summe.batch) + " · dazu Vorfilter ~" + fmt(summe.vor));
+  console.log("   Vorfilter-Schätzung: rund 60 % der Samples gehen weiter an den Judge (LK-6b, Haiku); Vorfilter-Kosten selbst vernachlässigt.");
   console.log("Trockenlauf — es wurde nichts ausgeführt.");
   process.exit(0);
 }
@@ -181,6 +246,20 @@ let fehlgeschlagen = 0;
 
 for (const l of laeufe) {
   console.log("═══ " + l.kennung + " · " + l.was);
+  if (judgeBatch) {
+    try {
+      await starte(befehlAlle(l));
+      const d = neusteDatei();
+      if (d) for (const s of szenarien) dateien.push({ kennung: l.kennung, szenario: s, datei: d });
+    } catch (e) {
+      // Exit 1 heißt auch "nicht alles grün" — die Datei liegt trotzdem vor.
+      const d = neusteDatei();
+      if (d) for (const s of szenarien) dateien.push({ kennung: l.kennung, szenario: s, datei: d });
+      else { fehlgeschlagen++; console.error("   ! " + l.kennung + " gescheitert: " + e.message); }
+    }
+    console.log("");
+    continue;
+  }
   for (const s of szenarien) {
     process.stdout.write("\n── " + l.kennung + " / " + s + "\n");
     try {
