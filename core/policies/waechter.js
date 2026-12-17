@@ -29,6 +29,11 @@ export const SCHAERFUNGEN = Object.freeze({
   entwicklung:    k => baueKartenSchaerfung(() => k().waechter.entwicklung),
   // PRV-11.5 · Lage-Karte (vor den Theorie-Karten; bisher nur im Reflexionsgespräch).
   skepsis:        k => baueKartenSchaerfung(() => k().waechter.skepsis),
+  // AR-1 · S4 · Karten fuer seltene Fragen (im Kern bleibt je ein Halbsatz).
+  wortKlaerung:   k => baueKartenSchaerfung(() => k().waechter.wortKlaerung),
+  versehen:       k => baueKartenSchaerfung(() => k().waechter.versehen),
+  schiedsrichter: k => baueKartenSchaerfung(() => k().waechter.schiedsrichter),
+  protokoll:      k => baueKartenSchaerfung(() => k().waechter.protokoll),
 });
 
 /** Übergabe-Prüfungen: Art → (eintrag, k) ⇒ (text, engine) ⇒ Kennung|null. */

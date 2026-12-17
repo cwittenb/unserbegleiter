@@ -52,7 +52,7 @@ describe("PRV-11.2 · MODERATION im Moment", () => {
     expect(DE).toMatch(/möchtest du einen Vorschlag hören\?/);
   });
   it("unberührt: Schiedsrichter-Verweigerung, Balancing, Reibung aushalten", () => {
-    expect(DE).toMatch(/Schiedsrichter-Verweigerung, wörtlich/);
+    expect(DE).toMatch(/Schiedsrichter-Verweigerung: Um ein Urteil gebeten/);   // AR-1 · S4: Wortlaut in der Karte
     expect(DE).toMatch(/Balancing OHNE Zähler/);
     expect(DE).toMatch(/Reibung aushalten/);
   });

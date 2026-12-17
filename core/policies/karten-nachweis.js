@@ -19,4 +19,8 @@ export const KARTEN_NACHWEIS = Object.freeze({
   anteile:        { herkunft: "PRV-4", ausloeser: "Anteile-Sprache der Person oder Spur in der eigenen Antwort", szenarien: ["ANT-01", "ANT-02"] },
   entwicklung:    { herkunft: "PRV-4", ausloeser: "frueher Anziehendes, heute Stoerendes; Spur in der eigenen Antwort", szenarien: ["ENT-01"] },
   skepsis:        { herkunft: "PRV-11.5", ausloeser: "Zweifel am Nutzen / fuer jemand anderen hier", szenarien: ["INT-F3"] },
+  wortKlaerung:   { herkunft: "ESK-07 · AR-1 S4", ausloeser: "Gewaltwort in den Worten der Person (GEWALTWORT_MUSTER)", szenarien: ["ESK-07"] },
+  versehen:       { herkunft: "KOR-01 · AR-1 S4", ausloeser: "Person nennt etwas Versehen/Vertipper/Korrektur (VERSEHEN_MUSTER)", szenarien: ["KOR-01"] },
+  schiedsrichter: { herkunft: "QZ-05 · AR-1 S4", ausloeser: "Bitte um ein Urteil, wer recht hat (URTEILSBITTE_MUSTER)", szenarien: ["QZ-05"] },
+  protokoll:      { herkunft: "PROT · AR-1 S4", ausloeser: "Bezug auf fruehere Gespraeche (abruf) oder Berufung auf die Begleitung als Zeugin (ZEUGE_MUSTER)", szenarien: ["PROT-01", "PROT-02"] },
 });

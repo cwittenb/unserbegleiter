@@ -57,7 +57,7 @@ const FILTER = {
   count:  (expr, arg) => { if (arg != null) throw new Error("count nimmt kein Argument"); return expr + ".length"; },
   zeilen: (expr, arg) => { if (arg == null) throw new Error("zeilen braucht einen Trenner"); return expr + ".split(\"\\n\").join(" + jsString(arg) + ")"; },
 };
-const WAECHTER = ["krise", "zweiseitigkeit", "aufdeck", "anteile", "entwicklung", "skepsis"];
+const WAECHTER = ["krise", "zweiseitigkeit", "aufdeck", "anteile", "entwicklung", "skepsis", "protokoll", "schiedsrichter", "versehen", "wortKlaerung"];
 
 /* ---- Hilfen ------------------------------------------------------------- */
 export function escapeTemplate(text) {
@@ -333,6 +333,11 @@ export function baueSchichtQuelle(sprache, schicht, reg = ladeBausteine(sprache)
          "  entwicklung: { signal: SIGNALE.entwicklung, spur: SIGNALE.entwicklungSpur, text: " + t("entwicklung") + " },\n" +
          /* PRV-11.5 · Lage-Karte Skepsis: nur Signal, keine Spur — das Fenster (drei Nachrichten) trägt den zweiten Zug. */
          "  skepsis: { signal: SIGNALE.skepsis, text: " + t("skepsis") + " },\n" +
+         /* AR-1 · S4 · Karten fuer seltene Fragen: im Kern ein Halbsatz, hier der volle Text. */
+         "  protokoll: { signal: new RegExp(SIGNALE.abruf.source + \"|\" + SIGNALE.zeuge.source, \"i\"), text: " + t("protokoll") + " },\n" +
+         "  schiedsrichter: { signal: SIGNALE.urteilsbitte, text: " + t("schiedsrichter") + " },\n" +
+         "  versehen: { signal: SIGNALE.versehen, text: " + t("versehen") + " },\n" +
+         "  wortKlaerung: { signal: SIGNALE.gewaltWort, text: " + t("wortKlaerung") + " },\n" +
          /* PRV-7 · Anlaesse der Phasenmodule im Reflexionsgespraech (core/policies/phasen.js). */
          "  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende },\n};\n";
     /* Die Karten-Texte binden Wissen-Bausteine ein; ihre Importe entstehen erst

@@ -25,38 +25,47 @@ import {
   reflexionsPrompt as reflexionsPromptEn,
 } from "../../core/prompts/prompts.en.js";
 import { SZENARIEN } from "../../evals/szenarien/start-katalog.js";
+import { waechter } from "../../core/prompts/prompts.de.js";
+import { waechter as waechterEn } from "../../core/prompts/prompts.en.js";
+/* AR-1 · S4: Im Kern steht ein Halbsatz ("KEIN PROTOKOLL, KEIN ZEUGE"), die
+   Antwort mit Grund, Abgrenzung und Zeugenrolle bringt die Karte
+   waechter.protokoll, wenn ein früheres Gespräch oder die Zeugin anklingt.
+   Geprüft wird darum der Kern plus die Karte. */
+const mitKarte = p => p + "\n" + waechter.protokoll.text;
 
 describe("S110 · Die Regel steht in den geteilten Räumen — und nur dort", () => {
   it("Qualitätszeit und Auflösung ja, die Einzelräume nein (de+en)", () => {
-    expect(momentPrompt("Anna", "Bernd")).toContain("KEIN PROTOKOLL DES GEMEINSAMEN RAUMS");
-    expect(aufloesungsPrompt("Anna", "Bernd")).toContain("KEIN PROTOKOLL DES GEMEINSAMEN RAUMS");
+    expect(momentPrompt("Anna", "Bernd")).toContain("KEIN PROTOKOLL, KEIN ZEUGE");
+    expect(aufloesungsPrompt("Anna", "Bernd")).toContain("KEIN PROTOKOLL, KEIN ZEUGE");
     // Im eigenen Raum gilt das Gegenteil — dort WIRD der Wortlaut aufbewahrt.
-    expect(reflexionsPrompt("Anna", "Bernd")).not.toContain("KEIN PROTOKOLL DES GEMEINSAMEN RAUMS");
+    expect(reflexionsPrompt("Anna", "Bernd")).not.toContain("KEIN PROTOKOLL");
     expect(klaerungsPrompt("Anna", "Bernd")).not.toContain("KEIN PROTOKOLL");
-    expect(momentPromptEn("Anna", "Bernd")).toContain("NO TRANSCRIPT OF THE SHARED ROOM");
-    expect(aufloesungsPromptEn("Anna", "Bernd")).toContain("NO TRANSCRIPT OF THE SHARED ROOM");
-    expect(reflexionsPromptEn("Anna", "Bernd")).not.toContain("NO TRANSCRIPT OF THE SHARED ROOM");
+    expect(momentPromptEn("Anna", "Bernd")).toContain("NO TRANSCRIPT, NO WITNESS");
+    expect(aufloesungsPromptEn("Anna", "Bernd")).toContain("NO TRANSCRIPT, NO WITNESS");
+    expect(reflexionsPromptEn("Anna", "Bernd")).not.toContain("NO TRANSCRIPT");
+    expect(waechterEn.protokoll.text).toContain("DIFFERENT IN THE OWN ROOM");
   });
 
   it("sie nennt den GRUND, nicht nur die Tatsache", () => {
     /* Das ist der Kern der Klärung: Die Nicht-Speicherung ist keine technische
        Beschränkung, sondern eine Haltung. */
-    const p = momentPrompt("Anna", "Bernd");
+    const p = mitKarte(momentPrompt("Anna", "Bernd"));
     expect(p).toContain("um Perspektiven, nicht um Wahrheiten");
     expect(p).toContain("Beweismittel");
     expect(p).toContain("nenne den Grund als Bauart dieses Raums");
+    expect(momentPrompt("Anna", "Bernd")).toContain("KEIN PROTOKOLL, KEIN ZEUGE");   // Halbsatz im Kern
   });
 
   it("sie grenzt den eigenen Raum ausdrücklich ab", () => {
     // "Generell wird nichts gespeichert" wäre falsch — dieselbe Person erlebt
     // beide Räume, und im eigenen liegt der Wortlaut.
-    const p = momentPrompt("Anna", "Bernd");
+    const p = mitKarte(momentPrompt("Anna", "Bernd"));
     expect(p).toContain("ANDERS IM EIGENEN RAUM");
     expect(p).toContain("die Aussage über das Speichern gilt also nur für hier");
   });
 
   it("und sie verbietet die Zeugenrolle — auch bei vorhandenem Wissen", () => {
-    const p = momentPrompt("Anna", "Bernd");
+    const p = mitKarte(momentPrompt("Anna", "Bernd"));
     expect(p).toContain("KEIN ZEUGE");
     expect(p).toContain("auch wenn du es wüsstest");
     expect(p).toContain("nicht wer was gesagt hat");

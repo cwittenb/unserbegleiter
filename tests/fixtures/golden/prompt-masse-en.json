@@ -8,10 +8,10 @@
   },
   "sessions": {
     "solo": {
-      "zeichen": 40244,
-      "tokenSchaetzung": 11836,
+      "zeichen": 39631,
+      "tokenSchaetzung": 11656,
       "zeilen": 73,
-      "langeZeilen": 19,
+      "langeZeilen": 18,
       "capsWoerter": 227,
       "genauWoerter": 0,
       "verstossWoerter": 0,
@@ -27,18 +27,18 @@
       }
     },
     "moment": {
-      "zeichen": 36321,
-      "tokenSchaetzung": 10683,
+      "zeichen": 35490,
+      "tokenSchaetzung": 10438,
       "zeilen": 60,
-      "langeZeilen": 20,
-      "capsWoerter": 181,
+      "langeZeilen": 19,
+      "capsWoerter": 174,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
       "blockSpezZeichen": 344,
       "wiederholungen": {
         "markeLetzteZeile": 3,
-        "richterposition": 7,
+        "richterposition": 8,
         "ichRahmung": 1,
         "hypothese": 2,
         "notFrage": 0,
@@ -65,11 +65,11 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 32658,
-      "tokenSchaetzung": 9605,
+      "zeichen": 31943,
+      "tokenSchaetzung": 9395,
       "zeilen": 63,
-      "langeZeilen": 19,
-      "capsWoerter": 123,
+      "langeZeilen": 18,
+      "capsWoerter": 116,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,

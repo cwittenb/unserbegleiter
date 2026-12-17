@@ -47,7 +47,9 @@ export const POLICY_KATALOG = Object.freeze({
      einer Frage (S99.3). */
   solo: {
     // PRV-11.5 · Lage-Karte Skepsis zuerst (Kette: Lage vor Theorie; nie zwei Karten im selben Zug).
-    schaerfungen: ["skepsis", "anteile", "entwicklung"],
+    // AR-1 · S4 · Wort-Klärung (Sicherheit) vor Skepsis (Lage) vor Versehen (Anlass); bis zu drei Karten je Zug (waechter.js).
+    schaerfungen: ["wortKlaerung", "skepsis", "versehen", "anteile", "entwicklung"],
+    kartenJeZug: 3,
     // PRV-7 · Kern + Module (Einstieg, Teilen, Abruf) nur bei Anlass (core/policies/phasen.js).
     phasen: "solo",
     pruefungen: [
@@ -58,7 +60,8 @@ export const POLICY_KATALOG = Object.freeze({
      Übergaben: MOMENT-BLOCK ohne Anlass-Pflicht; [[META-REVEALED]] allein in
      der letzten Zeile (S103). */
   moment: {
-    schaerfungen: ["krise", "zweiseitigkeit", "anteile", "entwicklung"],
+    schaerfungen: ["krise", "zweiseitigkeit", "schiedsrichter", "protokoll", "anteile", "entwicklung"],
+    kartenJeZug: 3,   // AR-1 · S4
     // PRV-7m · Kern + Module (Ankommen, Aufdeckung, Abschluss) nur bei Anlass (core/policies/phasen.js).
     phasen: "moment",
     pruefungen: [
@@ -78,7 +81,8 @@ export const POLICY_KATALOG = Object.freeze({
      vor Zweiseitigkeit. Übergabe: eine Aufdeck-Marke neben einer Frage wird
      nicht ausgeführt (S72/S101). */
   gemeinsam: {
-    schaerfungen: ["aufdeck", "krise", "zweiseitigkeit", "anteile", "entwicklung"],
+    schaerfungen: ["aufdeck", "krise", "zweiseitigkeit", "protokoll", "anteile", "entwicklung"],
+    kartenJeZug: 3,   // AR-1 · S4
     // PRV-6 · Kern + Phasenmodul (Auftakt / Ablauf / Befund, + Wiedereinstieg) (core/policies/phasen.js).
     phasen: "gemeinsam",
     pruefungen: [

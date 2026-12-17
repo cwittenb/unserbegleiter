@@ -7,77 +7,77 @@
     "nameB": "Bernd"
   },
   "kern": {
-    "solo": 17768,
-    "moment": 25823,
-    "gemeinsam": 18617,
+    "solo": 17155,
+    "moment": 24992,
+    "gemeinsam": 17902,
     "einzel": 12776
   },
   "kernZuwachs": [],
   "zuege": {
     "solo": {
       "anfang": {
-        "kern": 17768,
+        "kern": 17155,
         "modul": 2175,
         "karten": 0,
-        "gesamt": 19943
+        "gesamt": 19330
       },
       "mitte": {
-        "kern": 17768,
+        "kern": 17155,
         "modul": 0,
         "karten": 0,
-        "gesamt": 17768
+        "gesamt": 17155
       },
       "mitteTeilen": {
-        "kern": 17768,
+        "kern": 17155,
         "modul": 6088,
         "karten": 0,
-        "gesamt": 23856
+        "gesamt": 23243
       },
       "abschluss": {
-        "kern": 17768,
+        "kern": 17155,
         "modul": 17572,
         "karten": 0,
-        "gesamt": 35340
+        "gesamt": 34727
       }
     },
     "moment": {
       "anfang": {
-        "kern": 25823,
-        "modul": 5556,
+        "kern": 24992,
+        "modul": 5701,
         "karten": 0,
-        "gesamt": 31379
+        "gesamt": 30693
       },
       "mitte": {
-        "kern": 25823,
+        "kern": 24992,
         "modul": 0,
         "karten": 0,
-        "gesamt": 25823
+        "gesamt": 24992
       },
       "abschluss": {
-        "kern": 25823,
+        "kern": 24992,
         "modul": 4797,
         "karten": 0,
-        "gesamt": 30620
+        "gesamt": 29789
       }
     },
     "gemeinsam": {
       "anfang": {
-        "kern": 18617,
+        "kern": 17902,
         "modul": 6590,
         "karten": 0,
-        "gesamt": 25207
+        "gesamt": 24492
       },
       "mitte": {
-        "kern": 18617,
+        "kern": 17902,
         "modul": 6511,
         "karten": 0,
-        "gesamt": 25128
+        "gesamt": 24413
       },
       "befund": {
-        "kern": 18617,
+        "kern": 17902,
         "modul": 8055,
         "karten": 0,
-        "gesamt": 26672
+        "gesamt": 25957
       }
     },
     "einzel": {
