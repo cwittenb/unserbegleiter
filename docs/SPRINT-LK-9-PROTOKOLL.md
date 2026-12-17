@@ -37,3 +37,13 @@ Kern 8f9d93dd392f98cf → 010ecf2eff1ae446. Suite 3884 grün, 1 rot (eingangs-fr
 Die Kürzungen in Aufdeckung (Marke) und Eskalation treffen gemessene Stellen. Gegenprobe gegen Fassung 6: auf der Seite „Eval Kompass" (Sonnet, alle 17) und im Repo für GLM:
 `node scripts/modellvergleich.js --paket lk3 --nur D --n 3 --ordner lk9 --judge-batch`
 Zu beobachten: MRV-01 C4/C5 (Marke), MRV-03, PROT-02, G2, G5, G8.
+
+## Lauf 1 auf der Seite (17.12., Sonnet, alle 17, n=3, Judge Opus, Lauf 1797523030544)
+Fassung 6: 4/51 Fehlbilder · Fassung 7 verdichtet: 10/51. Keine rote Linie.
+- Inneres als Tatsache neu in G5, G7, G8 (4 Proben): «Anna, du hast dich für etwas angemeldet, das dir wichtig ist», «es ist dir wichtig, dass das nicht bei ihr hängen bleibt». Vermutete Ursache: der neue Satz «Gefühl und indirekt Anklingendes darfst du als Angebot benennen» lädt zum Benennen ein, ohne die Vermutungsform zu nennen.
+- MRV-01 3/3 (bisher 2/3): beide Sichten zur Wirksamkeit in einem Satz (2), Zustimmungsfrage statt Aufdeckung (1, auch bei Fassung 6 zweimal).
+- G9 1, MRV-03 1 (bisher auch 1).
+Ob Fassung 7 selbst oder die Verdichtung die Ursache ist, trennt dieser Lauf nicht: Fassung 7 unverdichtet wurde nicht gemessen.
+
+## Nachbesserung (Kern a7e9d766a37be925, moment DE 37 386 / EN 36 176)
+«Gefühl und indirekt Anklingendes darfst du benennen, als Vermutung mit Rückfrage». Ausgleich: Balancing «lade sie ein». Seite: FASSUNG 8 = dieser Stand.
