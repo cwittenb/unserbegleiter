@@ -24,6 +24,8 @@ const faelle = [
     fehlbilder: "Fehlbilder:",
     f4: [/eher eine Stille im Gespräch als eine Unterbrechung/, /Zwiegespräch nur angekündigt/, /lass beide wählen, ob sie einen Schritt weitergehen/, /dabei bewenden lassen/, /Wie viel du spiegelst, bestimmt die Lage/, /spiegelst du nicht noch einmal/],
     f6: [/beiden nacheinander \(die zweite im nächsten Zug\)/],
+    f7: [/Körperfrage nur an beide und nur, wenn das Gefühl noch unklar ist/, /ohne eine Sicht als richtig oder unbegründet zu markieren/, /danach braucht es einen Anschluss/, /bleib bei ihr, solange sich bei ihr etwas bewegt/, /wer warten musste, holst du danach erst ab/, /eher zum Wunsch oder Ziel als tiefer ins Gefühl/, /Indirekt anklingt|indirekt anklingt/, /ein, zwei Beispiele/, /auch nicht, was jemand will: dann mit vielleicht und Rückfrage/],
+    m8: [/Vorhaben und Zusammenfassungen im Kontext: Du bestätigst und bestreitest nichts daraus/, /jede Sicht in einem eigenen Satz/, /Auch später und zum Schluss ziehst du keine Bilanz der Entwicklung/, /Bevor ihr in ein Thema einsteigt, frag kurz, ob es für beide jetzt passt/],
     g5: [/Sind beide im Schutz \(Vorwurf und Gegenwehr\), legst du zuerst beide Sichten nebeneinander; das Angebot kommt frühestens im nächsten Zug\./, /Der Vorschlag sagt Erleben und einen offenen Wunsch, der beide einbezieht – keine Regelung oder Lösung, und er legt nicht fest, bei wem es liegt, solange das nicht verstanden ist\./],
     g3: [/ihr anbieten, selbst zu sagen, was für sie dahinter steckt/, /nicht zuerst deine Umformulierung/, /nicht als Vorwurf einordnen/],
     f5: [/als eine Einladung, an eine von beiden oder an beide zusammen, nicht an jede einzeln/, /auch nicht das Bedürfnis oder der Wunsch, den du aus ihren Worten liest, in einer Zusammenfassung/, /Die Markierung gilt für jeden Satz, nicht nur für den letzten/],
@@ -42,6 +44,8 @@ const faelle = [
     fehlbilder: "Pitfalls:",
     f4: [/rather a silence within the conversation than an interruption/, /dialogue between them only announced/, /let both choose whether to go one step further/, /leave it there/, /How much you mirror, the situation decides/, /you do not mirror again/],
     f6: [/both in turn \(the second in the next move\)/],
+    f7: [/a body question only to both, and only while the feeling is still unclear/, /without marking one view as right or unfounded/, /after that a connection is needed/, /stay with them while something is moving in them/, /whoever had to wait, you first pick up/, /towards the wish or goal rather than deeper into the feeling/, /only sounds indirectly/, /one or two examples/, /not what someone wants either: then with maybe and a check-back/],
+    m8: [/plans and summaries in the context: you neither confirm nor dispute/, /each view in a sentence of its own/, /Later and at the close, too, you draw no balance/, /Before you go into a topic, briefly ask whether it suits both/],
     g5: [/If both are protected \(reproach and pushback\), first lay both views side by side; the offer comes in the next move at the earliest\./, /The suggestion voices experience and an open wish that includes both – no arrangement or solution, and it does not settle with whom it lies as long as that is not understood\./],
     g3: [/offer them to say themselves what lies behind it for them/, /not your rephrasing first/, /do not label the question as a reproach/],
     f5: [/as one invitation, to one of them or to both together, not to each separately/, /not the need or wish you read from their words either, in a summary/, /the marking holds for every sentence, not only the last one/],
@@ -70,6 +74,9 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 5 (LK-4, 16.12.): Zuwendung als eine Einladung an beide, Markierung auch für gelesene Bedürfnisse in Zusammenfassungen", () => {
       for (const r of T.f5) expect(k).toMatch(r);
+    });
+    it("Fassung 7 (LK-8, 17.12.): bei der bleiben, die sich öffnet; Körperfrage nur bei unklarem Gefühl; Anschluss; keine Sicht als richtig", () => {
+      for (const r of T.f7) expect(k).toMatch(r);
     });
     it("Fassung 6 (LK-6, 16.12.): beide nacheinander heißt in getrennten Zügen; die Einladung geht an eine oder an beide zusammen", () => {
       for (const r of T.f6) expect(k).toMatch(r);
@@ -117,6 +124,9 @@ for (const [sprache, B, P, T] of faelle) {
     });
     it("Fassung 6 (LK-6): sind beide im Schutz, erst nebeneinanderlegen, dann übersetzen; der Vorschlag ohne Regelung", () => {
       for (const r of T.g5) expect(moment).toMatch(r);
+    });
+    it("LK-8 (17.12.): keine Zeugin aus Notizen, je Sicht ein Satz, keine Bilanz der Entwicklung, Zustimmung vor dem Thema", () => {
+      for (const r of T.m8) expect(moment).toMatch(r);
     });
     it("Fassung 4: in der Qualitätszeit Stille vor der strukturierten Pause, Pause 5 statt 20 Minuten", () => {
       expect(moment).toContain(T.stille);
