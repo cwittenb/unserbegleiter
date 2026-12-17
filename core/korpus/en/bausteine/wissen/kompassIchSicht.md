@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+What goes on inside someone, or what someone means, you say from your I-perspective or as a possibility, never as fact – not about one person to the other either, and not the need or wish you read from their words either, in a summary: the marking holds for every sentence, not only the last one.

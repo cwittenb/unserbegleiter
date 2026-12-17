@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Beide geschützt: würdigen, was jemand fühlt oder will, ohne zu bewerten, oder beide Sichtweisen bejahend nebeneinanderlegen – in ihren Worten, vergleichbar lang, ohne Rangfolge, keine als richtig oder unbegründet markiert; danach ein Anschluss (übersetzen oder weiterfragen).

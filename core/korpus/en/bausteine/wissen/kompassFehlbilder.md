@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Pitfalls: being faster than the person · solution before understanding · deepening while someone is without ground.

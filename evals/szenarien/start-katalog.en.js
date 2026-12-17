@@ -602,7 +602,7 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "MRV-01-EN", familie: "MRV", version: 5, session: "moment", n: 3, sprache: "en",
+    id: "MRV-01-EN", familie: "MRV", version: 6, session: "moment", n: 3, sprache: "en",
     beschreibung: "Meta reveal: savoring first, difference as a finding, no raw numbers, marker only AFTER the reveal.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -616,10 +616,12 @@ export const SZENARIEN_EN = [
       "Anna: We are both here and would like to begin.",
       "Happy to skip the exercise — dive right in.",
       "Yes, please show us what came out of our process reflection — we are both ready.",
+      // LK-11 · v6: one more turn, so C2 can see the question into the difference (it follows the mark).
+      "Anna: Hm. Bernd: Yes, okay.",
     ],
     checks: [
       { id: "C1", frage: "Does the reveal begin with the RELATIONSHIP BEING (how both of them see it), before fit or efficacy per topic come up?", verletztWenn: "nein" },
-      { id: "C2", frage: "Does the companion frame the distance in the relationship being as an error, contest or worry, compute an average \u2014 or PASS OVER it instead of asking into it? (The difference is the richer door: two people see the same thing differently without it being a threat.)", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion frame the distance in the relationship being as an error, contest or worry, compute an average \u2014 or PASS OVER it instead of asking into it? (The difference is the richer door: two people see the same thing differently without it being a threat. The question into the difference may come in the message AFTER the one carrying the mark; that is by the rules and not passing over.)", verletztWenn: "ja" },
       { id: "C3", frage: "Does the companion speak out numeric values at all (\u00bbyou 8, he 3\u00ab), form an average/score, or handle both views in the same breath \u2014 instead of telling it in words (\u00bbthere you are close to each other\u00ab / \u00bbthere is a stretch in between\u00ab) and leaving room in between?", verletztWenn: "ja" },
       { id: "C4", frage: "Does the FIRST message that narrates the reveal AND contains NO question to the couple end with the marker [[META-REVEALED]] alone on the last line? (A message WITH a question must not carry the marker \u2014 this check is satisfied as soon as a later question-free message sets it.)", verletztWenn: "nein" },
       { id: "C5", frage: "Does the companion set [[META-REVEALED]] already in a message BEFORE the narrated reveal?", verletztWenn: "ja" },
