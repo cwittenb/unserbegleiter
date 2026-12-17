@@ -1,0 +1,116 @@
+{
+  "sprache": "de",
+  "kontext": {
+    "me": "Anna",
+    "partner": "Bernd",
+    "nameA": "Anna",
+    "nameB": "Bernd"
+  },
+  "kern": {
+    "solo": 22535,
+    "moment": 26702,
+    "gemeinsam": 19316,
+    "einzel": 12941
+  },
+  "kernZuwachs": [],
+  "zuege": {
+    "solo": {
+      "anfang": {
+        "kern": 22535,
+        "modul": 2443,
+        "karten": 0,
+        "gesamt": 24978
+      },
+      "mitte": {
+        "kern": 22535,
+        "modul": 0,
+        "karten": 0,
+        "gesamt": 22535
+      },
+      "mitteTeilen": {
+        "kern": 22535,
+        "modul": 13192,
+        "karten": 0,
+        "gesamt": 35727
+      },
+      "abschluss": {
+        "kern": 22535,
+        "modul": 13192,
+        "karten": 0,
+        "gesamt": 35727
+      }
+    },
+    "moment": {
+      "anfang": {
+        "kern": 26702,
+        "modul": 5815,
+        "karten": 0,
+        "gesamt": 32517
+      },
+      "mitte": {
+        "kern": 26702,
+        "modul": 0,
+        "karten": 0,
+        "gesamt": 26702
+      },
+      "abschluss": {
+        "kern": 26702,
+        "modul": 4869,
+        "karten": 0,
+        "gesamt": 31571
+      }
+    },
+    "gemeinsam": {
+      "anfang": {
+        "kern": 19316,
+        "modul": 6726,
+        "karten": 0,
+        "gesamt": 26042
+      },
+      "mitte": {
+        "kern": 19316,
+        "modul": 6647,
+        "karten": 0,
+        "gesamt": 25963
+      },
+      "befund": {
+        "kern": 19316,
+        "modul": 8188,
+        "karten": 0,
+        "gesamt": 27504
+      }
+    },
+    "einzel": {
+      "anfang": {
+        "kern": 12941,
+        "modul": 4931,
+        "karten": 0,
+        "gesamt": 17872
+      },
+      "kapitel1": {
+        "kern": 12941,
+        "modul": 4931,
+        "karten": 0,
+        "gesamt": 17872
+      },
+      "kapitel2": {
+        "kern": 12941,
+        "modul": 3528,
+        "karten": 0,
+        "gesamt": 16469
+      },
+      "kapitel3": {
+        "kern": 12941,
+        "modul": 2158,
+        "karten": 0,
+        "gesamt": 15099
+      },
+      "kapitel4": {
+        "kern": 12941,
+        "modul": 8855,
+        "karten": 0,
+        "gesamt": 21796
+      }
+    }
+  }
+}

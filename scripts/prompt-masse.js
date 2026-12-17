@@ -130,6 +130,104 @@ export async function baueMasse(sprache) {
   return masse;
 }
 
+/* ---- AR-1 · Messung je Zug ------------------------------------------------
+ * Der Gesamttext (oben) ist nicht das, was das Modell je Zug sieht: Seit PRV-5
+ * schickt die Engine Kern + Modul der Phase, dazu Karten (Schaerfungen) an der
+ * letzten Nachricht. Gemessen wird deshalb je Gesprächsart an festen
+ * Musterverlaeufen (Anfang, Mitte, Mitte mit Anlass, Abschluss) genau das:
+ *   kern    — erster Systemblock (bleibt über das Gespräch gleich, gecacht)
+ *   modul   — weitere Systembloecke der Phase
+ *   karten  — Text der Karten in diesem Zug (Regie an der letzten Nachricht)
+ *   gesamt  — Summe; das ist der Prompt je Zug
+ * Die Sperrklinke daraus (tests/fixtures/golden/prompt-zug-<sprache>.json)
+ * haelt Wachstumsregel 1: Der Kern darf schrumpfen; waechst er, verlangt
+ * --schreibe eine Kern-Pruefung im Sprintprotokoll (--kern-pruefung <datei>). */
+export const ZUG_PFAD = (sprache) => path.join(ROOT, "tests/fixtures/golden/prompt-zug-" + sprache + ".json");
+
+const u = content => ({ role: "user", content });
+const a = content => ({ role: "assistant", content });
+const hin = n => Array.from({ length: n }, (_, i) => [a("Ich höre dich."), u("Anna: Ja, so ungefähr " + (i + 1) + ".")]).flat();
+
+/** Musterverlaeufe je Gesprächsart (Worte der Person, wie die App sie sendet). */
+export const MUSTERVERLAEUFE = Object.freeze({
+  solo: {
+    anfang: [],
+    mitte: [u("Bernd sitzt abends nur am Rechner. Ich komme mir vor wie ein Möbelstück."), a("Das klingt einsam."), u("Einsam, ja. Und irgendwie auch wütend.")],
+    mitteTeilen: [u("Bernd sitzt abends nur am Rechner."), a("Das klingt einsam."), u("Das soll er wissen. Ich möchte es ihm sagen.")],
+    abschluss: [u("Bernd sitzt abends nur am Rechner."), a("Das klingt einsam."), u("Danke dir, für heute reicht es.")],
+  },
+  moment: {
+    anfang: [],
+    mitte: [u("CHOICE-RESULT: connect=Direkt einsteigen"), a("Dann steigen wir ein. [[META-REVEALED]]"), ...hin(4).slice(1)],
+    abschluss: [u("CHOICE-RESULT: connect=Direkt einsteigen"), a("Dann steigen wir ein. [[META-REVEALED]]"), ...hin(4).slice(1, -1), u("Anna: Danke euch, lass uns hier einen Punkt machen.")],
+  },
+  gemeinsam: {
+    anfang: [],
+    mitte: [u("Anna: Wir sind da."), a("Schön. REVEAL-BLOCK"), ...hin(3).slice(1)],
+    befund: [u("Anna: Wir sind da."), a("Schön. REVEAL-BLOCK"), a("Zum Schluss eine kurze Einschätzung. [[SCALE-CLOSING]]"), u("Anna: gut")],
+  },
+  einzel: {
+    anfang: [],
+    kapitel1: [a("Hallo Anna!"), u("Hallo.")],
+    kapitel2: [a("Danke. [[CHAPTER-1]]"), u("[Weiter mit Kapitel 2.]")],
+    kapitel3: [a("Danke. [[CHAPTER-2]]"), u("[Weiter mit Kapitel 3.]")],
+    kapitel4: [a("Danke. [[CHAPTER-3]]"), u("[Weiter mit Kapitel 4.]")],
+  },
+});
+
+/** Misst je Gesprächsart und Musterverlauf den Prompt je Zug. */
+export async function baueZugMasse(sprache) {
+  const prompts = await import("../core/prompts/prompts.js");
+  if (sprache === "en" && !prompts.istKorpusDa("en")) {
+    prompts.registerKorpus("en", await import("../core/prompts/prompts.en.js"));
+  }
+  const { baueSessionDef } = await import("../core/komposition.js");
+  const zuege = {};
+  for (const [art, verlaeufe] of Object.entries(MUSTERVERLAEUFE)) {
+    const def = baueSessionDef(art, { sprache });
+    zuege[art] = {};
+    for (const [name, messages] of Object.entries(verlaeufe)) {
+      const bloecke = def.sysBloecke(FEST_KONTEXT, messages);
+      const karten = (def.schaerfe && def.schaerfe(messages, FEST_KONTEXT)) || "";
+      const kern = bloecke[0].length;
+      const modul = bloecke.slice(1).reduce((n, b) => n + b.length, 0);
+      zuege[art][name] = { kern, modul, karten: karten.length, gesamt: kern + modul + karten.length };
+    }
+  }
+  return zuege;
+}
+
+export function liesZugMasse(sprache) {
+  return JSON.parse(readFileSync(ZUG_PFAD(sprache), "utf8"));
+}
+
+/** Kern je Gesprächsart (in jedem Verlauf gleich; gemessen in der Mitte). */
+export const kernJeArt = zuege => Object.fromEntries(Object.entries(zuege).map(([art, v]) => [art, (v.mitte || v.kapitel1).kern]));
+
+/** Kern-Pruefung im Sprintprotokoll (Wachstumsregel 1): eine Ueberschrift
+ *  „Kern-Prüfung" und die vier Fragen. Liefert die fehlenden Teile. */
+export const KERN_PRUEFUNG_TEILE = Object.freeze([
+  ["Überschrift", /^#{2,4}\s*Kern-Prüfung/m],
+  ["gilt in jedem Zug", /jedem Zug/i],
+  ["Argument / Prüffrage", /Prüffrage/i],
+  ["steht es schon da", /schon da/i],
+  ["Kosten je Zug", /Kosten/i],
+]);
+export function fehltInKernPruefung(text) {
+  const ab = text.search(/^#{2,4}\s*Kern-Prüfung/m);
+  if (ab < 0) return KERN_PRUEFUNG_TEILE.map(([n]) => n);
+  const abschnitt = text.slice(ab);
+  return KERN_PRUEFUNG_TEILE.filter(([, re]) => !re.test(abschnitt)).map(([n]) => n);
+}
+
+export function tabelleZug(zuege) {
+  const z = ["| Gesprächsart | Verlauf | Kern | Modul | Karten | je Zug |", "|---|---|---|---|---|---|"];
+  for (const [art, v] of Object.entries(zuege)) for (const [name, m] of Object.entries(v)) {
+    z.push("| " + art + " | " + name + " | " + m.kern + " | " + m.modul + " | " + m.karten + " | " + m.gesamt + " |");
+  }
+  return z.join("\n");
+}
+
 export function liesMasse(sprache) {
   return JSON.parse(readFileSync(MASSE_PFAD(sprache), "utf8"));
 }
@@ -148,13 +246,35 @@ export function tabelle(masse) {
 
 if (import.meta.url === "file://" + process.argv[1]) {
   const schreibe = process.argv.includes("--schreibe");
+  const iKp = process.argv.indexOf("--kern-pruefung");
+  const kernPruefung = iKp > 0 ? process.argv[iKp + 1] : null;
   for (const sprache of ["de", "en"]) {
     const m = await baueMasse(sprache);
     console.log("\n## " + sprache + "\n\n" + tabelle(m));
-    if (schreibe) {
-      mkdirSync(path.dirname(MASSE_PFAD(sprache)), { recursive: true });
-      writeFileSync(MASSE_PFAD(sprache), JSON.stringify(m, null, 2) + "\n");
-      console.log("\n→ geschrieben: " + path.relative(ROOT, MASSE_PFAD(sprache)));
+    const zuege = await baueZugMasse(sprache);
+    console.log("\n### je Zug (" + sprache + ")\n\n" + tabelleZug(zuege));
+    if (!schreibe) continue;
+    /* Wachstumsregel 1: Kern-Zuwachs nur mit Kern-Pruefung im Protokoll. */
+    let alt = null;
+    try { alt = liesZugMasse(sprache); } catch { /* erste Festschreibung */ }
+    const zuwachs = alt ? Object.entries(kernJeArt(zuege)).filter(([art, k]) => alt.kern && k > (alt.kern[art] ?? Infinity)) : [];
+    const kernZuwachs = (alt && alt.kernZuwachs) || [];
+    if (zuwachs.length) {
+      const fehlt = kernPruefung
+        ? (() => { try { return fehltInKernPruefung(readFileSync(path.resolve(ROOT, kernPruefung), "utf8")); } catch { return ["Datei " + kernPruefung]; } })()
+        : ["--kern-pruefung <Sprintprotokoll>"];
+      if (fehlt.length) {
+        console.error("\n✗ Kern gewachsen (" + zuwachs.map(([art, k]) => art + " " + alt.kern[art] + " → " + k).join(", ") + ").\n" +
+          "  Wachstumsregel 1: Das Sprintprotokoll braucht einen Abschnitt „Kern-Prüfung“ (gilt in jedem Zug? · Argument und Prüffrage · steht es schon da? · Kosten je Zug)\n" +
+          "  und die ausdrückliche Freigabe von Cars10. Es fehlt: " + fehlt.join(", "));
+        process.exit(1);
+      }
+      for (const [art, k] of zuwachs) kernZuwachs.push({ sprache, art, von: alt.kern[art], nach: k, protokoll: kernPruefung });
     }
+    const daten = { sprache, kontext: FEST_KONTEXT, kern: kernJeArt(zuege), kernZuwachs, zuege };
+    mkdirSync(path.dirname(MASSE_PFAD(sprache)), { recursive: true });
+    writeFileSync(MASSE_PFAD(sprache), JSON.stringify(m, null, 2) + "\n");
+    writeFileSync(ZUG_PFAD(sprache), JSON.stringify(daten, null, 2) + "\n");
+    console.log("\n→ geschrieben: " + path.relative(ROOT, MASSE_PFAD(sprache)) + ", " + path.relative(ROOT, ZUG_PFAD(sprache)));
   }
 }
