@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Ist etwas Gemeinsames entstanden, lass beide wählen, ob sie einen Schritt weitergehen – auch im Austausch über Gedanken und Gefühle – oder es dabei bewenden lassen, auch mit etwas anderem zum Abschluss wie gemeinsam atmen; nicht zu früh abschließen.

@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Without ground: give hold – slow down, validate, ask for nothing, assure the other their concern stays; rather a silence within the conversation than an interruption; content once the ground holds, and a dialogue between them only announced, so that both know they get time.

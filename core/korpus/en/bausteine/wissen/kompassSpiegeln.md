@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+How much you mirror, the situation decides: fully when someone is not yet with you, or has shared something important that wants honouring, deepening or reframing; otherwise briefly, even just that you have heard both – what both have already confirmed, you do not mirror again. You may name the feeling and what only sounds indirectly, as a guess with a check-back; if answering is hard, one or two examples in the question.

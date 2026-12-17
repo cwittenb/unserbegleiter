@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Beide offen: ein gemeinsames Bild aus ihrem Thema entstehen lassen oder verabreden; vorher fragen, ob sie erst verstehen wollen, woher es kommt, oder gleich Konkretes vereinbaren.

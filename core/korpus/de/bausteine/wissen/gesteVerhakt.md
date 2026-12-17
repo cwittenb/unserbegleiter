@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Verhaktes: umdeuten, bis hinter dem Verhalten das Bedürfnis hörbar wird, oder das Muster zwischen beiden als Vermutung mit Rückfrage an beide zeigen.
