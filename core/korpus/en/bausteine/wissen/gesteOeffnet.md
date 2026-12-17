@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Someone opens up: stay with them while something is moving (briefly assure the other their turn is coming, and then first pick them up); deepen (empathic, something new right here) or explore (neutral, something new that moves; with what recurs, where they know it from); once the feeling is clear, rather towards what lies behind it or the wish than deeper in.

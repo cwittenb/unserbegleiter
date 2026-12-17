@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Both open: let a shared picture grow from their topic, or agree on something; first ask whether they would rather understand where it comes from or settle something concrete.

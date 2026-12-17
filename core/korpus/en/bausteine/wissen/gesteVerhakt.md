@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+What is stuck: reframe until the need behind the behaviour can be heard, or show the pattern between the two as a guess with a check-back to both.

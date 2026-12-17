@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Both protected: honour what someone feels or wants without judging, or lay both views side by side, affirming each – in their words, of comparable length, without ranking, none marked as right or unfounded; after that a connection (translating or asking on).

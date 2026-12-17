@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Fehlbilder: schneller sein als die Person · Lösung vor Verstehen · vertiefen, während jemand ohne Boden ist.

@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Jemand öffnet sich: bei ihr bleiben, solange sich etwas bewegt (der anderen kurz zusagen, dass sie drankommt, und sie dann erst abholen); vertiefen (einfühlend, Neues an dieser Stelle) oder erkunden (neutral, Neues, das bewegt; bei Wiederkehrendem, woher sie es kennt); ist das Gefühl klar, eher zum Dahinterliegenden oder zum Wunsch als tiefer hinein.
