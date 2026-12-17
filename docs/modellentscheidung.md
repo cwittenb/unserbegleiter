@@ -219,6 +219,29 @@ Bezieht die früheren Vergleiche (§6, §7, Blindvergleich Runde 1 und 2 in `doc
 
 ---
 
+## 9 · Blindvergleich Runde 3 und Entscheidung (17.12.2026)
+
+Runde 3 auf Kern `82656fe5` (Kompass Fassung 6), Läufe B, D, E, 12 Situationen, 36 Paare, Urteile Cars10. Auswertung `scripts/blindvergleich-auswertung.js`.
+
+| Modell | Gewinnquote | Siege–gleich–Niederlagen | Stärke (BT) |
+|---|---|---|---|
+| GLM 5.3 | 71 % | 11–12–1 | 1,59 |
+| Sonnet 5.5 | 56 % | 7–13–4 | 1,03 |
+| Large 4 | 23 % | 1–9–14 | 0,38 |
+
+- GLM gegen Sonnet 3–8–1 (R1 8–3, R2 4–8–0; über alle Runden 15 zu 4). Der Abstand ist kleiner geworden; GLMs Siege hängen an Inhalt (zielgerichtete Wunschfrage, Zustimmung vor dem Einstieg), nicht am Klang.
+- Large 4 gewinnt 1 von 24 Paaren, fünfmal „zu knapp" — wie Medium 3.5 in Runde 1. Trotz guter Regelchecks (LK-6: 8/51) nicht für die Begleitung.
+- Sonnet ohne negatives Merkmal; Regelchecks 9/51 (LK-6). GLM 19/51 (LK-5, Fassung 5), auf Fassung 6 noch nicht gemessen.
+
+**Entscheidung Cars10 (17.12.):** Sonnet 5.5 ist priorisiert. GLM wird trotzdem zuerst nachgebessert, damit ein Weg ohne US-Anbieter offen bleibt (Zweitweg). Large 4, Small 4, Medium 3.5 und Haiku scheiden für die Begleitung aus.
+
+**Bedingungen für GLM als Zweitweg (Sprint LK-8):**
+1. Nachmessung auf Fassung 6 mit GLM 5.3 (D) und GLM 5.4 (G, neu bei Mistral), Paket `lk3`, n=3.
+2. Prompt-Nachbesserung nur als allgemeine Regeln für alle Modelle, Gegenprobe Sonnet und GLM.
+3. Region und Auftragsverarbeitung für GLM bei Mistral schriftlich. Vergleichsseiten (Frontière AI, Opper, Stand Okt./Dez. 2026) nennen GLM 5.3/5.4 am Mistral-EU-Endpunkt ohne Datenspeicherung, daneben Scaleway Paris und AKI.IO; eine Zusage von Mistral fehlt.
+
+Für Sonnet bleibt der Datenweg über Bedrock EU (§5) ein eigener Arbeitsschritt.
+
 ## Quellen
 
 Preise und Verfügbarkeit Stand 07.11.2026: Anthropic (Modellübersicht, Ankündigung Opus 5.5), Mistral (Changelog, Modellseiten, Pricing), OpenAI (API-Changelog; EU-Datenresidenz), Hetzner (GPU-Server-Matrix), OVHcloud (AI-Endpoints-Katalog), Scaleway (Generative APIs), Vergleich europäischer LLM-APIs (wz-it.com), Medium-3.5-Hardware (vrlatech.com).

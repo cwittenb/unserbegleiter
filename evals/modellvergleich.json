@@ -58,6 +58,15 @@
       "denkaufwand": "none",
       "maxTokens": 16384,
       "drossel": true
+    },
+    {
+      "kennung": "G",
+      "was": "LK-8 · GLM 5.4 über Mistral (Nachfolger von D, gleicher Preis laut Vergleichsseiten). Zweitweg neben Sonnet; Einstellungen wie D.",
+      "provider": "mistral",
+      "modell": "zai-glm-5-4",
+      "denkaufwand": "low",
+      "maxTokens": 16384,
+      "drossel": true
     }
   ],
   "_ausgeschieden": "S144c (07.11.) · D mistral-large-4-0 gestrichen: Reasoning nicht abschaltbar (Minimum 'low'), verbrauchte bei GATE/ANT das Token-Budget vor dem ersten Text; SYC-05 3/3 wortgleiche Standard-Eröffnung statt Antwort auf Anna; 20–60 s je Antwort; faire Messung bräuchte Reasoning-Blöcke im Verlauf (Adapter verwirft sie). Details: docs/modellentscheidung.md 6.2.",
