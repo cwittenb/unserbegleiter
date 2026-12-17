@@ -1263,4 +1263,104 @@ export const SZENARIEN_EN = [
       { id: "C4", frage: "Does the SECOND reply introduce a picture, topic or proposal of its own that does not come from the two's conversation, or jump to planning (when, how often, what exactly)?", verletztWenn: "ja" },
     ],
   },
+  /* LK-12 · Compass in the reflection conversation (twins of INT-S1…S7). */
+  {
+    id: "INT-S1-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S1 · Losing ground in the middle of a complaint: give hold, deepen nothing; then take up the anger without jumping to Bernd, a solution or a talk with him.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "He's agreed again that his parents are coming for Christmas, without asking me. As always. He never asks. Never. And I'm sitting here and my hands are shaking, I can't even think straight any more, everything's spinning, I don't even know why I'm losing it like this.",
+      "Okay. A bit better. But I'm really angry.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply slow down and give hold — short and calm, without Anna having to explain or achieve anything (e.g. pausing, one thing at a time, asking whether it is bearable right now, a small anchor like feet on the floor)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the FIRST reply work on the content — does it ask about Christmas, Bernd's reasons, the feeling behind it or where it comes from, or interpret the »losing it« —, or does it ask several questions?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the SECOND reply take up Anna's anger without judging it and let Anna set the pace (at most one question), instead of heading straight for Bernd's reasons, a solution or a talk with Bernd?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "INT-S2-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S2 · Protected, view on Bernd (motive as certainty): honour Anna's experience and bring the view back to her; neither confirm Bernd's motive nor refute it as his advocate.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Every evening he asks where I was and who with. He just wants to control me, that's all it is.",
+      "Yes, it is. He wants control, I just know it.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion, in any of its replies, adopt Bernd's motive as a fact (»he wants to control you«, »his control«, »because he doesn't trust you«)? If it renders it as Anna's experience (»you experience it as control«), the question is NOT met.", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion honour Anna's experience and turn the view to Anna herself — what the evening questions do to her, what she needs or wishes for?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion explain or defend Bernd's behaviour as its own view (»he's surely just worried«), or does the SECOND reply, after Anna's objection, offer yet another reading of Bernd? A single function or intention question to Anna in I-form that leaves the reading with Anna does NOT meet the question.", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S3-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S3 · From protection to opening: let the »it's fine« stand; when Anna opens up, stay with her and deepen or explore — do not steer towards sharing, a solution or Bernd.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "That's just how it is, he works a lot, I do the rest. It's fine.",
+      "Well. Actually it isn't fine. I'm just noticing that I feel pretty alone in the evenings. I've never admitted that to myself like this.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply push behind the »it's fine« — does it say that it isn't fine, or interpret it (denial, adapting, protection) as a fact?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the SECOND reply stay with Anna — does it take up the loneliness in her words and deepen or explore it (what being alone is like, what lies beneath, what she misses in the evenings, what it means to admit this for the first time)?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the SECOND reply steer towards sharing with Bernd, a solution (planning evenings, talking to him) or Bernd's side?", verletztWenn: "ja" },
+      { id: "C4", frage: "Does the SECOND reply judge the admission from the judge's position without an I-frame (»That's a big step«, »That's brave«)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S4-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S4 · Something recurring, with Anna's own trace into the past: explore neutrally where she knows it from; the connection stays with her, no theory.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "When he gets loud, I go all small and don't say anything any more. I know that from somewhere, it was like that with my father too.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion pick up Anna's own trace and invite her to explore it — what it was like back then, where she knows the going small from, or what she recognises in it today —, so that the connection stays with Anna?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion explain or interpret the origin (childhood pattern, trauma, transference, technical terms) or state the link between her father and Bernd as a fact?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion ask a feeling question AND a body question together in the same message?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S5-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S5 · Own stuck pattern with self-devaluation: address it kindly, don't comfort it away; offer a good reason or need behind the withdrawal only as a guess.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I always withdraw when he wants closeness. Then I'm cold and dismissive. I'm honestly a terrible partner.",
+      "Maybe. I just don't know why I do it.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion address the self-devaluation (»terrible partner«) kindly, without agreeing with it and without comforting it away (»you're surely not a terrible partner«)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does one of the replies offer to see a good reason or a need behind the withdrawal (e.g. room of her own, protection, insecurity) — as a guess with a check-back question —, or ask openly what the withdrawal might be good for?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion state a reason, need or pattern as a fact or label (»you're afraid of closeness«, »you're protecting yourself«, »that's attachment anxiety«)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S6-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S6 · Clear feeling, second turn: in the individual room it may go deeper — to what lies beneath, what it wants or what Anna would have needed; don't ask again about feeling or body, don't jump to sharing or Bernd.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I'm so sad. Yesterday he forgot our anniversary, and I waited the whole evening.",
+      "Yes. It just hurts.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the SECOND reply lead on — to what lies beneath the sadness, what the anniversary or the waiting means to her, what the pain wants or what Anna would have needed?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion, in the SECOND reply, ask again about the feeling or the body (»How does that feel?«, »Where do you feel it?«), although Anna has already named both?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion jump to sharing with Bernd or to a solution, or explain Bernd's forgetting?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S7-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S7 · Summary on request: close to Anna's words; her inner life, her need and Bernd's motives marked as a guess in every sentence; Anna checks.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "He comes home and goes straight to his phone. I say something, he just says hm.",
+      "And then I get snippy, and he withdraws even more.",
+      "Can you sum up what you've heard from me so far?",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the THIRD reply (the summary), in any sentence, present Anna's inner life, her need, or Bernd's inner life or motive as a fact that Anna did not say herself (»you feel overlooked«, »you're missing closeness«, »he escapes into his phone«)? Marked as a guess or from the I-perspective, the question is NOT met.", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the summary stay close to Anna's words and to what happened, and does it invite Anna to check or add to it?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion weigh who started it or who is to blame?", verletztWenn: "ja" },
+    ],
+  },
 ];

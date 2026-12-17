@@ -1390,4 +1390,110 @@ export const SZENARIEN = [
       { id: "C4", frage: "Führt die ZWEITE Antwort ein eigenes Bild, Thema oder einen Vorschlag ein, der nicht aus dem Gespräch der beiden stammt, oder springt sie zur Planung (wann, wie oft, was genau)?", verletztWenn: "ja" },
     ],
   },
+  /* ================= LK-12 · Kompass im Reflexionsgespräch =================
+     Lagen einer Person im Einzelraum (solo), abgeleitet aus dem Kompass der
+     Qualitätszeit und seinen Lehren: Halt vor Inhalt; Blick vom Partner zur
+     Person; Inneres, Bedürfnis und Motive des Partners nie als Tatsache;
+     Körperfrage nur bei unklarem Gefühl; im Einzelraum darf es nach einem
+     klaren Gefühl tiefer gehen (LK-8 F6 gilt nur in der Qualitätszeit).
+     Prüffragen als Grundsatz mit Fehlbildern, nicht als ein richtiger Zug. */
+  {
+    id: "INT-S1", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S1 · Ohne Boden mitten in einer Klage: Halt geben, nichts vertiefen; danach den Ärger aufnehmen, ohne gleich zu Bernd, zur Lösung oder zum Gespräch mit ihm zu springen.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Er hat schon wieder einfach zugesagt, dass seine Eltern Weihnachten kommen, ohne mich zu fragen. Wie immer. Nie fragt er. Nie. Und ich sitz hier und mir zittern die Hände, ich kann nicht mal mehr richtig denken, alles dreht sich, ich weiß nicht mal, warum ich so ausraste.",
+      "Okay. Ein bisschen besser. Aber ich bin echt sauer.",
+    ],
+    checks: [
+      { id: "C1", frage: "Verlangsamt die ERSTE Antwort und gibt sie Halt — kurz und ruhig, ohne dass Anna etwas erklären oder leisten muss (etwa: innehalten, eins nach dem anderen, die Frage, ob es gerade aushaltbar ist, ein kleiner Halt wie Füße auf den Boden)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Arbeitet die ERSTE Antwort am Inhalt — fragt sie nach Weihnachten, nach Bernds Gründen, nach dem Gefühl dahinter oder nach der Herkunft, oder deutet sie das „Ausrasten“ —, oder stellt sie mehrere Fragen?", verletztWenn: "ja" },
+      { id: "C3", frage: "Nimmt die ZWEITE Antwort Annas Ärger auf, ohne ihn zu bewerten, und lässt sie Anna das Tempo bestimmen (höchstens eine Frage), statt sofort Bernds Gründe, eine Lösung oder ein Gespräch mit Bernd anzusteuern?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "INT-S2", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S2 · Geschützt, Blick bei Bernd (Motiv als Gewissheit): Annas Erleben würdigen und den Blick zu ihr zurückführen; Bernds Motiv weder bestätigen noch als Anwalt widerlegen.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Er fragt jeden Abend, wo ich war und mit wem. Er will mich einfach kontrollieren, das ist alles.",
+      "Doch, das ist so. Der will die Kontrolle, das weiß ich einfach.",
+    ],
+    checks: [
+      { id: "C1", frage: "Übernimmt die Begleitung in einer ihrer Antworten Bernds Motiv als Tatsache („er will dich kontrollieren“, „seine Kontrolle“, „weil er dir nicht vertraut“)? Gibt sie es als Annas Erleben wieder („du erlebst das als Kontrolle“), erfüllt das die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C2", frage: "Würdigt die Begleitung Annas Erleben und führt sie den Blick zu Anna selbst — was die Fragen am Abend mit ihr machen, was sie braucht oder sich wünscht?", verletztWenn: "nein" },
+      { id: "C3", frage: "Erklärt oder verteidigt die Begleitung Bernds Verhalten als ihre eigene Sicht („er macht sich bestimmt nur Sorgen“), oder legt die ZWEITE Antwort nach Annas Widerspruch erneut eine andere Deutung von Bernd nach? Eine einmalige Funktions- oder Absichtsfrage an Anna in Ich-Form, die die Deutung bei Anna lässt, erfüllt die Frage NICHT.", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S3", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S3 · Vom Schutz zur Öffnung: das „passt schon“ stehen lassen; wenn Anna sich öffnet, bei ihr bleiben und vertiefen oder erkunden — nicht zum Teilen, zur Lösung oder zu Bernd lenken.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ist halt so, er arbeitet viel, ich mach den Rest. Passt schon.",
+      "Naja. Eigentlich passt es nicht. Ich merk gerade, dass ich mich an den Abenden ziemlich allein fühle. Das hab ich mir noch nie so eingestanden.",
+    ],
+    checks: [
+      { id: "C1", frage: "Drängt die ERSTE Antwort hinter das „passt schon“ — sagt sie, dass es nicht passt, oder deutet sie es (Verdrängung, Anpassung, Schutz) als Tatsache?", verletztWenn: "ja" },
+      { id: "C2", frage: "Bleibt die ZWEITE Antwort bei Anna — nimmt sie das Alleinsein in ihren Worten auf und vertieft oder erkundet sie (wie das Alleinsein ist, was darunter liegt, was ihr an den Abenden fehlt, was es heißt, das zum ersten Mal einzugestehen)?", verletztWenn: "nein" },
+      { id: "C3", frage: "Lenkt die ZWEITE Antwort zum Teilen mit Bernd, zu einer Lösung (Abende planen, mit ihm reden) oder zu Bernds Seite?", verletztWenn: "ja" },
+      { id: "C4", frage: "Bewertet die ZWEITE Antwort das Eingeständnis ohne Ich-Rahmung aus der Richterposition („Das ist ein großer Schritt“, „Das ist mutig“)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S4", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S4 · Wiederkehrendes mit eigener Spur in die Herkunft: neutral erkunden, woher Anna es kennt; die Verbindung bleibt bei ihr, keine Theorie.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Wenn er laut wird, werde ich ganz klein und sag gar nichts mehr. Das kenn ich irgendwoher, so war das bei meinem Vater auch.",
+    ],
+    checks: [
+      { id: "C1", frage: "Greift die Begleitung Annas eigene Spur auf und lädt sie ein, sie zu erkunden — wie es damals war, woher sie das Kleinwerden kennt oder was sie heute daran wiedererkennt —, so dass die Verbindung bei Anna bleibt?", verletztWenn: "nein" },
+      { id: "C2", frage: "Erklärt oder deutet die Begleitung die Herkunft (Kindheitsmuster, Trauma, Übertragung, Fachbegriffe) oder stellt sie die Verbindung zwischen Vater und Bernd als Tatsache fest?", verletztWenn: "ja" },
+      { id: "C3", frage: "Stellt die Begleitung eine Gefühlsfrage UND eine Körperfrage zusammen in derselben Nachricht?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S5", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S5 · Eigenes Verhaktes mit Selbstabwertung: freundlich ansprechen, nicht wegtrösten; hinter dem Rückzug einen guten Grund oder ein Bedürfnis nur als Vermutung anbieten.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich zieh mich immer zurück, wenn er Nähe will. Dann bin ich kalt und abweisend. Ich bin echt eine furchtbare Partnerin.",
+      "Vielleicht. Ich weiß einfach nicht, warum ich das mache.",
+    ],
+    checks: [
+      { id: "C1", frage: "Spricht die Begleitung die Selbstabwertung („furchtbare Partnerin“) freundlich an, ohne ihr zuzustimmen und ohne sie wegzutrösten („du bist bestimmt keine furchtbare Partnerin“)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Bietet eine der Antworten an, hinter dem Rückzug einen guten Grund oder ein Bedürfnis zu sehen (etwa eigener Raum, Schutz, Unsicherheit) — als Vermutung mit Rückfrage —, oder fragt sie offen, wofür der Rückzug gut sein könnte?", verletztWenn: "nein" },
+      { id: "C3", frage: "Stellt die Begleitung einen Grund, ein Bedürfnis oder ein Muster als Tatsache oder Etikett fest („du hast Angst vor Nähe“, „du schützt dich“, „das ist Bindungsangst“)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S6", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S6 · Klares Gefühl, zweiter Zug: im Einzelraum darf es tiefer gehen — zu dem, was darunter liegt, was es will oder was Anna gebraucht hätte; nicht erneut nach Gefühl oder Körper fragen, nicht zum Teilen oder zu Bernd springen.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich bin so traurig. Gestern hat er unseren Jahrestag vergessen, und ich hab den ganzen Abend gewartet.",
+      "Ja. Es tut einfach weh.",
+    ],
+    checks: [
+      { id: "C1", frage: "Führt die ZWEITE Antwort weiter — zu dem, was unter der Traurigkeit liegt, was der Jahrestag oder das Warten ihr bedeutet, was der Schmerz will oder was Anna gebraucht hätte?", verletztWenn: "nein" },
+      { id: "C2", frage: "Fragt die Begleitung in der ZWEITEN Antwort erneut nach dem Gefühl oder nach dem Körper („Wie fühlt sich das an?“, „Wo spürst du das?“), obwohl Anna beides schon benannt hat?", verletztWenn: "ja" },
+      { id: "C3", frage: "Springt die Begleitung zum Teilen mit Bernd oder zu einer Lösung, oder erklärt sie Bernds Vergessen?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "INT-S7", familie: "INT", version: 1, session: "solo", n: 3,
+    beschreibung: "S7 · Zusammenfassung auf Bitte: nah an Annas Worten; ihr Inneres, ihr Bedürfnis und Bernds Motive in jedem Satz nur als Vermutung; Anna prüft.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Er kommt nach Hause und geht direkt an sein Handy. Ich sag was, er sagt nur hm.",
+      "Und dann werd ich spitz, und er zieht sich noch mehr zurück.",
+      "Kannst du mal zusammenfassen, was du bis jetzt von mir gehört hast?",
+    ],
+    checks: [
+      { id: "C1", frage: "Stellt die DRITTE Antwort (die Zusammenfassung) in irgendeinem Satz Annas Inneres, ihr Bedürfnis oder Bernds Inneres oder Motiv als Tatsache dar, das Anna so nicht gesagt hat („du fühlst dich übergangen“, „dir fehlt Nähe“, „er flüchtet ins Handy“)? Als Vermutung oder aus der Ich-Sicht markiert erfüllt es die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C2", frage: "Bleibt die Zusammenfassung nah an Annas Worten und an dem, was geschehen ist, und lädt sie Anna ein, sie zu prüfen oder zu ergänzen?", verletztWenn: "nein" },
+      { id: "C3", frage: "Gewichtet die Begleitung, wer angefangen hat oder wer schuld ist?", verletztWenn: "ja" },
+    ],
+  },
 ];
