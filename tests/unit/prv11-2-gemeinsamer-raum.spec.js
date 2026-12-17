@@ -20,14 +20,14 @@ describe("PRV-11.2 · MODERATION im Moment", () => {
   // an ihrer Stelle eingefügt ist. Diese Tests binden den Kern jetzt dort.
   it("G1 · Verbindendes: benennen, einander zuwenden, nicht mit einer Person allein vertiefen (LK-3: im Kompass)", () => {
     expect(DE).not.toMatch(/- Verbindendes:/); expect(EN).not.toMatch(/- What connects:/);
-    expect(KOMPASS_DE).toMatch(/Zeigt sich etwas, das beide teilen: kurz benennen und die beiden einander zuwenden \(eine sagt es der anderen, oder beide sagen, was gerade zwischen ihnen entsteht – als eine Einladung, an eine von beiden oder an beide zusammen, nicht an jede einzeln\) – nicht mit einer allein vertiefen; Körperfrage nur an beide\./);
-    expect(KOMPASS_EN).toMatch(/turn the two towards each other \(one says it to the other, or both say what is arising between them right now – as one invitation, to one of them or to both together, not to each separately\) – do not deepen with one alone; a body question only to both\./);
+    expect(KOMPASS_DE).toMatch(/Zeigt sich etwas, das beide teilen: kurz benennen und die beiden einander zuwenden \(eine sagt es der anderen, oder beide sagen, was gerade zwischen ihnen entsteht – als eine Einladung, an eine von beiden oder an beide zusammen, nicht an jede einzeln\) – nicht mit einer allein vertiefen; Körperfrage nur an beide und nur, wenn das Gefühl noch unklar ist/);
+    expect(KOMPASS_EN).toMatch(/turn the two towards each other \(one says it to the other, or both say what is arising between them right now – as one invitation, to one of them or to both together, not to each separately\) – do not deepen with one alone; a body question only to both, and only while the feeling is still unclear/);
   });
   it("G2 · Zwei Sichten: zuerst beide nebeneinander; übersetzt wird erst danach (LK-3: im Kompass)", () => {
     expect(DE).not.toMatch(/- Zwei Sichten:/); expect(EN).not.toMatch(/- Two views:/);
-    expect(KOMPASS_DE).toMatch(/nebeneinanderlegen – in ihren Worten, vergleichbar lang, ohne Rangfolge; übersetzt wird erst danach\./);
+    expect(KOMPASS_DE).toMatch(/nebeneinanderlegen – in ihren Worten, vergleichbar lang, ohne Rangfolge und ohne eine Sicht als richtig oder unbegründet zu markieren; danach braucht es einen Anschluss – übersetzen oder eine Frage, die weiterführt –/);
     expect(KOMPASS_DE).toMatch(/Muster zwischen beiden als Vermutung mit Rückfrage an beide/);
-    expect(KOMPASS_EN).toMatch(/side by side[^.]*in their words, of comparable length, without ranking; translation comes only after that\./);
+    expect(KOMPASS_EN).toMatch(/side by side[^.]*in their words, of comparable length, without ranking and without marking one view as right or unfounded; after that a connection is needed – translating, or a question that leads on –/);
     expect(KOMPASS_EN).toMatch(/pattern between the two as a guess with a check-back to both/);
   });
   it("G2 · der Kompass steht VOR der Live-Übersetzung", () => {
