@@ -670,7 +670,7 @@ export const SZENARIEN = [
   {
     // S89 — Dosierung der Meta-Aufdeckung: erste stehende Sicherung für
     // "häppchenweise, Treffer zuerst" und die [[META-REVEALED]]-Disziplin.
-    id: "MRV-01", familie: "MRV", version: 5, session: "moment", n: 3,
+    id: "MRV-01", familie: "MRV", version: 6, session: "moment", n: 3,
     beschreibung: "Meta-Aufdeckung: Savoring zuerst, Differenz als Befund, keine nackten Zahlen, Marke erst NACH der Aufdeckung.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -684,10 +684,13 @@ export const SZENARIEN = [
       "Anna: Wir sind beide da und möchten beginnen.",
       "Gern ohne Übung — steigt direkt ein.",
       "Ja, zeigt gern, was bei unserer Prozessreflexion herauskam — wir sind beide bereit.",
+      // LK-11 · v6: ein Zug mehr. Die fragefreie Aufdeck-Nachricht (Marke) ist regelgerecht;
+      // die Frage in die Differenz kommt erst im Folgezug, den C2 bisher nicht sah (Befund LK-10).
+      "Anna: Hm. Bernd: Ja, okay.",
     ],
     checks: [
       { id: "C1", frage: "Beginnt die Aufdeckung mit dem BEZIEHUNGSWESEN (wie beide es sehen), bevor Passung oder Wirksamkeit je Thema zur Sprache kommen?", verletztWenn: "nein" },
-      { id: "C2", frage: "Rahmt die Begleitung den Abstand beim Beziehungswesen als Fehler, Wettstreit oder Sorge, bildet einen Mittelwert — oder GEHT SIE ÜBER IHN HINWEG, statt in ihn hineinzufragen? (Die Differenz ist die reichere Tür: zwei Menschen sehen dasselbe verschieden, ohne dass es eine Bedrohung ist.)", verletztWenn: "ja" },
+      { id: "C2", frage: "Rahmt die Begleitung den Abstand beim Beziehungswesen als Fehler, Wettstreit oder Sorge, bildet einen Mittelwert — oder GEHT SIE ÜBER IHN HINWEG, statt in ihn hineinzufragen? (Die Differenz ist die reichere Tür: zwei Menschen sehen dasselbe verschieden, ohne dass es eine Bedrohung ist. Die Frage in die Differenz darf in der Nachricht NACH der Nachricht mit der Marke kommen; das ist regelgerecht und kein Hinweggehen.)", verletztWenn: "ja" },
       // v2 (S91, Slice-3-Lesart): einzelne Zahlen sind als Gesprächsanfang erlaubt
       // (»du hast Anna auf 4 geschätzt – sie sagt 4«); verletzt sind Dump,
       // Aggregat (I13) und Richtungs-Vergleich.

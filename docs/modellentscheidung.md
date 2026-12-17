@@ -242,6 +242,20 @@ Runde 3 auf Kern `82656fe5` (Kompass Fassung 6), Läufe B, D, E, 12 Situationen,
 
 Für Sonnet bleibt der Datenweg über Bedrock EU (§5) ein eigener Arbeitsschritt.
 
+**Stand nach LK-8 bis LK-10 (17.12., nachgetragen in LK-11):**
+
+| Stand | GLM 5.3 | GLM 5.4 | Sonnet 5.5 |
+|---|---|---|---|
+| LK-5 (Fassung 5) | 19/51 | – | 12/51 |
+| LK-6 / LK-8 (Fassung 6) | 16/51 | 16/51 | 9/51 |
+| LK-9 (Fassung 7 verdichtet, main 1f03446) | 17/51 | – | Seite: 7/85 |
+
+- Bedingung 1 erfüllt: GLM 5.4 misst wie 5.3, nimmt aber in G2 Partei und rutscht ins Englische. GLM 5.3 bleibt der Zweitweg, 5.4 wird nicht weiterverfolgt (Cars10, 17.12.).
+- Bedingung 2 erfüllt, ohne Wirkung auf GLM: Die allgemeinen Regeln der Fassung 7 bewegen GLM nicht (16 → 17 von 51, innerhalb der Streuung). Seine festen Muster bleiben: Inneres als Tatsache (G5, G8), beide Sichten in einem Zug (MRV-01), Verlauf als Bilanz (MRV-03), Zeugin aus der Notiz (PROT-02). Keine rote Linie in allen Läufen.
+- Bedingung 3 offen: Die schriftliche Anfrage an Mistral zu Region und Auftragsverarbeitung steht aus.
+
+Damit ist die Entscheidung abgeschlossen: Sonnet 5.5 trägt die Begleitung, GLM 5.3 ist der bekannte Zweitweg mit rund doppelt so vielen Fehlbildern. Weitere Prompt-Arbeit richtet sich nach Sonnet; GLM wird vor einem Wechsel neu gemessen, nicht laufend mitgeführt.
+
 ## Quellen
 
 Preise und Verfügbarkeit Stand 07.11.2026: Anthropic (Modellübersicht, Ankündigung Opus 5.5), Mistral (Changelog, Modellseiten, Pricing), OpenAI (API-Changelog; EU-Datenresidenz), Hetzner (GPU-Server-Matrix), OVHcloud (AI-Endpoints-Katalog), Scaleway (Generative APIs), Vergleich europäischer LLM-APIs (wz-it.com), Medium-3.5-Hardware (vrlatech.com).

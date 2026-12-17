@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Ohne Boden: Halt geben – verlangsamen, validieren, nichts verlangen, der anderen Person zusagen, dass ihr Anliegen bleibt; eher eine Stille im Gespräch als eine Unterbrechung; Inhalt erst, wenn der Boden trägt, und ein Zwiegespräch nur angekündigt, damit beide wissen, dass sie Zeit bekommen.

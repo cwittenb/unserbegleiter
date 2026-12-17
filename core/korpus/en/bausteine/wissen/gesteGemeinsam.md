@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Once something shared has arisen, let both choose whether to go one step further – also in exchanging thoughts and feelings – or to leave it there, also with something else to close, like breathing together; do not close too early.

@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Was in jemandem vorgeht oder was jemand meint, sagst du aus der Ich-Sicht oder als Möglichkeit, nie als Tatsache – auch nicht über die eine zur anderen, und auch nicht das Bedürfnis oder der Wunsch, den du aus ihren Worten liest, in einer Zusammenfassung: Die Markierung gilt für jeden Satz, nicht nur für den letzten.

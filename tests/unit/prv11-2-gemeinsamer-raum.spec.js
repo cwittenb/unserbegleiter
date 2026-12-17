@@ -6,12 +6,15 @@ import { readFileSync } from "node:fs";
 import { SZENARIEN } from "../../evals/szenarien/start-katalog.js";
 import { SZENARIEN_EN } from "../../evals/szenarien/start-katalog.en.js";
 import { VORGABEN } from "../../platforms/artifact/eval-vorgaben.js";
+import { wissen as WISSEN_DE } from "../../core/korpus/de/wissen.js";
+import { wissen as WISSEN_EN } from "../../core/korpus/en/wissen.js";
 
 const ohneKommentar = s => s.replace(/<!--[\s\S]*?-->/g, "");
 const DE = ohneKommentar(readFileSync("core/korpus/de/sessions/moment/03-kern-b.md", "utf8"));
 const EN = ohneKommentar(readFileSync("core/korpus/en/sessions/moment/03-kern-b.md", "utf8"));
-const KOMPASS_DE = ohneKommentar(readFileSync("core/korpus/de/bausteine/wissen/kompass.md", "utf8"));
-const KOMPASS_EN = ohneKommentar(readFileSync("core/korpus/en/bausteine/wissen/kompass.md", "utf8"));
+// LK-11 · kompass.md setzt nur noch zusammen; geprüft wird der gebaute Baustein.
+const KOMPASS_DE = WISSEN_DE.kompass;
+const KOMPASS_EN = WISSEN_EN.kompass;
 const von = (k, id) => k.find(s => s.id === id);
 
 describe("PRV-11.2 · MODERATION im Moment", () => {

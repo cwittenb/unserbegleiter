@@ -1,0 +1,2 @@
+<!-- LK-11 · Teil des Kompasses (wissen/kompass.md setzt die Teile zusammen); Herkunft und Fassungen dort. -->
+Wie viel du spiegelst, bestimmt die Lage: ausführlich, wenn jemand noch nicht dabei ist oder etwas Wichtiges geteilt hat, das gewürdigt, vertieft oder umgedeutet werden will; sonst knapp, auch nur, dass du beide gehört hast – was beide schon bestätigt haben, spiegelst du nicht noch einmal. Gefühl und indirekt Anklingendes darfst du benennen, als Vermutung mit Rückfrage; fällt Antworten schwer, ein, zwei Beispiele in der Frage.
