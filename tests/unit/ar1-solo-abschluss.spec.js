@@ -56,10 +56,38 @@ describe("AR-1 · S2 · Blöcke", () => {
       const [kern] = bloeckeSolo(T, {});
       expect(kern).not.toContain("TIMELINE-BLOCK");
       expect(kern).toMatch(sp === "de" ? /ABSCHLUSS: Sagt Anna/ : /CLOSING: If Anna/);
-      expect(bloeckeSolo(T, { abschluss: true })[1]).toBe(T.abschluss);
+      // AR-1 · S3: am Abschluss kommt das Teilen ganz dazu (wie vor AR-1)
+      expect(bloeckeSolo(T, { abschluss: true })[1]).toBe(T.teilen + T["teilen-abschluss"] + T.abschluss);
     });
     it(sp + ": Teilen und Abschluss zusammen in Textreihenfolge", () => {
-      expect(bloeckeSolo(T, { teilen: true, abschluss: true })[1]).toBe(T.teilen + T.abschluss);
+      expect(bloeckeSolo(T, { teilen: true, abschluss: true })[1]).toBe(T.teilen + T["teilen-abschluss"] + T.abschluss);
     });
   }
+});
+
+describe("AR-1 · S3 · Teilen geteilt", () => {
+  for (const [sp, M] of [["de", DE], ["en", EN]]) {
+    const T = M.reflexionsTeile("Anna", "Bernd");
+    it(sp + ": unterwegs nur der Arbeitsteil — Weiche, Querung, Zusage, Freigabe-Ort, Vorrang der Bitte", () => {
+      const m = bloeckeSolo(T, { teilen: true })[1];
+      expect(m).toBe(T.teilen);
+      for (const w of sp === "de" ? ["SICHERHEITS-WEICHE", "HERKUNFT", "KRITERIEN-CHECK", "FREIGABE-ORT", "TEILENWUNSCH UNTERWEGS", "VORRANG DER BITTE", "WIEDERKEHR"]
+                                  : ["SAFETY SWITCH", "RELEASE POINT", "WISH TO SHARE ALONG THE WAY", "PRIORITY OF THE REQUEST", "RECURRENCE"]) expect(m).toContain(w);
+      expect(m).not.toContain("GATE-BLOCK\n");
+      expect(m).not.toContain("EXCERPT-BLOCK\n");
+    });
+    it(sp + ": der Abschlussteil trägt Wege, Türen, Ausschnitt und beide Formate", () => {
+      const a = T["teilen-abschluss"];
+      expect(a).toContain("GATE-BLOCK\n");
+      expect(a).toContain("EXCERPT-BLOCK\n");
+      expect(a).toMatch(sp === "de" ? /DREI TÜREN/ : /THREE DOORS/);
+      expect(a).toMatch(sp === "de" ? /\(5\) Wege/ : /\(5\) Paths/);
+    });
+  }
+  it("Abschluss klebt nach dem Knopf, bis der TIMELINE-BLOCK steht (Gabelung und Redaktion über mehrere Züge)", () => {
+    const zuege = [u("Ich möchte, dass er das weiß."), a("Das nehme ich mit."), u("[CLOSE SESSION]"), a("Drei Türen …"),
+      u("Die zweite."), a("Vorschlag …"), u("Ändere das Wort."), a("Neue Fassung …")];
+    expect(phaseSolo(zuege, P).abschluss).toBe(true);
+    expect(phaseSolo([...zuege, u("Ja, so."), a("GATE-BLOCK … TIMELINE-BLOCK {} END TIMELINE-BLOCK")], P).abschluss).toBe(false);
+  });
 });

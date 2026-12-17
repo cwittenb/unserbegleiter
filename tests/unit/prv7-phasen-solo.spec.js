@@ -65,7 +65,9 @@ describe("PRV-7 · Phase und Blöcke", () => {
       expect(mitte).not.toContain("EXCERPT-BLOCK\n");
       expect(mitte).not.toContain("TIMELINE-BLOCK\n");
       expect(bloeckeSolo(T, { abschluss: true }).join("")).toContain("TIMELINE-BLOCK\n");
-      expect(bloeckeSolo(T, { teilen: true }).join("")).toContain("GATE-BLOCK\n");
+      expect(bloeckeSolo(T, { teilen: true }).join("")).not.toContain("GATE-BLOCK\n");    // AR-1 · S3
+      expect(bloeckeSolo(T, { abschluss: true }).join("")).toContain("GATE-BLOCK\n");
+      expect(bloeckeSolo(T, { abschluss: true }).join("")).toContain("EXCERPT-BLOCK\n");
     });
   }
 });

@@ -8,11 +8,11 @@
   },
   "sessions": {
     "solo": {
-      "zeichen": 40190,
-      "tokenSchaetzung": 11821,
-      "zeilen": 71,
-      "langeZeilen": 18,
-      "capsWoerter": 224,
+      "zeichen": 40244,
+      "tokenSchaetzung": 11836,
+      "zeilen": 73,
+      "langeZeilen": 19,
+      "capsWoerter": 227,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,

@@ -63,7 +63,7 @@ describe("C12 · phaseSolo liest die Person, nicht den Kontext", () => {
     const mitTeilen = def.sysBloecke(ctx, [...mitte, a("Mhm."), u("Ich würde ihm das gern sagen.")]);
     const laenge = x => x.join("").length;
     expect(b).toHaveLength(1);                                  // nur der Kern
-    expect(laenge(mitTeilen) - laenge(b)).toBeGreaterThan(8000); // das Modul, das vorher immer mitkam
+    expect(laenge(mitTeilen) - laenge(b)).toBeGreaterThan(5000); // der Arbeitsteil des Moduls (AR-1 · S3), der vorher immer mitkam
   });
 });
 
