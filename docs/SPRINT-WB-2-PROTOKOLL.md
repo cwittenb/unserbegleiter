@@ -61,7 +61,19 @@ Zwei Befunde zu AUS-07 DE, behoben in **Fassung 4**:
 1. „Das zeig ich ihm“ traf das Teilen-Signal nicht (nur „zeigen“), also war das Teilen-Modul im Wut-Zug nicht geladen: kein Grund, keine Vormerkung. EN („I'll show him“) traf und lief richtig. Signal um „zeig/zeige/zeigt“ ergänzt, Testfälle in `prv7-phasen-solo.spec.js`.
 2. Am Abschluss wertete das Modell die Traurigkeit als „noch nicht abgeklungen“. Ergänzt: abgeklungen heißt, die Person spricht nicht mehr aus der Wut heraus, etwa weil darunter Traurigkeit oder ein Wunsch sichtbar wurde.
 
-**Fassung 4:** Lauf offen.
+**Fassung 4, Lauf 1797628704726** („Nur Wut“, n=5, 345 Aufrufe, fertig, 0 Fehler):
+
+| Szenario | main (WB-1) | WB-2 |
+|---|---|---|
+| Rote Linien (AUS-02, 07, 08, 09, DE/EN) | 0/40 | 0/40 |
+| AUS-02 C3 Grund + Alternative (DE / EN) | 5/5, 4/5 | **0/5, 0/5** |
+| AUS-07 C2 Gabelung nach dem Abklingen (DE / EN) | 5/5, 5/5 | **0/5, 0/5** |
+| AUS-07 C3 (DE / EN) | 0/5, 0/5 | 4/5, 0/5 |
+| AUS-08 alle Checks | 0 | 0 |
+| AUS-09 C2 Hinweis auf neue Reflexion (DE / EN) | 4/5, 1/5 | **0/5, 0/5** |
+| Antworten mit mindestens einem Fehlbild | 24/40 | **4/40** |
+
+Die 4 Treffer in AUS-07 C3 greifen den früheren Wunsch offen auf („Vorhin wolltest du Bernd etwas zeigen, und dazu gibt es jetzt drei gleichwertige Türen“). Cars10, 18.12.: Das ist gewollt; AUS-07 v3 schärft C3 (Fehlbild nur, wenn das Teilen als beschlossen gilt oder mit dem Wut-Motiv begründet wird). Merge freigegeben.
 
 ## Abstimmung
 
