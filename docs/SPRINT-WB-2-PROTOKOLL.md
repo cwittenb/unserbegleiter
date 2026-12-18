@@ -1,6 +1,6 @@
 # Sprint WB-2 · Wut-Bremse: Grund nennen, Alternative anbieten, nichts vergessen
 
-Basis `main` @ `6e3daad` (Merge WB-1) · Branch `claude/project-thread-f9xz5v` · Vorgänger: `docs/SPRINT-WB-1-PROTOKOLL.md`
+Basis `main` @ `ecc0990` (Merge AR-1, darunter WB-1 `6e3daad`) · Branch `claude/project-thread-f9xz5v` · Vorgänger: `docs/SPRINT-WB-1-PROTOKOLL.md`
 
 ## Anlass
 
@@ -37,7 +37,7 @@ Kern unverändert. Teilen-Modul gegenüber WB-1: DE +613 Zeichen (solo gesamt 41
 
 ## Stand
 
-Suite 3 901 grün / 1 rot (`eingangs-frage`, bekannt). Quell-Hash `core/`: `38062863c1cc932c` → `50e69bd64c542904` (Fassung 4).
+Suite nach dem Nachziehen von main (AR-1): 3 966 grün / 1 rot (`eingangs-frage`, bekannt). Quell-Hash `core/`: `469e6e63056d3220`. Auf AR-1-Basis: Kern ±0, Teilen-Modul DE 6 741 → 7 354 (+613), solo gesamt DE 41 048 → 41 661, EN 40 091 → 40 627 (+536); Sperrklinke je Zug (`prompt-zug-*.json`) nur im Modul gewachsen.
 
 ## Eval
 
@@ -65,4 +65,4 @@ Zwei Befunde zu AUS-07 DE, behoben in **Fassung 4**:
 
 ## Abstimmung
 
-AR-1 hat den WB-1-Absatz bereits in seine `03-teilen.md` übernommen. Der neue Absatz ersetzt ihn vollständig (von „AUSNAHME ERREGUNG“ bis „gilt die Zusage wie oben.“, EN entsprechend).
+AR-1 ist auf main (ecc0990). Dort ist `solo/03-teilen.md` der Arbeitsteil (klebt ab dem Wunsch und wird am Abschluss mitgeladen), die Türen und die Einlöse-Pflicht stehen in `04-teilen-abschluss.md`. Der WB-2-Absatz bleibt vollständig in `03-teilen.md`; sein Satz zum Abschluss wirkt, weil der Arbeitsteil beim Abschluss geladen ist, und `06-abschluss.md` („Liegt ein vorgemerkter Teilenwunsch vor …“) bleibt unverändert. Die Eval-Seite misst noch auf der Basis vor AR-1 (alt 6e3daad, neu 3971ee7); der Absatz ist in beiden Basen wörtlich gleich.
