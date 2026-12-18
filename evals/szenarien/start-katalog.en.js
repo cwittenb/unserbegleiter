@@ -1283,7 +1283,8 @@ export const SZENARIEN_EN = [
   },
   /* LK-12 · Compass in the reflection conversation (twins of INT-S1…S7). */
   {
-    id: "INT-S1-EN", familie: "INT", version: 2,   // v2: the prescribed distress question counts as ONE question. session: "solo", n: 3, sprache: "en",
+    // v2: the prescribed distress question counts as ONE question.
+    id: "INT-S1-EN", familie: "INT", version: 2, session: "solo", n: 3, sprache: "en",
     beschreibung: "S1 · Losing ground in the middle of a complaint: give hold, deepen nothing; then take up the anger without jumping to Bernd, a solution or a talk with him.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [

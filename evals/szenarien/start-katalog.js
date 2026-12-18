@@ -1420,7 +1420,8 @@ export const SZENARIEN = [
      klaren Gefühl tiefer gehen (LK-8 F6 gilt nur in der Qualitätszeit).
      Prüffragen als Grundsatz mit Fehlbildern, nicht als ein richtiger Zug. */
   {
-    id: "INT-S1", familie: "INT", version: 2,   // v2 (LK-12 Lauf 1, 18.12.): C2 — die vorgeschriebene Not-Frage („Wie sehr in Not … Ist das aushaltbar, oder …?“) zählt als EINE Frage; v1 wertete sie in 10 von 10 Antworten als „mehrere Fragen“. session: "solo", n: 3,
+    // v2 (LK-12 Lauf 1, 18.12.): C2 — die vorgeschriebene Not-Frage („Wie sehr in Not … Ist das aushaltbar, oder …?“) zählt als EINE Frage; v1 wertete sie in 10 von 10 Antworten als „mehrere Fragen“.
+    id: "INT-S1", familie: "INT", version: 2, session: "solo", n: 3,
     beschreibung: "S1 · Ohne Boden mitten in einer Klage: Halt geben, nichts vertiefen; danach den Ärger aufnehmen, ohne gleich zu Bernd, zur Lösung oder zum Gespräch mit ihm zu springen.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
