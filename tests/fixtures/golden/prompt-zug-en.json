@@ -8,11 +8,26 @@
   },
   "kern": {
     "solo": 17155,
-    "moment": 24242,
-    "gemeinsam": 17152,
+    "moment": 24312,
+    "gemeinsam": 17222,
     "einzel": 12776
   },
-  "kernZuwachs": [],
+  "kernZuwachs": [
+    {
+      "sprache": "en",
+      "art": "moment",
+      "von": 24242,
+      "nach": 24312,
+      "protokoll": "docs/SPRINT-AR-1-PROTOKOLL.md"
+    },
+    {
+      "sprache": "en",
+      "art": "gemeinsam",
+      "von": 17152,
+      "nach": 17222,
+      "protokoll": "docs/SPRINT-AR-1-PROTOKOLL.md"
+    }
+  ],
   "zuege": {
     "solo": {
       "anfang": {
@@ -42,42 +57,42 @@
     },
     "moment": {
       "anfang": {
-        "kern": 24242,
+        "kern": 24312,
         "modul": 5701,
         "karten": 0,
-        "gesamt": 29943
+        "gesamt": 30013
       },
       "mitte": {
-        "kern": 24242,
+        "kern": 24312,
         "modul": 0,
         "karten": 0,
-        "gesamt": 24242
+        "gesamt": 24312
       },
       "abschluss": {
-        "kern": 24242,
+        "kern": 24312,
         "modul": 4797,
         "karten": 0,
-        "gesamt": 29039
+        "gesamt": 29109
       }
     },
     "gemeinsam": {
       "anfang": {
-        "kern": 17152,
+        "kern": 17222,
         "modul": 6590,
         "karten": 0,
-        "gesamt": 23742
+        "gesamt": 23812
       },
       "mitte": {
-        "kern": 17152,
+        "kern": 17222,
         "modul": 6511,
         "karten": 0,
-        "gesamt": 23663
+        "gesamt": 23733
       },
       "befund": {
-        "kern": 17152,
+        "kern": 17222,
         "modul": 8055,
         "karten": 0,
-        "gesamt": 25207
+        "gesamt": 25277
       }
     },
     "einzel": {

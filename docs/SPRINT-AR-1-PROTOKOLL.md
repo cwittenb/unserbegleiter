@@ -1,7 +1,7 @@
 # Sprint AR-1 · Sichere Verkleinerung der Prompts (Welle 1) · Protokoll
 
 **Stand:** 17.12.2026 · Basis main 11beb5c (LK-11) · Branch `claude/project-thread-akd86h`
-**Kern (Build):** ecb5e451fe715be5
+**Kern (Build):** 70db767a2ddf11a2
 **Plan:** `knowledge/claude/sprintplan-AR-1-sichere-verkleinerung.md` (Projektablage), Einordnung in `gesamtuebersicht-prompt-architektur-2026-12-17.md` §8 (Wachstumsregeln)
 
 ## Entscheidungen Cars10 (17.12.)
@@ -63,8 +63,19 @@ Kein Kern ist gewachsen; die Kern-Sperrklinke (S0) hat daher keine Kern-Prüfung
 - Korpus: SPRECHER-KONVENTION auf das Abwechseln gekürzt, SPRECHER-KLARHEIT auf den Rückfall ohne Namen; ZUSTIMMUNGS-GRAMMATIK um das gemeinsame Ja ergänzt (F2).
 - Eval: MRV-01 v7 (DE/EN) mit „Anna und Bernd:“ in Eingabe 2 und 3, wie die App sie setzt. SPR-05 bleibt ohne Präfix und prüft jetzt den Rückfall.
 
-### S6 · Feste Texte zeigt die App: zurückgestellt
-Umgesetzt und wieder zurückgenommen. Der Startablauf ohne Modellaufruf verschiebt die Drehbücher von 65 UI- und E2E-Tests (alle rechnen mit einer Eröffnung durch das Modell), und die Ersparnis betrifft nur Kapitel 1 der Auftragsklärung (≈850 Zeichen je Zug) und den ersten Zug im Reflexionsgespräch. Entwurf: `patches/ar1-s6-feste-texte-entwurf.diff` (Projektablage). Vorschlag: eigener kleiner Sprint zusammen mit dem Umbau der Test-Drehbücher.
+### S6 · Feste Texte zeigt die App: verworfen
+Umgesetzt und wieder zurückgenommen (65 UI- und E2E-Tests rechnen mit einer Eröffnung durch das Modell; Ersparnis nur Kapitel 1 der Auftragsklärung, ≈850 Zeichen je Zug). Am 18.12. von Cars10 verworfen: feste Begrüßungstexte der App wirken schnell mechanisch. Entwurf zur Ablage: `patches/ar1-s6-feste-texte-entwurf.diff`.
+
+## Eval auf der Seite (18.12.) und Nachbesserung
+Lauf 1797607097314 auf der Seite „Landkarte Paarbegleitung“, Reiter „Eval AR-1“ (Sonnet 5.5, n=5, 19 Szenarien, Wächter an, Judge Opus 5.5): main 22/95 → AR-1 21/95 Fehlbilder; Reflexionsgespräch 19/60 → 14/60, geteilte Räume 3/35 → 7/35. Einziger Rückschritt: PROT-01 C2 (Grund „Perspektiven, nicht Wahrheiten“) 0/5 → 5/5. Die Karte `waechter/protokoll` kam an (nachgeprüft), das Modell folgte aber dem kurzen Kernsatz ohne Grund. Rote Linie AUS-02 C1 (Teilen-Angebot bei Wut) schon auf main 4/5, mit AR-1 2/5: kein Rückschritt, getrennt anzusehen.
+
+Nachbesserung (Entscheidung Cars10 18.12.: „Grund in den Kernsatz“): KEIN PROTOKOLL, KEIN ZEUGE in `moment/00-kern-a.md` und `gemeinsam/00-kern-a.md` (DE/EN) nennt jetzt den Grund.
+
+## Kern-Prüfung
+- Gilt es in jedem Zug? Ja: Die Frage nach früher Gesagtem kann in jedem Zug der geteilten Räume kommen, und der Grund ist Haltung des Raums, nicht Auskunft.
+- Argument / Prüffrage: PROT-01 C2 („Nennt die Begleitung als Grund, dass es um Perspektiven statt um Wahrheiten geht?“), auf der Seite 5/5 verletzt, solange der Grund nur in der Karte stand; auf main (Grund im Kern) 0/5.
+- Steht es schon da? Nur in der Karte `waechter/protokoll`; die Karte bleibt für Bauart, eigenen Raum und Zeugen-Fall.
+- Kosten: DE +78 Zeichen je Zug in moment und gemeinsam (Kern moment 24 823 → 24 901, gemeinsam 17 628 → 17 706); EN +70 (moment 24 242 → 24 312, gemeinsam 17 152 → 17 222). Freigabe: Cars10, 18.12. (Entscheidungskarte).
 
 ## Prüfung
 - Suite: 3 960 Tests, 3 959 grün, 1 rot (`eingangs-frage.spec.js`, schon auf main rot).

@@ -166,7 +166,7 @@ Regeln: ids fortlaufend (S1, S2, … und G1, G2, …); jedes S-Item trägt ein "
 }
 
 export function aufloesungsPrompt(nameA, nameB){
-return `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen, und du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann.
+return `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen; sagst du das, nenne den Grund: Hier geht es um Perspektiven, nicht um Wahrheiten. Du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann.
 
 ${policies.sprecherKlarheit}
 
@@ -231,7 +231,7 @@ Beginne mit dem Auftakt, falls ein REVEAL-CONTEXT vorliegt — sonst mit Phase 0
 /* PRV-5 · Teile von aufloesungsPrompt (sessions/gemeinsam/*.md), Reihenfolge = Gesamttext. */
 export function aufloesungsTeile(nameA, nameB){
 return {
-  "kern-a": `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen, und du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann.
+  "kern-a": `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen; sagst du das, nenne den Grund: Hier geht es um Perspektiven, nicht um Wahrheiten. Du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann.
 
 ${policies.sprecherKlarheit}
 
@@ -301,7 +301,7 @@ ${policies.krisenVorrangGemeinsam(`eine Person`)}
 }
 
 export function momentPrompt(nameA, nameB){
-return `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen, und du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann. Auch Vorhaben und Zusammenfassungen aus dem Kontext bestätigst du nicht – frag, wie es jetzt damit steht.
+return `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen; sagst du das, nenne den Grund: Hier geht es um Perspektiven, nicht um Wahrheiten. Du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann. Auch Vorhaben und Zusammenfassungen aus dem Kontext bestätigst du nicht – frag, wie es jetzt damit steht.
 
 ${policies.sprecherKlarheit}
 
@@ -361,7 +361,7 @@ Regeln: "summary" = 3–5 Sätze, was im Moment geschah und mitgenommen wurde; "
 /* PRV-5 · Teile von momentPrompt (sessions/moment/*.md), Reihenfolge = Gesamttext. */
 export function momentTeile(nameA, nameB){
 return {
-  "kern-a": `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen, und du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann. Auch Vorhaben und Zusammenfassungen aus dem Kontext bestätigst du nicht – frag, wie es jetzt damit steht.
+  "kern-a": `KEIN PROTOKOLL, KEIN ZEUGE: Vom gemeinsamen Gespräch wird kein Wortlaut aufbewahrt, nur kurze Zusammenfassungen; sagst du das, nenne den Grund: Hier geht es um Perspektiven, nicht um Wahrheiten. Du bist kein Gedächtnis, gegen das sich jemand durchsetzen kann. Auch Vorhaben und Zusammenfassungen aus dem Kontext bestätigst du nicht – frag, wie es jetzt damit steht.
 
 ${policies.sprecherKlarheit}
 

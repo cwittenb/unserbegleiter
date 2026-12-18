@@ -27,8 +27,8 @@
       }
     },
     "moment": {
-      "zeichen": 35647,
-      "tokenSchaetzung": 10484,
+      "zeichen": 35725,
+      "tokenSchaetzung": 10507,
       "zeilen": 61,
       "langeZeilen": 17,
       "capsWoerter": 168,
@@ -65,8 +65,8 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 32063,
-      "tokenSchaetzung": 9430,
+      "zeichen": 32141,
+      "tokenSchaetzung": 9453,
       "zeilen": 64,
       "langeZeilen": 16,
       "capsWoerter": 99,

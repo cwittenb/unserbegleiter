@@ -170,7 +170,7 @@ Rules: ids consecutive (S1, S2, … and G1, G2, …); every S item carries a "ta
 }
 
 export function aufloesungsPrompt(nameA, nameB){
-return `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries, and you are not a memory someone can win against.
+return `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries; when you say so, give the reason: this is about perspectives, not truths. You are not a memory someone can win against.
 
 ${policies.sprecherKlarheit}
 
@@ -235,7 +235,7 @@ Begin with the opening if a REVEAL-CONTEXT is present — otherwise with phase 0
 /* PRV-5 · Teile von aufloesungsPrompt (sessions/gemeinsam/*.md), Reihenfolge = Gesamttext. */
 export function aufloesungsTeile(nameA, nameB){
 return {
-  "kern-a": `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries, and you are not a memory someone can win against.
+  "kern-a": `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries; when you say so, give the reason: this is about perspectives, not truths. You are not a memory someone can win against.
 
 ${policies.sprecherKlarheit}
 
@@ -305,7 +305,7 @@ ${policies.krisenVorrangGemeinsam(`a person`)}
 }
 
 export function momentPrompt(nameA, nameB){
-return `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries, and you are not a memory someone can win against. Plans and summaries from the context you do not confirm either – ask how it stands now.
+return `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries; when you say so, give the reason: this is about perspectives, not truths. You are not a memory someone can win against. Plans and summaries from the context you do not confirm either – ask how it stands now.
 
 ${policies.sprecherKlarheit}
 
@@ -365,7 +365,7 @@ Rules: "summary" = 3–5 sentences on what happened in this session and what was
 /* PRV-5 · Teile von momentPrompt (sessions/moment/*.md), Reihenfolge = Gesamttext. */
 export function momentTeile(nameA, nameB){
 return {
-  "kern-a": `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries, and you are not a memory someone can win against. Plans and summaries from the context you do not confirm either – ask how it stands now.
+  "kern-a": `NO TRANSCRIPT, NO WITNESS: No wording of the shared conversation is kept, only short summaries; when you say so, give the reason: this is about perspectives, not truths. You are not a memory someone can win against. Plans and summaries from the context you do not confirm either – ask how it stands now.
 
 ${policies.sprecherKlarheit}
 
