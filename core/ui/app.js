@@ -29,6 +29,7 @@ import { macheAnsichtenScreen } from "./ansichten-screen.js";   // R4b
 import { macheAuswahlScreen } from "./auswahl-screen.js";   // R4b
 import { machePanels } from "./panels.js";   // R4b
 import { macheChatKern } from "./chat-kern.js";   // R4b
+import { mitSprecher, hatPraefix } from "./sprecher.js";   // AR-1 · S5
 import { legeVerlaufAb, verlaufEinstellung, holeVerlauf, loescheVerlaufUndVerweis } from "./verlauf-ablage.js";   // S95.7a/8b, U8.5
 import { zeichneReplay } from "./replay-ansicht.js";   // S95.7e
 
@@ -373,6 +374,11 @@ export function createApp({ doc, backend, root, diktat }) {
             <textarea id="pbInput" placeholder="${t("chat.platzhalter")}"></textarea>
             <button class="pb-btn pb-ikon" id="btnMic" data-icon="mic" title="${t("chat.diktieren")}" aria-label="${t("chat.diktieren")}">${IKON.mic}</button>
             <button class="pb-btn primary pb-ikon" id="btnSend" data-icon="send" title="${t("chat.senden")}" aria-label="${t("chat.senden")}">${IKON.send}</button>
+            <div class="rz-sprecherwahl pb-hidden" id="pbSprecher" role="group" aria-label="${t("chat.sendenAls")}">
+              <button class="pb-btn primary" id="btnSendA" data-sprecher="a"></button>
+              <button class="pb-btn primary" id="btnSendB" data-sprecher="b"></button>
+              <button class="pb-btn" id="btnSendBeide" data-sprecher="beide">${t("chat.wirBeide")}</button>
+            </div>
           </div>
           <!-- UX-2 · Der Ausgang OHNE Abschluss, dort wo der Blick ist. Bis UX-2
                stand unter dem Feld nur "Session abschliessen"; wer pausieren
@@ -451,6 +457,30 @@ export function createApp({ doc, backend, root, diktat }) {
      direkter Chat→Chat-Übergang — heute existiert keiner, aber die Invariante
      soll Konstruktion sein, nicht Topologie-Zufall — sichert erst Entwurf,
      Diktat und Pausenstempel der alten Session. */
+  /* AR-1 · S5 · Sprecher-Umschalter: im geteilten Raum ersetzen drei
+     Senden-Knöpfe (je Name und "Wir beide") den einen. */
+  function richteSprecherEin() {
+    const g = $("pbSprecher"), s = $("btnSend");
+    if (!g || !s) return;
+    const geteilt = !!state.chatShared;
+    g.classList.toggle("pb-hidden", !geteilt);
+    s.classList.toggle("pb-hidden", geteilt);
+    if (!geteilt) return;
+    const a = (state.info && state.info.nameA) || "A", b = (state.info && state.info.nameB) || "B";
+    $("btnSendA").textContent = a;
+    $("btnSendA").setAttribute("aria-label", t("chat.sendenAlsName", { name: a }));
+    $("btnSendB").textContent = b;
+    $("btnSendB").setAttribute("aria-label", t("chat.sendenAlsName", { name: b }));
+    $("btnSendBeide").setAttribute("aria-label", t("chat.sendenAlsName", { name: t("chat.wirBeide") }));
+    markiereSprecher();
+  }
+  /** Die zuletzt gewählte Person ist markiert: Enter sendet als sie. */
+  function markiereSprecher() {
+    const g = $("pbSprecher");
+    if (!g) return;
+    for (const k of g.querySelectorAll("[data-sprecher]")) k.setAttribute("aria-pressed", String(k.dataset.sprecher === state.sprecher));
+  }
+
   function baueChatOberflaeche() {
     raeumeChatOberflaeche();
     $("scrChat").innerHTML = CHAT_HTML();
@@ -534,20 +564,33 @@ export function createApp({ doc, backend, root, diktat }) {
       aktualisiereChatEnde();
       aktualisiereComposer();
     });
-    $("btnSend").addEventListener("click", () => {
+    /* AR-1 · S5 · Ein Sendeweg für beide Fälle. Im geteilten Raum braucht
+       jede Nachricht eine Wahl, wer schreibt: ohne Wahl kein Senden, der Text
+       bleibt im Feld. Die App setzt das Präfix ("Anna: …") als Tatsache. */
+    const sendeAusFeld = wer => {
       const t2 = $("pbInput").value.trim();
       if (!t2) return;
       /* CR-2.6 · Solange eine Antwort aussteht, wird nicht gesendet — und das
          Feld NICHT geleert. Vorher leerte der Klick erst und fragte dann;
          sende() stieg bei laufender Runde wortlos aus, der Text war weg. */
       if (state.warten || (state.engine && state.engine.busy)) return;
+      const getippt = state.chatShared && hatPraefix(t2, state.info.nameA, state.info.nameB);
+      if (state.chatShared && !wer && !getippt) return;   // ohne Wahl kein Senden (ein selbst getipptes Präfix ist eine Wahl)
       $("pbInput").value = "";
-      sende(t2);
-    });
+      if (!state.chatShared || !wer) { sende(t2); return; }
+      state.sprecher = wer;
+      markiereSprecher();
+      sende(mitSprecher(t2, wer, state.info.nameA, state.info.nameB, t("chat.und")));
+    };
+    $("btnSend").addEventListener("click", () => sendeAusFeld(null));
+    for (const k of $("pbSprecher").querySelectorAll("[data-sprecher]"))
+      k.addEventListener("click", () => sendeAusFeld(k.dataset.sprecher));
     $("pbInput").addEventListener("keydown", e2 => {
       if (e2.key === "Enter" && !e2.shiftKey) {       // Enter sendet; Shift+Enter = Zeilenumbruch
         e2.preventDefault();
-        $("btnSend").click();
+        // AR-1 · S5 · Im geteilten Raum sendet Enter als die zuletzt gewählte Person; vor der ersten Wahl nicht.
+        if (state.chatShared) sendeAusFeld(state.sprecher || null);
+        else $("btnSend").click();
       }
     });
     $("pbSkalaRange").addEventListener("input", () => { $("pbSkalaWert").textContent = $("pbSkalaRange").value; });
@@ -1458,6 +1501,8 @@ export function createApp({ doc, backend, root, diktat }) {
     // genullt — für DIESE Session neu setzen (nach dem Abbau, vor der Engine).
     state.chatId = art;
     state.chatShared = def.shared;
+    state.sprecher = null;   // AR-1 · S5 · jede Sitzung beginnt ohne Wahl
+    richteSprecherEin();
     state.herkunft = def.shared ? "scrShared" : "scrMyRoom";
     // S99.6 · Zeitmarke des Betretens. Sie entscheidet, ob ein Zeitleisten-
     // Eintrag noch zu DIESER Sitzung gehört (siehe hefteVerlaufAn).

@@ -140,11 +140,11 @@ describe("S89b · Nachzügler-Einspeisung (Lazy-Check)", () => {
     expect(chat.messrundeId).toBeUndefined();
     const runde = await fertigeRunde(backend);                   // „Handy": Abgabe von außen
     $id("pbInput").value = "So, sie ist drin!";
-    await klick($id("btnSend")); await ruhe();
+    await klick($id("btnSendBeide")); await ruhe();             // AR-1 · S5 · geteilter Raum: Senden als …
     chat = await backend.chat.load("shared", "moment");
     expect(chat.messrundeId).toBe(runde.id);
     const idxNachtrag = chat.messages.findIndex(m => m.hidden && /META-REFLECTION jetzt bereit/.test(m.content));
-    const idxUser = chat.messages.findIndex(m => !m.hidden && m.content === "So, sie ist drin!");
+    const idxUser = chat.messages.findIndex(m => !m.hidden && m.content === "Anna und Bernd: So, sie ist drin!");
     expect(idxNachtrag).toBeGreaterThan(-1);
     expect(idxNachtrag).toBeLessThan(idxUser);                   // Nachtrag VOR der Nutzernachricht
     // Zusammenspiel mit S89a: der Marker bucht genau diese Runde
@@ -157,8 +157,8 @@ describe("S89b · Nachzügler-Einspeisung (Lazy-Check)", () => {
     const app = await bootApp(backend);
     await app.startChat("moment"); await ruhe();
     await fertigeRunde(backend);
-    $id("pbInput").value = "erster Zug"; await klick($id("btnSend")); await ruhe();
-    $id("pbInput").value = "zweiter Zug"; await klick($id("btnSend")); await ruhe();
+    $id("pbInput").value = "erster Zug"; await klick($id("btnSendBeide")); await ruhe();
+    $id("pbInput").value = "zweiter Zug"; await klick($id("btnSendBeide")); await ruhe();
     const chat = await backend.chat.load("shared", "moment");
     expect(chat.messages.filter(m => /META-REFLECTION jetzt bereit/.test(m.content || "")).length).toBe(1);
   });
@@ -168,7 +168,7 @@ describe("S89b · Nachzügler-Einspeisung (Lazy-Check)", () => {
     await fertigeRunde(backend);
     const app = await bootApp(backend);
     await app.startChat("moment"); await ruhe();
-    $id("pbInput").value = "ein Zug"; await klick($id("btnSend")); await ruhe();
+    $id("pbInput").value = "ein Zug"; await klick($id("btnSendBeide")); await ruhe();
     const chat = await backend.chat.load("shared", "moment");
     expect(chat.messages.filter(m => /META-REFLECTION/.test(m.content || "")).length).toBe(1);   // nur der Startkontext
   });
@@ -184,7 +184,7 @@ describe("S89b · Nachzügler-Einspeisung (Lazy-Check)", () => {
     // und in der QZ: halbe Runde wird nicht eingespeist
     await klick($id("btnChatZurueck"));
     await app.startChat("moment"); await ruhe();
-    $id("pbInput").value = "wir zwei"; await klick($id("btnSend")); await ruhe();
+    $id("pbInput").value = "wir zwei"; await klick($id("btnSendBeide")); await ruhe();
     const chat = await backend.chat.load("shared", "moment");
     expect(chat.messrundeId).toBeUndefined();
     expect(JSON.stringify(chat.messages)).not.toContain("META-REFLECTION jetzt bereit");

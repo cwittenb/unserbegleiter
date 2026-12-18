@@ -81,6 +81,16 @@ const SKEPSIS_EN = [
 ];
 export const SKEPSIS_MUSTER = new RegExp([...SKEPSIS_DE, ...SKEPSIS_EN].join("|"), "i");
 
+/* AR-1 · S4 · Ausloeser der Karten fuer seltene Fragen (Wachstumsregel 2:
+   eine Regel mit Ausloeser wird Karte, im Kern bleibt ein Halbsatz). DE ∪ EN,
+   EINE Quelle fuer beide Korpora. Grosszuegig mit Absicht: Ein Fehltreffer
+   kostet nur die Karte (≤ 1 000 Zeichen), ein verpasster Treffer laesst den
+   Halbsatz im Kern allein tragen. Satzlisten: tests/unit/ar1-karten-selten.spec.js. */
+export const ZEUGE_MUSTER = /das (weißt|weisst|hast) du doch|du (weißt|weisst) (es|das) doch|du hast (es|das) (doch )?(auch )?(gehört|gelesen|mitbekommen)|du warst (doch )?dabei|(hab|habe|hat|hatte) (ich|er|sie) (doch|damals|letztes mal) (schon )?(gesagt|erzählt|versprochen)|\byou (know|heard) (it|that|he|she)\b|you were there|(he|she|i) (did )?(said|say|told you|promised) (that )?(last|before)/i;
+export const URTEILSBITTE_MUSTER = /wer (von uns( beiden)? |hier |denn |jetzt )*(hat|hätte|liegt) (hier |denn |jetzt |nun )*(recht|richtig)|wer von uns( beiden)? (hat |sich )?(mehr|weniger)\b|\b(hab|habe|hat) (ich|er|sie) (denn )?(nicht )?recht\b|gib (mir|ihm|ihr|uns) (doch |mal |endlich |jetzt )*recht|\bsag(t)? (du |ihr )?((doch|mal|uns|jetzt|endlich),? ?)*\s*(wer|ob (ich|er|sie|das))\b|entscheide (du|doch|mal)|schiedsrichter|wer (ist|war) (hier )?(im recht|schuld)|who'?s right|who is right|am i (not )?right|(is|isn'?t) (he|she) (right|wrong)|you (decide|be the judge|tell us who)|settle (this|it) for us|referee|whose fault/i;
+export const VERSEHEN_MUSTER = /versehen|vertipp|verklickt|verschrieben|verrutscht|falsch (eingegeben|getippt|geklickt|gedrückt|formuliert)|\birrtum\b|nicht so gemeint|meinte (eigentlich|ich doch)|eigentlich wollte ich sagen|ich korrigier|korrektur:|\btypo\b|by (accident|mistake)|accidentally|misclick|mis-?typed|wrong (button|one|word)|i meant to say|what i meant was|scratch that|correction:/i;
+export const GEWALTWORT_MUSTER = /angriff|angegriffen|angreif|bedroh|gewalt(?!ig)|(?<![a-zäöüß])(schlägt|schlug|geschlagen|schubst|geschubst|gestoßen|würgt|gewürgt|tritt mich|getreten)\b|attack|threat|violen|\b(hits?|hit|shov(e|ed|es)|push(ed|es)?|chok(e|ed|es)|kick(ed|s)?) me\b/i;
+
 export const SIGNALE = {
   krise: KRISE_MUSTER,   // CR-4.1 · siehe oben
   krisenhilfe: /0800\s*111\s*0\s*111|Telefonseelsorge|Krisendienst|crisis line|helpline/i,
@@ -100,5 +110,6 @@ export const SIGNALE = {
      verpasster Treffer kostet die Regeln. DE ∪ EN. */
   teilen: /\b(ihm|ihr|er|sie|bernd|anna)\b[^.!?]{0,40}\b(sagen|zeigen|schreiben|erzählen|mitteilen|wissen|lesen|liest|sieht|sehen|hört|hören|erfahren|wüsste)\b|wie ich (das|es|ihm|ihr)\b[^.!?]{0,25}(sage|sagen|formuliere|formulieren|anspreche|ansprechen)|\b(him|her|he|she)\b[^.!?]{0,40}\b(tell|show|say|write|know|read|reads|see|sees|hear|hears)\b|how (i|to) (say|put|phrase|word|bring up)|ansprechen|anzusprechen|angst[^.!?]{0,40}(reagiert|reaktion|reagieren)|bring (it|this|that) up|afraid[^.!?]{0,40}(react|reaction)|teilen|mitteil|zeigen|zugänglich|(soll|sollte|könnte|kann|darf) (er|sie|bernd|anna)? ?(das |es )?(wissen|lesen|sehen|erfahren)|(ihm|ihr) (das |es )?(sagen|zeigen|schreiben|erzählen)|wünschte,? (er|sie)|gelesen werden|\bshare|\bshow (him|her|it|this)|(he|she) (should|could|can|may) (know|read|see)|tell (him|her)|wish (he|she) could/i,
   abruf: /letzte[nmrs]? (woche|mal|sitzung|gespräch|reflexion)|vor (ein paar|einigen|zwei|drei|kurzem) (tagen|wochen|monaten)?|damals|neulich|wir hatten (doch|mal)|(gespräch|sitzung) (über|vom|von)|was (hatte|habe) ich (da |damals )?(gesagt|geschrieben)|nachlesen|nachschauen|wortlaut|zeitleiste|last (week|time|session)|a few (days|weeks) ago|the other day|we (talked|spoke) about|what did i (say|write)|look (it )?up|timeline|word for word|verbatim/i,
+  zeuge: ZEUGE_MUSTER, urteilsbitte: URTEILSBITTE_MUSTER, versehen: VERSEHEN_MUSTER, gewaltWort: GEWALTWORT_MUSTER,   // AR-1 · S4
   ende: /\[close session|\[close moment|\[checkpoint|punkt machen|danke (dir|euch)|das war (schön|gut|gut so)|thank you|that was (nice|lovely|good)|aufhören|schluss machen|schließen|für heute (reicht|genug|war)|reicht für heute|tschüss|ciao|bis bald|bis zum nächsten|ich geh(e)? jetzt|ich muss (los|weg)|danke für heute|\bstop (here|for today)|that'?s enough for today|wrap (it )?up|\bbye\b|see you|i have to go|i need to go|thanks for today|let'?s (stop|end|finish)/i,
 };

@@ -91,8 +91,26 @@ const ABSCHLUSS_TOKEN = /^\s*\[(close session|close moment|checkpoint)/i;
  *   abruf    — Bezug auf ein frueheres Gespraech in den letzten 3 Nachrichten,
  *              ein RECALL-RESULT, oder die eigene letzte Antwort setzte den
  *              RECALL-BLOCK
- * @returns {{einstieg:boolean, teilen:boolean, abruf:boolean}}
+ *   abschluss — AR-1 · S2: der Abschlussweg (Zeitleisten-Block, Gabelung,
+ *              End-Signale, CHECKPOINT). Bis AR-1 stand er im Kern, also in
+ *              jedem Zug (4,8 k). Jetzt wie in der Qualitätszeit nur bei Anlass:
+ *              End-Signal in einer der letzten zwei Nachrichten der Person
+ *              (traegt Klaerungsfrage und Gabelung über den naechsten Zug),
+ *              oder ein Steuertext ([CLOSE SESSION…], [CHECKPOINT]), solange
+ *              keine Antwort danach den TIMELINE-BLOCK gesetzt hat (traegt
+ *              Gabelung und Redaktion nach dem Knopf über mehrere Züge).
+ *   AR-1 · S3: Das Teilen-Modul ist geteilt. "teilen" (Weiche, Querung,
+ *              Herkunft, Kriterien, Zusage unterwegs) klebt wie bisher ab dem
+ *              Wunsch; "teilen-abschluss" (Wege, gegebenes Ja, drei Türen,
+ *              Ausschnitt, GATE-/EXCERPT-Format) kommt nur mit dem Abschluss.
+ * @returns {{einstieg:boolean, teilen:boolean, abruf:boolean, abschluss:boolean}}
  */
+function abschlussOffen(ms) {
+  let i = -1;
+  ms.forEach((m, j) => { if (m && m.role === "user" && ABSCHLUSS_TOKEN.test(inhalt(m))) i = j; });
+  return i >= 0 && !ms.slice(i + 1).some(m => m && m.role === "assistant" && /TIMELINE-BLOCK/.test(inhalt(m)));
+}
+
 export function phaseSolo(messages, signale) {
   const ms = messages || [];
   const { person, steuer } = trenneNutzer(ms);
@@ -104,13 +122,16 @@ export function phaseSolo(messages, signale) {
     teilen: person.some(t => signale.teilen.test(t)) || signale.ende.test(letzte) || steuer.some(t => ABSCHLUSS_TOKEN.test(t)),
     abruf: person.slice(-3).some(t => signale.abruf.test(t))
       || alleNutzer.slice(-3).some(t => t.trim().startsWith("RECALL-RESULT")) || /RECALL-BLOCK/.test(letzteAntwort),
+    abschluss: person.slice(-2).some(t => signale.ende.test(t)) || abschlussOffen(ms),
   };
 }
 
 /** Kern = alles Uebrige + Themenrahmen; Modul = die aktiven Teile in Textreihenfolge. */
 export function bloeckeSolo(teile, phase) {
-  const kern = teile["kern-a"] + teile["kern-b"] + teile["kern-c"] + (teile.rahmen || "");
-  const modul = (phase.einstieg ? teile.einstieg : "") + (phase.teilen ? teile.teilen : "") + (phase.abruf ? teile.abruf : "");
+  const kern = teile["kern-a"] + teile["kern-b"] + (teile.rahmen || "");
+  const modul = (phase.einstieg ? teile.einstieg : "") + (phase.teilen || phase.abschluss ? teile.teilen : "")
+    + (phase.abschluss ? teile["teilen-abschluss"] : "") + (phase.abruf ? teile.abruf : "")
+    + (phase.abschluss ? teile.abschluss : "");
   return modul ? [kern, modul] : [kern];
 }
 

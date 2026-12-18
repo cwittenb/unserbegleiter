@@ -29,7 +29,7 @@ describe("C12 · phaseSolo liest die Person, nicht den Kontext", () => {
 
   it("versteckter Kontext mit »(shared, active)« lädt weder Teilen noch Abruf", () => {
     const ms = [u(KONTEXT, { hidden: true }), u("Beginne.", { hidden: true }), a("Willkommen."), u("Heute war ein zäher Tag im Büro.")];
-    expect(phaseSolo(ms, P)).toEqual({ einstieg: false, teilen: false, abruf: false });
+    expect(phaseSolo(ms, P)).toEqual({ einstieg: false, teilen: false, abruf: false, abschluss: false });
   });
 
   it("dieselben Worte von der Person selbst laden das Modul weiterhin (und es klebt)", () => {
@@ -63,7 +63,7 @@ describe("C12 · phaseSolo liest die Person, nicht den Kontext", () => {
     const mitTeilen = def.sysBloecke(ctx, [...mitte, a("Mhm."), u("Ich würde ihm das gern sagen.")]);
     const laenge = x => x.join("").length;
     expect(b).toHaveLength(1);                                  // nur der Kern
-    expect(laenge(mitTeilen) - laenge(b)).toBeGreaterThan(8000); // das Modul, das vorher immer mitkam
+    expect(laenge(mitTeilen) - laenge(b)).toBeGreaterThan(5000); // der Arbeitsteil des Moduls (AR-1 · S3), der vorher immer mitkam
   });
 });
 

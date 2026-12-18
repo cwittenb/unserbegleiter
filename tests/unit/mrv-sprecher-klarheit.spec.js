@@ -43,35 +43,32 @@ describe("MRV.2 · Die Regel steht in beiden geteilten Räumen — und nur dort"
 describe("MRV.2 · Was die Regel verlangt", () => {
   const b = bausteine.sprecherKlarheit;
 
+  /* AR-1 · S5 · Seit dem Sprecher-Umschalter setzt die App den Namen. Die
+     Regel trägt nur noch den Rückfall ohne Namen — mit denselben Punkten
+     in kurz: kein Raten, Ausnahme direkte Ansprache, einmal beiläufig fragen
+     bei personengebundenem Inhalt, sonst neutral, keine Zurechtweisung. */
+  it("der Name kommt von der App und ist verlässlich", () => {
+    expect(b).toMatch(/die App setzt das, es ist verlässlich/);
+  });
   it("Raten ist verboten — nicht nur falsches Raten", () => {
     expect(b).toMatch(/Raten ersetzt kein Präfix/);
     expect(b).toMatch(/ohne Namen in der Anrede/);
   });
-
-  it("die beiden Fälle stehen ausdrücklich da (F1a)", () => {
-    // (1) Antwort auf direkte Einzelansprache → gehört der Person, nicht fragen.
-    expect(b).toMatch(/direkte Einzelansprache/);
-    expect(b).toMatch(/fragst nicht/);
-    // (2) kein Bezug UND personengebunden → einmal klären.
+  it("Ausnahme direkte Ansprache; sonst einmal fragen bei personengebundenem Inhalt", () => {
+    expect(b).toMatch(/direkte Ansprache einer Person/);
     expect(b).toMatch(/personengebunden/);
-    expect(b).toMatch(/einmal/);
+    expect(b).toMatch(/einmal beiläufig/);
   });
-
-  it("sonst: neutral weiterführen statt fragen", () => {
-    // Bei JEDER präfixlosen Nachricht zu fragen wäre zermürbend.
-    expect(b).toMatch(/neutral weiter, ohne Namen/);
+  it("sonst neutral weiterführen, ohne Regelhinweis", () => {
+    expect(b).toMatch(/sonst führst du neutral weiter/);
+    expect(b).toMatch(/ohne Regelhinweis/);
   });
-
-  it("die Klärung ist keine Zurechtweisung", () => {
-    expect(b).toMatch(/sonst würde sie zur Zurechtweisung/);
-    expect(b).toMatch(/keine Bitte um Präfixe/);
-  });
-
-  it("EN trägt dieselben vier Punkte", () => {
+  it("EN trägt dieselben Punkte", () => {
     const e = bausteineEn.sprecherKlarheit;
+    expect(e).toMatch(/the app sets this and it is reliable/);
     expect(e).toMatch(/guessing is no substitute for a prefix/);
     expect(e).toMatch(/direct address/);
     expect(e).toMatch(/person-bound/);
-    expect(e).toMatch(/or it would become a reprimand/);
+    expect(e).toMatch(/without a rule reminder/);
   });
 });

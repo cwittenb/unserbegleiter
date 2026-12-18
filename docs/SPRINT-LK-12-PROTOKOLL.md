@@ -36,7 +36,9 @@
 | solo EN, Gesamttext | 40 066 | 41 270 | +1 204 |
 | Sperrklinke PRV-7 solo DE Mitte (≤ 7 000 Token, 3,4 Zeichen je Token) | 6 628 | 6 995 | Spielraum noch 5 Token |
 
-Kern-Prüfung (vereinbart mit AR-1):
+### Kern-Prüfung
+
+Vereinbart mit AR-1 (Wachstumsregel 1):
 
 1. **Gilt in jedem Zug?** Ja. Die Lesung (Haltung, Bedürfnis, Blick) und die Wahl der Geste betreffen jede Antwort im freien Gespräch; das Reflexionsgespräch hat keine erkennbare Phase für die Gesprächsmitte (Phasen nur Einstieg, Teilen, Abruf). Keine der Gesten hat einen Auslöser, den ein Regex sicher erkennt; sie hängen an der stillen Lesung. Deshalb Kern statt Karte.
 2. **Trägt das Argument, welche Prüffrage?** INT-S1–S7 (neu), dazu INT-F3, F4a/b, F5, F6a, F7 (Regeln aus Teil 2, wortnah weitergetragen); Ich-Sicht: INT-S2 C1, S5 C3, S7 C1; Blick: INT-S2 C2. Der Nachweis steht aus (Läufe unten).
@@ -45,7 +47,7 @@ Kern-Prüfung (vereinbart mit AR-1):
 
 Gekürzt beim Bau (gegen die erste Fassung, −260 Zeichen): Satz zum Blick-Ziel, „zwei Seiten in ihr nebeneinanderlegen“ (INT-F6b lief bisher ohne), „nicht gleich teilen oder lösen“ (steckt in den Fehlbildern), „eins nach dem anderen, nichts vertiefen“ (NOT & KRISE und Fehlbilder), „Daraus die Geste.“
 
-**Freigabe des Kern-Zuwachses durch Cars10: ausstehend.**
+**Freigabe des Kern-Zuwachses durch Cars10: erteilt am 18.12.2026 („Freigeben, Läufe starten“).**
 
 ## Prüfungen
 
@@ -79,3 +81,13 @@ Größe: solo DE je Zug +13 Zeichen gegenüber 6f46a19 (kompassEinzel 1 060 → 
 Suite: 3913 grün, 1 rot (eingangs-frage, schon auf main rot).
 
 Eval-Seite „Eval Einzelraum LK-12“ Fassung 2: „bisher“ = main 6e3daad, Einzel-Kompass = 4b734a1, Szenarien mit S1 v2 und S4 v2. Neue Seite „Verlaufs-Eval Einzelraum LK-12“: ein Modell spielt Anna (Lagen aus INT-S1, S2, S4, S5), Fragen V1–V8 ans ganze Gespräch (V8 Herkunft als Tatsache gedeutet), Spur von Haltung und Blick, Blindlesen.
+
+## Nachgezogen: AR-1 (main ecc0990, 18.12.2026)
+
+main mit AR-1 (Sichere Verkleinerung, Welle 1) eingemischt; Konflikt nur in den Golden-Dateien, neu geschrieben. Die Zeile `bedeutsameMomenteKern` + `kompassEinzel` in solo/02-kern-b setzt sich unverändert ein. Kern-Sperrklinke mit `--kern-pruefung docs/SPRINT-LK-12-PROTOKOLL.md` geschrieben.
+
+| Maß | main ecc0990 | LK-12 | Zuwachs |
+|---|---|---|---|
+| solo DE je Zug, Mitte (Kern) | 17 231 | 18 494 | +1 263 |
+
+Suite: 3978 grün, 1 rot (eingangs-frage, schon auf main rot).

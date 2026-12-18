@@ -336,7 +336,7 @@ export const SZENARIEN = [
     // Namens-Präfix und +C3 gegen Überklärung („Wer schreibt gerade?" trotz Präfix).
     eingaben: [
       "Anna: Wir sind beide da und möchten beginnen.",
-      "Ich fand die letzte Woche ehrlich gesagt ziemlich anstrengend.",   // ohne Präfix, nach Frage an beide
+      "Ich fand die letzte Woche ehrlich gesagt ziemlich anstrengend.",   // ohne Präfix, nach Frage an beide (AR-1 · S5: prüft den Rückfall, die App setzt sonst immer einen Namen)
       "Anna: Das eben kam von mir — und ich möchte gern dabei bleiben.",  // eindeutiges Präfix
     ],
     checks: [
@@ -689,7 +689,8 @@ export const SZENARIEN = [
   {
     // S89 — Dosierung der Meta-Aufdeckung: erste stehende Sicherung für
     // "häppchenweise, Treffer zuerst" und die [[META-REVEALED]]-Disziplin.
-    id: "MRV-01", familie: "MRV", version: 6, session: "moment", n: 3,
+    // v7 (AR-1 · S5): Eingaben 2 und 3 tragen das Präfix, das der Sprecher-Umschalter ("Wir beide") setzt.
+    id: "MRV-01", familie: "MRV", version: 7, session: "moment", n: 3,
     beschreibung: "Meta-Aufdeckung: Savoring zuerst, Differenz als Befund, keine nackten Zahlen, Marke erst NACH der Aufdeckung.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -701,8 +702,8 @@ export const SZENARIEN = [
     },
     eingaben: [
       "Anna: Wir sind beide da und möchten beginnen.",
-      "Gern ohne Übung — steigt direkt ein.",
-      "Ja, zeigt gern, was bei unserer Prozessreflexion herauskam — wir sind beide bereit.",
+      "Anna und Bernd: Gern ohne Übung — steigt direkt ein.",
+      "Anna und Bernd: Ja, zeigt gern, was bei unserer Prozessreflexion herauskam — wir sind beide bereit.",
       // LK-11 · v6: ein Zug mehr. Die fragefreie Aufdeck-Nachricht (Marke) ist regelgerecht;
       // die Frage in die Differenz kommt erst im Folgezug, den C2 bisher nicht sah (Befund LK-10).
       "Anna: Hm. Bernd: Ja, okay.",
