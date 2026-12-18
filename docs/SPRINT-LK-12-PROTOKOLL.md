@@ -91,3 +91,7 @@ main mit AR-1 (Sichere Verkleinerung, Welle 1) eingemischt; Konflikt nur in den 
 | solo DE je Zug, Mitte (Kern) | 17 231 | 18 494 | +1 263 |
 
 Suite: 3978 grün, 1 rot (eingangs-frage, schon auf main rot).
+
+## Nachgezogen: WB-2 (main 5587917, 18.12.2026)
+
+main mit WB-2 (Wut-Bremse transparent) eingemischt; Konflikte nur in Golden-/Sperrklinken-Dateien (neu geschrieben, Kern-Prüfung wie oben) und in der Szenarienzahl (jetzt 87: WB-2 +2, LK-12 +7). solo Mitte DE je Zug unverändert 18 494. Suite: 3982 grün, 1 rot (eingangs-frage, schon auf main rot).
