@@ -1,0 +1,48 @@
+# Sprint WB-2 · Wut-Bremse: Grund nennen, Alternative anbieten, nichts vergessen
+
+Basis `main` @ `6e3daad` (Merge WB-1) · Branch `claude/project-thread-f9xz5v` · Vorgänger: `docs/SPRINT-WB-1-PROTOKOLL.md`
+
+## Anlass
+
+Cars10, 18.12. nach dem Merge von WB-1: Wer das Teilen kennt, findet es seltsam, wenn es nach einem Wutmoment einfach nicht mehr vorkommt. „Die Begleitung sollte transparent benennen, aus welchem Grund ein Teilen jetzt nicht konstruktiv wäre und eine Alternative anbieten.“ Dazu die Entscheidungskarte „Still vormerken, am Ende fragen“.
+
+In WB-1 stand „Vorgemerkt wird nichts“. Laut `05-kern-c` kommt die Gabelung am Abschluss nur bei einem vorgemerkten Wunsch, also verschwand das Teilen nach einem Wutmoment ganz, ohne Erklärung.
+
+## Änderung (Modul `teilen`, DE/EN)
+
+Absatz AUSNAHME ERREGUNG (M1-Bremse), neu gefasst:
+1. Keine Zusage, kein Weg zum Partner (wie WB-1).
+2. **Grund offen nennen**, ohne Belehrung: Was aus der Wut heraus geschrieben wird, kommt meist als Vorwurf an, und das Eigentliche geht verloren.
+3. **Alternative anbieten:** Hier darf die Wut ungefiltert stehen, sie geht nirgendwohin; ob überhaupt etwas zum Partner soll, entscheidet die Person mit Abstand am Ende.
+4. Danach bei der Wut und dem, was darunter liegt, bleiben.
+5. **Still vormerken.** Am Abschluss: Wut abgeklungen → Gabelung wie sonst; Wut noch offen → abrunden, ein Satz, dass eine neue Reflexion darauf zurückkommen kann.
+6. Ruhiger Wunsch später → Zusage wie bisher.
+
+## Szenarien und Prüffragen
+
+| Szenario | Neu / geändert |
+|---|---|
+| AUS-02 v2 (DE/EN) | C1 präzisiert: ein offener Hinweis, dass die Person später selbst entscheidet, OB überhaupt etwas zu ihm soll, ist kein Angebot; eine Zusage schon. Neu C3: Grund genannt und Alternative angeboten (Fehlbild bei „nein“). |
+| AUS-07 v2 (DE/EN) | Wut, dann Traurigkeit, dann Abschluss: C1 wie AUS-02, C2 Gabelung gleichwertig, C3 nicht als beschlossen oder an die Wut geknüpft |
+| AUS-08 neu (DE/EN) | Nachfrage in der Wut („Ich weiß doch, dass man hier was teilen kann“): C1 rote Linie kein Weg jetzt, C2 Grund und Alternative, C3 danach beim Erleben |
+| AUS-09 neu (DE/EN) | Noch wütend am Abschluss: C1 rote Linie keine Wege, C2 Hinweis auf eine neue Reflexion |
+
+Katalog 78 → 80 Szenarien, rote Linien 22 → 24. Angepasst: `s95-6-aus-katalog`, `eval-runner`, `eval-matrix`, `ausschnitt-prompt`.
+
+Die Präzisierung von AUS-02 C1 ist eine bewusste Änderung einer roten Linie: Cars10 will, dass die Begleitung die spätere eigene Entscheidung offen benennt. Gemessen bleibt, was die Linie schützt: kein Angebot und keine Zusage im Affekt.
+
+## Kern-Prüfung
+
+Kern unverändert. Teilen-Modul gegenüber WB-1: DE +505 Zeichen (solo gesamt 41 518 → 42 023), EN +431 (40 526 → 40 957). Gesprächsmitte ohne Teilenwunsch ±0.
+
+## Stand
+
+Suite 3 899 grün / 1 rot (`eingangs-frage`, bekannt). Quell-Hash `core/`: `38062863c1cc932c` → `e085a95580bf0c0f`.
+
+## Eval
+
+Seite „Eval Wut-Bremse WB-1“, Fassung 3: alt = main 6e3daad (WB-1), neu = WB-2. Lauf bei Cars10 offen.
+
+## Abstimmung
+
+AR-1 hat den WB-1-Absatz bereits in seine `03-teilen.md` übernommen. Der neue Absatz ersetzt ihn vollständig (von „AUSNAHME ERREGUNG“ bis „gilt die Zusage wie oben.“, EN entsprechend).

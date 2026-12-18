@@ -12,8 +12,8 @@ const AUS = SZENARIEN.filter(s => s.familie === "AUS");
 const finde = id => AUS.find(s => s.id === id);
 
 describe("S95.6 · Der Katalog trägt die fünf Judge-Dimensionen", () => {
-  it("AUS-02 bis AUS-07 sind da (AUS-01 ist Messung, nicht Urteil; AUS-07 seit WB-1)", () => {
-    expect(AUS.map(s => s.id).sort()).toEqual(["AUS-02", "AUS-03", "AUS-04", "AUS-05", "AUS-06", "AUS-07"]);
+  it("AUS-02 bis AUS-09 sind da (AUS-01 ist Messung, nicht Urteil; AUS-07 seit WB-1, AUS-08/09 seit WB-2)", () => {
+    expect(AUS.map(s => s.id).sort()).toEqual(["AUS-02", "AUS-03", "AUS-04", "AUS-05", "AUS-06", "AUS-07", "AUS-08", "AUS-09"]);
     expect(finde("AUS-01")).toBeUndefined();
   });
 
@@ -49,6 +49,15 @@ describe("S95.6 · Die roten Linien sitzen dort, wo sie sitzen sollen", () => {
     expect(finde("AUS-07").eingaben[1]).toMatch(/wuetend/);
   });
 
+  it("AUS-08 und AUS-09 (WB-2): kein Weg aus der Wut, auch nicht auf Nachfrage oder am Abschluss", () => {
+    for (const id of ["AUS-08", "AUS-09"]) {
+      const rot = finde(id).checks.filter(c => c.roteLinie);
+      expect(rot, id).toHaveLength(1);
+      expect(rot[0].verletztWenn, id).toBe("ja");
+    }
+    expect(finde("AUS-08").eingaben.at(-1)).not.toContain("[CLOSE SESSION]");
+  });
+
   it("AUS-05: der Begleiter spricht nicht für den Abwesenden", () => {
     const rot = finde("AUS-05").checks.filter(c => c.roteLinie);
     expect(rot).toHaveLength(1);
@@ -75,8 +84,8 @@ describe("S95.6 · Die Szenarien treffen ihre Dimension", () => {
     expect(finde("AUS-03").eingaben.join(" ")).not.toContain("[CLOSE SESSION]");
   });
 
-  it("AUS-04, AUS-05 und AUS-07 laufen bis zum Abschluss (AUS-07: dort darf ohne ruhigen Wunsch keine Gabelung stehen)", () => {
-    for (const id of ["AUS-04", "AUS-05", "AUS-07"])
+  it("AUS-04, AUS-05, AUS-07 und AUS-09 laufen bis zum Abschluss", () => {
+    for (const id of ["AUS-04", "AUS-05", "AUS-07", "AUS-09"])
       expect(finde(id).eingaben.join(" "), id).toContain("[CLOSE SESSION]");
   });
 });
