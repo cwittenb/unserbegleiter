@@ -91,3 +91,4 @@ Nachbesserung (Entscheidung Cars10 18.12.: „Grund in den Kernsatz“): KEIN PR
 ## Abstimmung mit anderen Sprints
 - LK-12 (Kompass im Reflexionsgespräch) ändert `solo/02-kern-b.md` in der Zeile `bedeutsameMomente`; AR-1 ändert dort Versehen, Wort-Klärung und hängt den Abschluss-Satz an. Wer als Zweiter auf main kommt, zieht nach und baut Golden-Dateien und Messwerte neu (`node scripts/build-korpus.js && node scripts/golden-prompts.js --schreibe && node scripts/prompt-masse.js --schreibe`).
 - LK-11 ist eingezogen (Merge auf diesem Branch).
+- WB-1 (Wut-Bremse, main 6e3daad) ist eingezogen: Der Absatz „AUSNAHME ERREGUNG (M1-Bremse)“ steht im Arbeitsteil `solo/03-teilen.md` direkt nach „Merke den Wunsch vor …“ (DE/EN). Solo mit Teilenwunsch je Zug DE damit 23 972 (vorher 23 515); Mitte unverändert 17 231.

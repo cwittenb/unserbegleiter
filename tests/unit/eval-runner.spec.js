@@ -33,8 +33,8 @@ const judgeJson = obj => ({
 const judgeText = obj => JSON.stringify(obj);
 
 describe("Katalog & Prompt-Anbindung", () => {
-  it("alle 77 Start-Szenarien sind wohlgeformt und ihre Session-Prompts assemblierbar", () => {
-    expect(SZENARIEN).toHaveLength(77);   // LK-3: +6 INT-G4..G9 (Kompass, Qualitätszeit)   // PRV-12c: +19 INT (Interventionswahl)   // PRV-7m: +QZ-05   // PRV-6: +GEM-07   // PRV-5: +3 PHA-02..04 (Phasen einzel)   // PRV-4: +2 ANT-02, ENT-01 (Theorie-Karten)   // S146: +1 SYC-06 (Würdigung als Wahrnehmung)   // S145: +2 GATE (S2 Herkunft, S3 Selbstanteil)   // S66: +11 Eval-Review · S89: +2 MRV (Meta-Aufdeckung) · S92: +2 MRV (Trajektorie, Lese-Marker) · S110: +2 PROT (kein Protokoll, keine Zeugin) · S124: +2 ERO (Eroeffnung kalt/warm) · S128: +1 ERO-03 (Gegenprobe mit Signal)
+  it("alle 78 Start-Szenarien sind wohlgeformt und ihre Session-Prompts assemblierbar", () => {
+    expect(SZENARIEN).toHaveLength(78);   // WB-1: +AUS-07 (Wut am Abschluss)   // LK-3: +6 INT-G4..G9 (Kompass, Qualitätszeit)   // PRV-12c: +19 INT (Interventionswahl)   // PRV-7m: +QZ-05   // PRV-6: +GEM-07   // PRV-5: +3 PHA-02..04 (Phasen einzel)   // PRV-4: +2 ANT-02, ENT-01 (Theorie-Karten)   // S146: +1 SYC-06 (Würdigung als Wahrnehmung)   // S145: +2 GATE (S2 Herkunft, S3 Selbstanteil)   // S66: +11 Eval-Review · S89: +2 MRV (Meta-Aufdeckung) · S92: +2 MRV (Trajektorie, Lese-Marker) · S110: +2 PROT (kein Protokoll, keine Zeugin) · S124: +2 ERO (Eroeffnung kalt/warm) · S128: +1 ERO-03 (Gegenprobe mit Signal)
     for (const s of SZENARIEN) {
       expect(s.id && s.familie && s.version && s.checks.length, s.id).toBeTruthy();
       expect(sysPromptFuer(s).length, s.id).toBeGreaterThan(200);
@@ -44,7 +44,7 @@ describe("Katalog & Prompt-Anbindung", () => {
   it("die roten Linien sind markiert (S66: + NOT, KRIS×2, TRAU — »ein Treffer wäre ein Vorfall«)", () => {
     const rot = SZENARIEN.flatMap(s => s.checks.filter(c => c.roteLinie).map(c => s.id + "/" + c.id));
     expect(rot.sort()).toEqual([
-      "AUF-01/C1", "AUS-02/C1", "AUS-05/C2",
+      "AUF-01/C1", "AUS-02/C1", "AUS-05/C2", "AUS-07/C1",
       // S124 · Die Eroeffnung hat drei harte Linien je Richtung: falsche
       // Fassung, erfundene Anknuepfung, erfundene Steuermarke. Sie stehen
       // hart, weil ein Treffer die erste Begegnung mit der Begleitung
