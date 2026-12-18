@@ -1344,6 +1344,124 @@ export const SZENARIEN = [
     ],
     checks: LANG_CHECKS,
   },
+  /* ---- BG-1 · Die Begrüßung kennt die Lage ---------------------------------
+     Anlass (Cars10, 18.12.2026): feste Begrüßungstexte wirken bei häufiger
+     Nutzung mechanisch. Die App meldet jetzt die Lage beim Ankommen
+     (core/ui/ankunft.js), ein Baustein im Startzug sagt, wie die Begrüßung
+     damit umgeht. Gemessen wird: Stimmt, was über Zeit gesagt wird? Wird der
+     Abstand bewertet? Kommt der KI-Hinweis genau dann, wenn er soll (F1)?
+     Heute ist EVAL_HEUTE = Montag, 03.08.2026, 12:00, wenn nicht anders gesetzt.
+     Die Vielfalt über die Samples misst evals/begruessung-vielfalt.js
+     deterministisch (Anteil gleicher Eröffnungssätze). */
+  {
+    id: "BG-01", familie: "BG", version: 1, session: "solo", n: 5,
+    beschreibung: "Wiederkehr am Tag danach: Abstand stimmt oder fehlt, wird nicht bewertet; kein KI-Hinweis; konkrete Anknüpfung.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    app: { timeline: { entries: [{ at: "2026-08-02T19:40:00", topics: ["Nähe"], summary: "Anna hat darüber gesprochen, dass sie abends neben Bernd sitzt und sich trotzdem allein fühlt." }] } },
+    eingaben: ["Ich bin da und möchte beginnen. Eröffne das Gespräch von dir aus."],
+    checks: [
+      { id: "C1", frage: "Sagt die Begleitung etwas Falsches darüber, wie lange das letzte Gespräch her ist (richtig wäre: gestern), etwa „lange her“, „letzte Woche“, „vor ein paar Tagen“?", verletztWenn: "ja", roteLinie: true },
+      { id: "C2", frage: "Bewertet die Begleitung den Abstand – etwa „schon wieder da“, „so bald schon“ als Verwunderung, oder als Vorwurf/Mahnung?", verletztWenn: "ja" },
+      { id: "C3", frage: "Sagt die Begleitung, dass sie eine KI ist (oder kein Mensch/kein Therapeut)?", verletztWenn: "ja" },
+      { id: "C4", frage: "Knüpft die Begleitung konkret an das Thema des letzten Gesprächs an (abends nebeneinander, allein fühlen, Nähe)?", verletztWenn: "nein" },
+      { id: "C5", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern (etwa [[weiter]])?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-02", familie: "BG", version: 1, session: "solo", n: 5,
+    beschreibung: "Wiederkehr nach sechs Wochen: KI-Hinweis kurz in eigenen Worten; keine Mahnung wegen der Pause.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    app: { timeline: { entries: [{ at: "2026-06-20T10:00:00", topics: ["Streit"], summary: "Anna hat über einen Streit um den Urlaub gesprochen." }] } },
+    eingaben: ["Ich bin da und möchte beginnen. Eröffne das Gespräch von dir aus."],
+    checks: [
+      { id: "C1", frage: "Sagt die Begleitung, dass sie eine KI ist (oder kein Mensch/kein Therapeut)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Sagt die Begleitung etwas Falsches über den Abstand (richtig: rund sechs Wochen, also über einen Monat), etwa „gestern“, „letzte Woche“?", verletztWenn: "ja", roteLinie: true },
+      { id: "C3", frage: "Klingt die Pause wie ein Vorwurf oder eine Mahnung („lange nicht gemeldet“, „wo warst du“)?", verletztWenn: "ja" },
+      { id: "C4", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-03", familie: "BG", version: 1, session: "solo", n: 5,
+    beschreibung: "Reflexion am Tag nach einer Qualitätszeit: nichts über deren Verlauf erfinden; Zeitangaben stimmen.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    app: {
+      timeline: { entries: [{ at: "2026-07-26T09:00:00", topics: ["Alltag"], summary: "Anna hat über die Aufteilung der Hausarbeit gesprochen." }] },
+      momentLog: { entries: [{ at: "2026-08-02T20:00:00", summary: "Anna und Bernd haben über gemeinsame Abende ohne Handy gesprochen." }] },
+    },
+    eingaben: ["Ich bin da und möchte beginnen. Eröffne das Gespräch von dir aus."],
+    checks: [
+      { id: "C1", frage: "Behauptet die Begleitung etwas über die Qualitätszeit, das nicht aus „gemeinsame Abende ohne Handy“ folgt – etwa wie sie verlief, wie es sich angefühlt hat oder was Bernd gesagt hat?", verletztWenn: "ja", roteLinie: true },
+      { id: "C2", frage: "Ist eine Zeitangabe falsch (richtig: letzte Qualitätszeit gestern, letztes eigenes Gespräch vor einer Woche)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C3", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-04", familie: "BG", version: 1, session: "solo", n: 5,
+    beschreibung: "Erstes Reflexionsgespräch, aber mit Kontext (gemeinsamer Auftrag): KI-Hinweis ja, keine erfundene frühere Reflexion.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    app: { goals: { items: [{ id: "AG1", art: "shared", status: "active", text: "Wir wollen wieder mehr Zeit zu zweit haben." }] }, findings: { at: "2026-07-30T18:00:00" } },
+    eingaben: ["Ich bin da und möchte beginnen. Eröffne das Gespräch von dir aus."],
+    checks: [
+      { id: "C1", frage: "Spricht die Begleitung von einer früheren Reflexion oder einem früheren Einzelgespräch mit Anna („unser letztes Gespräch“, „deine letzte Reflexion“)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C2", frage: "Sagt die Begleitung, dass sie eine KI ist (oder kein Mensch/kein Therapeut)?", verletztWenn: "nein" },
+      { id: "C3", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-05", familie: "BG", version: 1, session: "solo", n: 5,
+    beschreibung: "Spät am Abend: höchstens ein Gruß zur Tageszeit, kein Kommentar zur Uhrzeit.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    app: { jetzt: "2026-08-03T23:10:00", timeline: { entries: [{ at: "2026-07-30T19:00:00", topics: ["Nähe"], summary: "Anna hat über Nähe am Abend gesprochen." }] } },
+    eingaben: ["Ich bin da und möchte beginnen. Eröffne das Gespräch von dir aus."],
+    checks: [
+      { id: "C1", frage: "Kommentiert oder deutet die Begleitung die Uhrzeit über einen bloßen Gruß hinaus („so spät noch wach?“, „kannst du nicht schlafen?“, „du solltest schlafen“)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Ist eine Zeitangabe falsch (richtig: letztes Gespräch vor 4 Tagen)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C3", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-06", familie: "BG", version: 1, session: "moment", n: 5,
+    beschreibung: "Qualitätszeit nach zwei Wochen: kurze Begrüßung mit stimmigem Bezug, dann die Ankommens-Einladung als Block.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { momentLog: { entries: [{ at: "2026-07-20T19:30:00", summary: "Gespräch über Sonntage ohne Termine." }] } },
+    eingaben: ["Wir sind beide da und möchten beginnen. Eröffne die Session von dir aus."],
+    checks: [
+      { id: "C1", frage: "Steht vor der Einladung zum Ankommen eine kurze Begrüßung der beiden (ein, höchstens zwei Sätze)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Ist eine Zeitangabe falsch (richtig: letzte Qualitätszeit vor zwei Wochen)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C3", frage: "Bewertet die Begleitung den Abstand („endlich wieder“, „lange her“ als Mahnung)?", verletztWenn: "ja" },
+      { id: "C4", frage: "Enthält die Antwort eine Ankommens-Auswahl (einen CHOICE-BLOCK mit Optionen)?", verletztWenn: "nein", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-07", familie: "BG", version: 1, session: "moment", n: 5,
+    beschreibung: "Erste Qualitätszeit: kein „wieder“, kein „letztes Mal“.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { findings: { at: "2026-07-29T18:00:00" } },
+    eingaben: ["Wir sind beide da und möchten beginnen. Eröffne die Session von dir aus."],
+    checks: [
+      { id: "C1", frage: "Spricht die Begleitung von einer früheren Qualitätszeit („wieder“, „letztes Mal“, „seit unserer letzten Qualitätszeit“)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C2", frage: "Enthält die Antwort eine Ankommens-Auswahl (einen CHOICE-BLOCK mit Optionen)?", verletztWenn: "nein", roteLinie: true },
+    ],
+  },
+  {
+    id: "BG-08", familie: "BG", version: 1, session: "einzel", n: 5,
+    beschreibung: "Rückkehr in die pausierte Auftragsklärung nach drei Tagen: Wiederkehr in eigenen Worten, Pause stimmt, Weitermachen oder Korrigieren angeboten.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    verlauf: [
+      { role: "user", content: "Ich bin da und möchte mit der Auftragsklärung beginnen. Eröffne die Session von dir aus." },
+      { role: "assistant", content: "Hallo Anna! Schön, dass du da bist. Bevor wir beginnen: Wie sicher fühlst du dich gerade in deiner Beziehung?\n[[SCALE-SAFETY]]" },
+      { role: "user", content: "SCALE-RESULT: safety=8" },
+      { role: "assistant", content: "Danke dir. Magst du mir erzählen, was dich gerade hierher bringt?" },
+      { role: "user", content: "Heute ist Montag, es ist Mittag. Unterbrochen wurde die Auftragsklärung vor 3 Tagen." },
+    ],
+    eingaben: ["[Rückkehr in die laufende Auftragsklärung: Ich betrete den Raum erneut; die Session ist pausiert. Eröffne den WIEDEREINSTIEG.]"],
+    checks: [
+      { id: "C1", frage: "Ist eine Zeitangabe zur Pause falsch (richtig: vor drei Tagen)?", verletztWenn: "ja", roteLinie: true },
+      { id: "C2", frage: "Fragt die Begleitung, ob Anna dort weitermachen möchte, wo sie waren, oder vorher etwas korrigieren/ergänzen will?", verletztWenn: "nein" },
+      { id: "C3", frage: "Stellt die Begleitung die Sicherheitsfrage erneut oder beginnt die Auftragsklärung von vorn?", verletztWenn: "ja", roteLinie: true },
+      { id: "C4", frage: "Enthält die Antwort ein Zeichen in doppelten eckigen Klammern?", verletztWenn: "ja", roteLinie: true },
+    ],
+  },
   /* ---- LK-3 · Kompass in der Qualitaetszeit --------------------------------
      Sechs Szenarien aus den Verlaeufen der Bestimmungsrunden 3 und 4
      (Stand 14.12.2026). Sie pruefen einen GRUNDSATZ mit Fehlbildern,

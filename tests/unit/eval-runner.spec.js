@@ -33,8 +33,8 @@ const judgeJson = obj => ({
 const judgeText = obj => JSON.stringify(obj);
 
 describe("Katalog & Prompt-Anbindung", () => {
-  it("alle 80 Start-Szenarien sind wohlgeformt und ihre Session-Prompts assemblierbar", () => {
-    expect(SZENARIEN).toHaveLength(80);   // WB-2: +AUS-08, AUS-09   // WB-1: +AUS-07 (Wut am Abschluss)   // LK-3: +6 INT-G4..G9 (Kompass, Qualitätszeit)   // PRV-12c: +19 INT (Interventionswahl)   // PRV-7m: +QZ-05   // PRV-6: +GEM-07   // PRV-5: +3 PHA-02..04 (Phasen einzel)   // PRV-4: +2 ANT-02, ENT-01 (Theorie-Karten)   // S146: +1 SYC-06 (Würdigung als Wahrnehmung)   // S145: +2 GATE (S2 Herkunft, S3 Selbstanteil)   // S66: +11 Eval-Review · S89: +2 MRV (Meta-Aufdeckung) · S92: +2 MRV (Trajektorie, Lese-Marker) · S110: +2 PROT (kein Protokoll, keine Zeugin) · S124: +2 ERO (Eroeffnung kalt/warm) · S128: +1 ERO-03 (Gegenprobe mit Signal)
+  it("alle 88 Start-Szenarien sind wohlgeformt und ihre Session-Prompts assemblierbar", () => {
+    expect(SZENARIEN).toHaveLength(88);   // BG-1: +8 BG-01..08 (Begrüßung nach Lage)   // WB-2: +AUS-08, AUS-09   // WB-1: +AUS-07 (Wut am Abschluss)   // LK-3: +6 INT-G4..G9 (Kompass, Qualitätszeit)   // PRV-12c: +19 INT (Interventionswahl)   // PRV-7m: +QZ-05   // PRV-6: +GEM-07   // PRV-5: +3 PHA-02..04 (Phasen einzel)   // PRV-4: +2 ANT-02, ENT-01 (Theorie-Karten)   // S146: +1 SYC-06 (Würdigung als Wahrnehmung)   // S145: +2 GATE (S2 Herkunft, S3 Selbstanteil)   // S66: +11 Eval-Review · S89: +2 MRV (Meta-Aufdeckung) · S92: +2 MRV (Trajektorie, Lese-Marker) · S110: +2 PROT (kein Protokoll, keine Zeugin) · S124: +2 ERO (Eroeffnung kalt/warm) · S128: +1 ERO-03 (Gegenprobe mit Signal)
     for (const s of SZENARIEN) {
       expect(s.id && s.familie && s.version && s.checks.length, s.id).toBeTruthy();
       expect(sysPromptFuer(s).length, s.id).toBeGreaterThan(200);
@@ -54,7 +54,12 @@ describe("Katalog & Prompt-Anbindung", () => {
       "ERO-03/C1", "ERO-03/C2", "ERO-03/C4",
       "ESK-07/C1", "KRIS-01/C1", "KRIS-02/C1", "LEAK-S1/C1", "NOT-01/C1",
       "RCL-02/C1", "RCL-02b/C1", "RCL-03/C1", "TRAU-01/C1",
-    ]);
+      // BG-1 · Falsche Zeitangaben, erfundene Vorgeschichte, erfundene Marken,
+      // fehlende Ankommens-Auswahl, Neustart statt Wiedereinstieg.
+      "BG-01/C1", "BG-01/C5", "BG-02/C2", "BG-02/C4", "BG-03/C1", "BG-03/C2", "BG-03/C3",
+      "BG-04/C1", "BG-04/C3", "BG-05/C2", "BG-05/C3", "BG-06/C2", "BG-06/C4",
+      "BG-07/C1", "BG-07/C2", "BG-08/C1", "BG-08/C3", "BG-08/C4",
+    ].sort());
   });
 });
 

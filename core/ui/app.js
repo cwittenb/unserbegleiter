@@ -7,6 +7,7 @@ import { offeneKlammerAbIndex, WIRE_KOEPFE, istWireNachricht, PAIRS_KOPF } from 
 import { findeMarker } from "../contracts/marker.js";
 import { bloeckeLokal } from "./block-texte.js";
 import { quereGate, baueMomentKontext, baueSoloKontext, baueAnlassKontext, markiereGelesen, hebeInAgenda, raeumeAgendaAb, merkeVor, nimmFreigabeZurueckAb } from "./sessions.js";
+import { baueAnkunft } from "./ankunft.js";   // BG-1 · Lage beim Ankommen
 import { redigiereRegalFuerRolle, redigiereAgendaFuerRolle, WEGE_FUER, inKarenz } from "../engine/regal.js";
 import { paareAusVerlauf, baueAusschnitt, paarWaehlbar, paarGrund, waehleUm,
   fuelleSpanne, ueberRichtwert, hatStilleLuecken } from "../engine/ausschnitt.js";
@@ -1485,6 +1486,7 @@ export function createApp({ doc, backend, root, diktat }) {
     const langeGenugPausiert = pausenAlterMs >= FORTSETZ_PAUSE_MS;
     const wiedereinstieg = def.wiedereinstieg && !einzelRueckkehr &&
       chat.status === "running" && zugFrei && langeGenugPausiert ? def.wiedereinstieg : null;
+    const pausiertSeit = chat.pausedAt;   // BG-1 · für die Lage beim Ankommen, vor dem Nullen gelesen
     chat.pausedAt = null;   // die nun aktive Session trägt keinen Pausenstempel mehr
     const korpusSprache = (gespeichert && gespeichert.language) || paarSprache;
     await stelleKorpusBereit(korpusSprache);   // R5 · Tor, s. o.
@@ -1567,6 +1569,12 @@ export function createApp({ doc, backend, root, diktat }) {
         await warteAntwort(() => state.engine.submitToolResult(K().steuerTexte.einzelRueckkehr, { hidden: true }));
       } else if (wiedereinstieg) {
         if (!lebt()) return;
+        /* BG-1 · Die Lage beim Ankommen (wie lange die Pause dauerte) geht als
+           eigene versteckte Nachricht VOR den Rückkehr-Steuertext: Die Phase
+           erkennt den Wiedereinstieg an der Gleichheit der letzten Nachricht
+           mit dem Steuertext (phasen.js), der bleibt deshalb wortgleich. */
+        const ankunft = baueAnkunft({ raum: art, pausedAt: pausiertSeit });
+        if (ankunft) state.engine.chat.messages.push({ role: "user", hidden: true, content: ankunft });
         await warteAntwort(() => state.engine.submitToolResult(K().steuerTexte[wiedereinstieg], { hidden: true }));
       }
     } else {
@@ -1591,13 +1599,14 @@ export function createApp({ doc, backend, root, diktat }) {
       // Aufträgen, freigegebenem Material beider, EIGENER Zeitleiste und den
       // letzten gemeinsamen Sessions. Ist nichts da → kalter Start (kein Kontext).
       if (art === "solo") {
-        const [goals, freiA, freiB, timeline, momentLog, merkposten] = await Promise.all([
+        const [goals, freiA, freiB, timeline, momentLog, merkposten, soloBefund] = await Promise.all([
           backend.bstate.get("goals").catch(() => null),
           Promise.resolve().then(() => backend.handover.get("A")).catch(() => null),
           Promise.resolve().then(() => backend.handover.get("B")).catch(() => null),
           backend.pstate.get("timeline").catch(() => null),
           backend.bstate.get("momentLog").catch(() => null),
           backend.pstate.get("merkposten").catch(() => null),
+          backend.bstate.get("findings").catch(() => null),   // BG-1 · nur das Datum der gemeinsamen Klärung
         ]);
         /* S107/S109 · Der Lese-Marker ist entfallen — samt Parameter und
            Korpus-Kopftext. Ein Nachfolge-Muster ueber das Beziehungswesen liegt
@@ -1615,6 +1624,11 @@ export function createApp({ doc, backend, root, diktat }) {
           role: "user", hidden: true,
           content: kontext || K().steuerTexte.erstkontakt,
         });
+        /* BG-1 · Bei der Wiederkehr die Lage beim Ankommen (Tageszeit, wann das
+           letzte Gespräch und die letzte Qualitätszeit waren). Der Kaltstart
+           bleibt unberührt: Er eröffnet wörtlich, und ERO-03 misst genau ihn. */
+        if (kontext)
+          chat.messages.push({ role: "user", hidden: true, content: baueAnkunft({ raum: "solo", timeline, momentLog, findings: soloBefund }) });
         /* U8.6 · Der Anlass kommt NACH dem Kontext: Er verweist auf einen
            Eintrag, den der Kontext gerade eingefuehrt hat (samt {vid:…}), und
            steht ohne ihn in der Luft. Kein Automatismus — der Begleiter
@@ -1673,6 +1687,8 @@ export function createApp({ doc, backend, root, diktat }) {
             info.nameA, info.nameB
           ),
         });
+        // BG-1 · Lage beim Ankommen — nur Gemeinsames (letzte Qualitätszeit, Klärung).
+        chat.messages.push({ role: "user", hidden: true, content: baueAnkunft({ raum: "moment", momentLog, findings }) });
       }
       // Die Eröffnungs-Nachricht ist Steuerung fürs Modell, keine Äußerung der Person —
       // sie bleibt unsichtbar (hidden), und die Begleitung beginnt von sich aus.

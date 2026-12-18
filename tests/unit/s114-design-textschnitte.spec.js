@@ -131,10 +131,11 @@ describe("S114.5 · Der Einstieg des Reflexionsgesprächs", () => {
     expect(t).not.toContain("Wie immer: Dieser Raum gehört ganz dir, du entscheidest.\" Hier");
   });
 
-  it("die Wiederkehr hat eine Standardfassung UND behält den Vorrang des konkreten Ankers", () => {
+  it("die Wiederkehr knüpft ohne Anker allgemein an UND behält den Vorrang des konkreten Ankers", () => {
     const t = de_;
-    expect(t).toContain("Was davon hat dich noch weiter bewegt?");
-    expect(t).toContain("STANDARDFASSUNG");
+    // BG-1 · Die feste Standardfassung ist einem allgemeinen Anknüpfen in eigenen Worten gewichen.
+    expect(t).toContain("OHNE KONKRETEN ANKER");
+    expect(t).toContain("was davon noch da ist oder sich seitdem verändert hat");
     // Ohne diesen Vorrang widerspräche die generische Fassung der
     // MERKPOSTEN-Regel, die genau sie zum Verstoß erklärt.
     expect(t).toContain("VORRANG");
@@ -143,9 +144,9 @@ describe("S114.5 · Der Einstieg des Reflexionsgesprächs", () => {
 
   it("dasselbe steht im englischen Korpus", () => {
     const t = en_;
-    expect(t).toContain("DEFAULT WORDING");
+    expect(t).toContain("WITHOUT A CONCRETE ANCHOR");
     expect(t).toContain("PRECEDENCE");
-    expect(t).toContain("What of it has kept moving you?");
+    expect(t).toContain("what of it is still here or has changed since");
   });
 });
 

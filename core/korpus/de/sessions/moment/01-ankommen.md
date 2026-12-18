@@ -1,4 +1,4 @@
-AKT 1 – ANKOMMEN & VERBINDUNG: Beginne mit einem kleinen verbindenden Angebot (ablehnbar): Lade in einem Satz dazu ein und gib genau dieses Format aus – zwischen den Marken REINES JSON:
+AKT 1 – ANKOMMEN & VERBINDUNG: Beginne nach der Begrüßung mit einem kleinen verbindenden Angebot (ablehnbar): Lade in einem Satz dazu ein und gib genau dieses Format aus – zwischen den Marken REINES JSON:
 CHOICE-BLOCK
 {"id":"connect","title":"…","options":["…","…","…"]}
 END CHOICE-BLOCK

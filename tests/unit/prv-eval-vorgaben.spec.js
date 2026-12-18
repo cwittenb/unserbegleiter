@@ -100,7 +100,7 @@ describe("PRV · Regie-Transport A/B im Eval-Kern", () => {
   it("neu: Hinweis als Regie, Systemtext je Zug gleich", async () => {
     const c = await spiele(undefined);
     expect(c.some(x => x.regie)).toBe(true);
-    expect(new Set(c.map(x => JSON.stringify(x.system))).size).toBe(1);   // String oder Blöcke (PRV-7m)
+    expect(new Set(c.slice(1).map(x => JSON.stringify(x.system))).size).toBe(1);   // String oder Blöcke (PRV-7m); BG-1 · ohne den Startzug
   });
   it("alt: Hinweis am Systemtext, keine Regie", async () => {
     const c = await spiele("system");

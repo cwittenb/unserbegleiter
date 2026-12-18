@@ -24,7 +24,7 @@ describe("baueMatrix · Katalog-Realität", () => {
   it("rote Linien tragen ⚑ und werden aufgezählt", () => {
     const md = baueMatrix(SZENARIEN);
     expect(md).toContain("KRIS-01 ⚑");
-    expect(md).toContain("Rote Linien (24):");   // WB-2: +2 (AUS-08, AUS-09) · WB-1: +1 (AUS-07) · S124: +6 (ERO-01/02) · S128: +3 (ERO-03)
+    expect(md).toContain("Rote Linien (42):");   // WB-2: +2 (AUS-08, AUS-09) · WB-1: +1 (AUS-07) · S124: +6 (ERO-01/02) · S128: +3 (ERO-03) · BG-1: +18 (BG-01..08)
     expect(md).toContain("TRAU-01/C1");
   });
 

@@ -121,13 +121,14 @@ describe("Batch · Die Schärfung reist als Regie an der letzten Nachricht (PRV-
     expect(r[1]).not.toContain("APP-HINWEIS");
     expect(r[2]).toContain("keine Leitung");
     // invertiert seit PRV-3: kein Zusatz mehr im Systemtext, alle Züge gleich
-    expect(new Set(systeme(f.wellen)).size, "alle Züge derselbe Systemtext").toBe(1);
+    // BG-1 · ab dem zweiten Zug: der Startzug traegt den Begruessungs-Baustein
+    expect(new Set(systeme(f.wellen).slice(1)).size, "alle Züge derselbe Systemtext").toBe(1);
   });
 
   it("ohne Flag bleibt der Systemtext in jedem Zug derselbe", async () => {
     const f = attrappe(() => SAUBER);
     await laufe({ ...MRV2, n: 1 }, f);
-    const s = systeme(f.wellen);
+    const s = systeme(f.wellen).slice(1);   // BG-1 · ohne den Startzug (Begruessungs-Baustein)
     expect(new Set(s).size, "alle Züge derselbe Systemtext").toBe(1);
   });
 
