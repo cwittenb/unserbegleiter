@@ -8,10 +8,10 @@
   },
   "sessions": {
     "solo": {
-      "text": "263dbe8fd5d86c60a8f286ce266abaa76a6eb14bc077131e65afa6289813cba2",
-      "textLaenge": 40066,
-      "struktur": "ec84ecf5e023e94be8f0c45bb8c831b84960ff46913120574766073ed0e92753",
-      "runner": "263dbe8fd5d86c60a8f286ce266abaa76a6eb14bc077131e65afa6289813cba2",
+      "text": "5414be411cf72d3526b182de3c59bb251f2b013231f629d30c29e421b4e96bd7",
+      "textLaenge": 40526,
+      "struktur": "3ad5cbe9e6c8a67c2487d83689256a1a5fec43081061400c01334d2c4d56938e",
+      "runner": "5414be411cf72d3526b182de3c59bb251f2b013231f629d30c29e421b4e96bd7",
       "runnerGleichText": true
     },
     "moment": {

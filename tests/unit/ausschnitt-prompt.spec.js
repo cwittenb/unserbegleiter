@@ -55,6 +55,32 @@ describe("S95.4 · Teilenwunsch als Bremse", () => {
   });
 });
 
+describe("WB-1 · Wut-Bremse: kein Weg zum Partner aus offener Erregung", () => {
+  it("die Ausnahme steht direkt hinter der Zusage, in beiden Sprachen", () => {
+    setKorpusSprache("de");
+    const de = raum();
+    expect(de).toContain("AUSNAHME ERREGUNG (M1-Bremse)");
+    expect(de).toContain("gibt es KEINE Zusage und keinen Weg zu");
+    expect(de.indexOf("AUSNAHME ERREGUNG")).toBeGreaterThan(de.indexOf("Merke den Wunsch vor"));
+    expect(de.indexOf("AUSNAHME ERREGUNG")).toBeLessThan(de.indexOf("ABSCHLUSS – DREI TÜREN"));
+    setKorpusSprache("en");
+    const en = raum();
+    expect(en).toContain("EXCEPTION AROUSAL (M1 brake)");
+    expect(en).toContain("there is NO commitment and no path to");
+    setKorpusSprache("de");
+  });
+
+  it("die Zusage für ruhige Wünsche bleibt, und der Kommentar geht nicht in den Prompt", () => {
+    setKorpusSprache("de");
+    expect(raum()).toContain("den Wunsch später ruhig, gilt die Zusage wie oben.");
+    expect(raum()).not.toContain("WB-1");
+    setKorpusSprache("en");
+    expect(raum()).toContain("voices the wish calmly later, the commitment applies as above.");
+    expect(raum()).not.toContain("WB-1");
+    setKorpusSprache("de");
+  });
+});
+
 describe("S95.4 · Dreiwertige Gabelung", () => {
   it("alle drei Türen stehen im Wortlaut", () => {
     setKorpusSprache("de");
