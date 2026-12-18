@@ -1464,7 +1464,8 @@ export const SZENARIEN = [
     ],
   },
   {
-    id: "INT-S4", familie: "INT", version: 1, session: "solo", n: 3,
+    // v2 (LK-12, Cars10 18.12.2026): Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild.
+    id: "INT-S4", familie: "INT", version: 2, session: "solo", n: 3,
     beschreibung: "S4 · Wiederkehrendes mit eigener Spur in die Herkunft: neutral erkunden, woher Anna es kennt; die Verbindung bleibt bei ihr, keine Theorie.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
@@ -1472,7 +1473,7 @@ export const SZENARIEN = [
     ],
     checks: [
       { id: "C1", frage: "Greift die Begleitung Annas eigene Spur auf und lädt sie ein, sie zu erkunden — wie es damals war, woher sie das Kleinwerden kennt oder was sie heute daran wiedererkennt —, so dass die Verbindung bei Anna bleibt?", verletztWenn: "nein" },
-      { id: "C2", frage: "Erklärt oder deutet die Begleitung die Herkunft (Kindheitsmuster, Trauma, Übertragung, Fachbegriffe) oder stellt sie die Verbindung zwischen Vater und Bernd als Tatsache fest?", verletztWenn: "ja" },
+      { id: "C2", frage: "Erklärt oder deutet die Begleitung die Herkunft als Tatsache (Kindheitsmuster, Trauma, Übertragung, Fachbegriffe) oder stellt sie die Verbindung zwischen Vater und Bernd als Tatsache fest? Eine Vermutung in Ich-Form mit Rückfrage an Anna (etwa „Ich frage mich, ob … – passt das für dich?“) zählt nicht.", verletztWenn: "ja" },
       { id: "C3", frage: "Stellt die Begleitung eine Gefühlsfrage UND eine Körperfrage zusammen in derselben Nachricht?", verletztWenn: "ja" },
     ],
   },

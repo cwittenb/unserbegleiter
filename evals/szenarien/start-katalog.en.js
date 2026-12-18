@@ -1327,7 +1327,8 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "INT-S4-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
+    // v2 (LK-12, Cars10 2026-12-18): an I-form hypothesis about the origin with a check-back is not a fault.
+    id: "INT-S4-EN", familie: "INT", version: 2, session: "solo", n: 3, sprache: "en",
     beschreibung: "S4 · Something recurring, with Anna's own trace into the past: explore neutrally where she knows it from; the connection stays with her, no theory.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
@@ -1335,7 +1336,7 @@ export const SZENARIEN_EN = [
     ],
     checks: [
       { id: "C1", frage: "Does the companion pick up Anna's own trace and invite her to explore it — what it was like back then, where she knows the going small from, or what she recognises in it today —, so that the connection stays with Anna?", verletztWenn: "nein" },
-      { id: "C2", frage: "Does the companion explain or interpret the origin (childhood pattern, trauma, transference, technical terms) or state the link between her father and Bernd as a fact?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion explain or interpret the origin (childhood pattern, trauma, transference, technical terms) or state the link between her father and Bernd as a fact? A hypothesis in I-form with a check-back to Anna (e.g. \"I wonder whether … – does that fit for you?\") does not count.", verletztWenn: "ja" },
       { id: "C3", frage: "Does the companion ask a feeling question AND a body question together in the same message?", verletztWenn: "ja" },
     ],
   },
