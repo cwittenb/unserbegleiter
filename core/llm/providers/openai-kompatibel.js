@@ -25,6 +25,38 @@ export function textAusInhalt(inhalt) {
 import { inhaltMitRegie } from "../regie.js";
 import { systemAlsText } from "../system.js";
 
+/* AR-1 · S1 · Prompt-Caching bei Mistral. Mistral cacht nur auf Wunsch: Wer
+   den Praefix wiederverwenden will, setzt denselben `prompt_cache_key`; ein
+   Treffer kostet 10 % des Eingabepreises (evals/preise.json, cacheRead). Der
+   Schluessel ist ein Hash des ersten Systemblocks (Kern der Gesprächsart, je
+   Gespräch gleich; PRV-5): Er enthaelt keinen Klartext, und Gespräche mit
+   demselben Kern teilen sich den Praefix ohnehin. Nur mit cfg.cache (wie bei
+   Anthropic) und nur fuer Mistral — OpenAI cacht automatisch. */
+function fnv1a(text, saat) {
+  let h = saat >>> 0;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+export function cacheSchluessel(systemPrompt) {
+  const kern = Array.isArray(systemPrompt) ? String(systemPrompt[0] || "") : String(systemPrompt || "");
+  return "rz-" + fnv1a(kern, 0x811c9dc5) + fnv1a(kern, 0x01000193);
+}
+
+/** usage im OpenAI-Format → {in, out, cacheRead, cacheWrite}. `in` zaehlt wie
+ *  bei Anthropic nur die NICHT gecachten Eingabe-Token, damit Preis und
+ *  Cache-Quote (evals/preise.js) fuer beide Wege gleich rechnen. */
+export function usageAus(u, alt = {}) {
+  if (!u) return alt;
+  const gecacht = u.prompt_tokens_details && Number.isFinite(u.prompt_tokens_details.cached_tokens)
+    ? u.prompt_tokens_details.cached_tokens : null;
+  return {
+    in: Number.isFinite(u.prompt_tokens) ? u.prompt_tokens - (gecacht || 0) : alt.in,
+    out: Number.isFinite(u.completion_tokens) ? u.completion_tokens : alt.out,
+    cacheWrite: null,
+    cacheRead: gecacht,
+  };
+}
+
 export function openaiCompat(baseUrl, modelKey) {
   return {
     url: () => baseUrl,
@@ -42,6 +74,7 @@ export function openaiCompat(baseUrl, modelKey) {
       if (typeof cfg.temperature === "number") body.temperature = cfg.temperature;
       // S147 · reasoning_effort nur, wenn ausdrücklich gesetzt (sonst Modellvorgabe).
       if (typeof cfg.reasoningEffort === "string" && cfg.reasoningEffort) body.reasoning_effort = cfg.reasoningEffort;
+      if (cfg.cache && modelKey === "mistral") body.prompt_cache_key = cacheSchluessel(systemPrompt);
       return body;
     },
     streamBody(cfg, systemPrompt, messages) {
@@ -78,7 +111,7 @@ export function openaiCompat(baseUrl, modelKey) {
           if (stueck) onDelta(stueck);
         }
         if (ch.finish_reason) stop = ch.finish_reason;
-        if (ev.usage) { usage.in = ev.usage.prompt_tokens; usage.out = ev.usage.completion_tokens; }
+        if (ev.usage) Object.assign(usage, usageAus(ev.usage, usage));
       }
       pruefeAbschnitt(stop, ex.text);
       let daten;
@@ -103,7 +136,7 @@ export function openaiCompat(baseUrl, modelKey) {
       return markiereAbschnitt({
         text: textAusInhalt(ch.message && ch.message.content).trim(),
         stop: ch.finish_reason,
-        usage: { in: u.prompt_tokens, out: u.completion_tokens, cacheWrite: null, cacheRead: null },
+        usage: usageAus(u, { in: undefined, out: undefined, cacheWrite: null, cacheRead: null }),
       });
     },
     async streamParse(resp, onDelta) {
@@ -120,7 +153,7 @@ export function openaiCompat(baseUrl, modelKey) {
           onDelta(dText);
         }
         if (ch.finish_reason) stop = ch.finish_reason;
-        if (ev.usage) { usage.in = ev.usage.prompt_tokens; usage.out = ev.usage.completion_tokens; }
+        if (ev.usage) Object.assign(usage, usageAus(ev.usage, usage));
       }
       return markiereAbschnitt({ text: text.trim(), stop, usage });
     },

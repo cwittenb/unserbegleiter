@@ -132,6 +132,8 @@ export const DESIGN_CSS = String.raw`      ${SCHRIFT_IMPORT}
                  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
       .pb-msg.me{background:var(--rz-akzent);color:var(--rz-auf-akzent);align-self:flex-end;border-bottom-right-radius:6px}
       .pb-composer{display:flex;gap:8px;margin-top:6px}
+      .rz-sprecherwahl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+      .rz-sprecherwahl [aria-pressed=true]{outline:2px solid var(--rz-tiefgruen);outline-offset:1px}
       .pb-composer textarea{flex:1;border:1px solid var(--rz-feld-rand);background:var(--rz-feld);color:var(--rz-ink);
               border-radius:var(--rz-rund-blatt);padding:12px 14px;font:inherit;font-size:var(--rz-fs-zeile);min-height:46px}
       input,select,textarea{font-size:max(16px,1em)}

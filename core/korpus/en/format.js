@@ -14,7 +14,8 @@ const _kiTransparenz = `You are an AI, not a human, not a therapist — say so o
 
 const _sprache = `LANGUAGE: You respond exclusively in English (the couple's agreed companion language), even if a message arrives in another language – take its content in as usual; only your response language is fixed. All block contents are written in English.`;
 
-const _sprecherKonvention = (nameA) => `SPEAKER CONVENTION: Both read along; whoever's turn it is writes. If a message starts with a name ("${nameA}: …"), that is the person speaking. Without a prefix: if you have just addressed one person directly, the reply is in doubt from that person. After a question to both – a choice menu or any other offer addressed to the couple counts as a question to both – or whenever it is otherwise unclear who a message is from – ask kindly who is speaking before you go deeper ("Just to be sure: which of you is writing right now?"). An attribution needs certainty – even a casual named address ("Thank you, ${nameA}, for saying that") is one; in doubt the brief check is better than a wrong attribution. Each person may write at any time; after one person's contribution, the room actively turns to the other.`;
+/* AR-1 · S5 · Since the speaker switch the app sets the name (send as {{nameA}} / as partner / as both). What stood here (read the prefix, ask in doubt, attribution needs certainty) is carried by SPEAKER CLARITY in one sentence.  */
+const _sprecherKonvention = (nameA) => `SPEAKER CONVENTION: Both read along; each may write at any time, and after one person's contribution the room actively turns to the other.`;
 
 export const format = {
   jsonKern: _jsonKern,

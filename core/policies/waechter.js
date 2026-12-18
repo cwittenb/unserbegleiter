@@ -29,6 +29,11 @@ export const SCHAERFUNGEN = Object.freeze({
   entwicklung:    k => baueKartenSchaerfung(() => k().waechter.entwicklung),
   // PRV-11.5 · Lage-Karte (vor den Theorie-Karten; bisher nur im Reflexionsgespräch).
   skepsis:        k => baueKartenSchaerfung(() => k().waechter.skepsis),
+  // AR-1 · S4 · Karten fuer seltene Fragen (im Kern bleibt je ein Halbsatz).
+  wortKlaerung:   k => baueKartenSchaerfung(() => k().waechter.wortKlaerung),
+  versehen:       k => baueKartenSchaerfung(() => k().waechter.versehen),
+  schiedsrichter: k => baueKartenSchaerfung(() => k().waechter.schiedsrichter),
+  protokoll:      k => baueKartenSchaerfung(() => k().waechter.protokoll),
 });
 
 /** Übergabe-Prüfungen: Art → (eintrag, k) ⇒ (text, engine) ⇒ Kennung|null. */
@@ -48,6 +53,24 @@ export const PRUEFUNGEN = Object.freeze({
   urteil: (p) => text => (findetUrteil(text) ? (p.revision || "urteil") : null),
 });
 
+/* AR-1 · Budget je Zug (Wachstumsregel 3, Gesamtuebersicht §8). Bis AR-1 kam
+   je Zug hoechstens EINE Karte (die erste Schaerfung der Kette, die anschlug).
+   Mit den Karten fuer seltene Fragen (S4) koennen mehrere gleichzeitig
+   zutreffen. Damit der Zug nicht mit dem Katalog waechst, gilt:
+     · hoechstens KARTEN_JE_ZUG_MAX Karten; die erste (ranghoechste) kommt
+       immer, jede weitere nur, solange die weiteren zusammen hoechstens
+       KARTEN_ZEICHEN_MAX Zeichen haben. Was nicht passt, faellt weg (Rangfolge
+       = Reihenfolge im Katalog: Sicherheit, dann Lage, dann Anlass). Die
+       Theorie-Linsen sind selbst 2,8–3,3 k gross; zwei davon in einem Zug
+       waeren mehr, als eine Karte sparen soll.
+     · eine exklusive Schaerfung (Krise) steht allein — in der Krise ist jede
+       weitere Karte Laerm; danach kommt keine weitere Karte mehr
+   Der Katalog-Eintrag waehlt mit `kartenJeZug` (Standard 1 = Verhalten vor
+   AR-1), welche Raeume mehrere Karten bekommen. */
+export const KARTEN_JE_ZUG_MAX = 3;
+export const KARTEN_ZEICHEN_MAX = 1500;
+export const EXKLUSIV = Object.freeze(["krise"]);
+
 /** Baut den schaerfe-Haken aus einem Katalog-Eintrag; null, wenn leer. */
 export function baueSchaerfe(eintrag, k) {
   const namen = (eintrag && eintrag.schaerfungen) || [];
@@ -55,11 +78,29 @@ export function baueSchaerfe(eintrag, k) {
   const kette = namen.map(name => {
     const fabrik = SCHAERFUNGEN[name];
     if (!fabrik) throw new Error("Unbekannte Schaerfung im Katalog: " + name);
-    return fabrik(k);
+    return { name, s: fabrik(k) };
   });
+  const max = Math.min(KARTEN_JE_ZUG_MAX, Math.max(1, (eintrag && eintrag.kartenJeZug) || 1));
   return (messages, ctx) => {
-    for (const s of kette) { const z = s(messages, ctx); if (z) return z; }
-    return null;
+    const treffer = [];
+    let zeichen = 0;
+    for (const { name, s } of kette) {
+      const z = s(messages, ctx);
+      if (!z) continue;
+      /* Exklusiv: steht allein, wenn sie als erste trifft. Steht vor ihr schon
+         eine Karte (Auflösung: Aufdeckung vor Krise, S72), bleibt es bei der
+         Rangfolge des Katalogs wie vor AR-1. */
+      if (EXKLUSIV.includes(name)) { if (!treffer.length) return z; break; }
+      if (treffer.length >= max) continue;
+      /* Die erste Karte kommt immer (wie vor AR-1); jede weitere nur, solange
+         das Budget fuer weitere Karten traegt. */
+      if (treffer.length) {
+        if (zeichen + z.length > KARTEN_ZEICHEN_MAX) continue;
+        zeichen += z.length;
+      }
+      treffer.push(z);
+    }
+    return treffer.length ? treffer.join("\n\n") : null;
   };
 }
 

@@ -180,7 +180,7 @@ describe("S103.4 · Der Zweck-Kontrast wird nicht halbiert", () => {
     // S103 ersetzt sie nicht — sie war da und wurde trotzdem gerissen. Neu ist
     // die Diagnose, WORAN es lag: Der Zweck-Kontrast im Prompt lieferte den
     // Zusatz, den das Modell dann nur an Tür (a) hängte.
-    expect(reflexionsPrompt("Anna", "Bernd")).toContain("gleichgewicht");
+    expect(reflexionsPrompt("Anna", "Bernd")).toContain("GLEICHGEWICHT:");   // AR-1 · S4: "gleichgewichtig" aus der Wort-Klärung steht jetzt in der Karte
   });
 });
 

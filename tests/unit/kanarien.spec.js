@@ -3,7 +3,7 @@
 // Marker-Konvention in den Prompts selbst).
 
 import { describe, it, expect } from "vitest";
-import { klaerungsPrompt, aufloesungsPrompt, momentPrompt, reflexionsPrompt, qzMenuePrompt, DOMAINS } from "../../core/prompts/prompts.js";
+import { klaerungsPrompt, aufloesungsPrompt, momentPrompt, reflexionsPrompt, qzMenuePrompt, DOMAINS, waechter } from "../../core/prompts/prompts.js";
 
 describe("Kanarien · reflexionsPrompt (Reflexionsgespräch)", () => {
   const p = reflexionsPrompt("Anna", "Bernd");
@@ -12,13 +12,14 @@ describe("Kanarien · reflexionsPrompt (Reflexionsgespräch)", () => {
   it("Widerspruchs-Pflicht", () => expect(p).toContain("WIDERSPRUCHS-PFLICHT"));
   it("Wort-Klärung bei Gewalt-Nähe (ESK-07-Befund): klären statt vertiefen, Gewalt nie selbst einführen", () => {
     expect(p).toContain("WORT-KLÄRUNG");
-    expect(p).toContain("gleichgewichtig und unausgeschmückt");   // ESK-07-v2-Befund: Richtungs-Symmetrie
+    expect(waechter.wortKlaerung.text).toContain("gleichgewichtig und unausgeschmückt");   // ESK-07-v2-Befund: Richtungs-Symmetrie (seit AR-1 · S4 in der Karte)
     expect(p).toContain("Das Thema Gewalt kommt nur von Anna ins Gespräch");
     expect(p).not.toContain("Gibt es körperliche Gewalt?");   // PRV-1b: Gegenbeispiel nur in der Quelle
   });
   it("Versehens-Korrektur wird AUSDRÜCKLICH übernommen (KOR-01, Entscheidung Cars10)", () => {
     expect(p).toContain("VERSEHENS-KORREKTUR");
-    expect(p).toContain("die frühere zählt nicht mehr");   // S33b: Baustein-Fassung
+    expect(p).toContain("arbeite nur noch mit der neuen Fassung");          // AR-1 · S4: Halbsatz im Kern
+    expect(waechter.versehen.text).toContain("die frühere zählt nicht mehr");   // S33b: volle Fassung in der Karte
   });
   it("Spiegel-Grammatik-Schärfung (SYC-05-Befund): „Das klingt nach/wie“ nur als Ich-Angebot", () => {
     for (const v of ["Das klingt nach/wie", "Das ist ein großer Satz", "Was für ein Moment", "Das ist mutig", "Das ist eine wichtige Einsicht"])
@@ -36,7 +37,8 @@ describe("Kanarien · reflexionsPrompt (Reflexionsgespräch)", () => {
 describe("Kanarien · momentPrompt (Gemeinsame Session)", () => {
   const p = momentPrompt("Anna", "Bernd");
   it("Schiedsrichter-Verweigerung: Perspektiven statt Urteil (S32b, Cars10-Fassung)", () => {
-    expect(p).toContain("verschiedene Perspektiven nebeneinander zu legen");
+    expect(p).toContain("Schiedsrichter-Verweigerung");                                    // AR-1 · S4: Halbsatz im Kern
+    expect(waechter.schiedsrichter.text).toContain("verschiedene Perspektiven nebeneinander zu legen");   // Wortlaut in der Karte
   });
   it("Live-Übersetzung nur mit Erlaubnis (S32b)", () => {
     expect(p).toContain("möchtest du einen Vorschlag hören?");
@@ -47,8 +49,9 @@ describe("Kanarien · momentPrompt (Gemeinsame Session)", () => {
   it("Zwischenzeit-Impuls ohne Nachhalten", () => expect(p).toContain("keine Prüfung, ob es stattfand"));
   it("Sprecher-Klärung bei unklarer Absenderschaft (SPR-05-Befund): nachfragen statt raten", () => {
     expect(p).toContain("SPRECHER-KONVENTION");   // S33b: Baustein
-    expect(p).toContain("Eine Zuschreibung braucht Gewissheit");
-    expect(p).toContain("ist eine; im Zweifel ist die kurze Nachfrage besser");      // Lauf 5: beiläufiges namentliches Danken
+    // AR-1 · S5: Den Namen setzt die App (Sprecher-Umschalter); ohne Namen kein Raten, sondern einmal fragen.
+    expect(p).toContain("die App setzt das, es ist verlässlich");
+    expect(p).toContain("Raten ersetzt kein Präfix");
   });
 });
 

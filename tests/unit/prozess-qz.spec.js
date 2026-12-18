@@ -162,11 +162,11 @@ describe("UI · Aufdeckung im Moment", () => {
     expect(mock.calls[0].messages[0].content).toContain("Beziehungswesen: Anna 4 · Bernd 8");   // verdeckt im Kontext
 
     root.querySelector("#pbInput").value = "Zeigt her.";
-    await klick(root.querySelector("#btnSend"));
+    await klick(root.querySelector("#btnSendBeide"));            // AR-1 · S5 · geteilter Raum: Senden als …
     let mr = await backend.bstate.get("measurements");
     expect(mr.items[0].status).toBe("revealed");                 // Marker hat gebucht …
     root.querySelector("#pbInput").value = "Wir schließen ab.";
-    await klick(root.querySelector("#btnSend"));                 // … der Abschluss ändert daran nichts
+    await klick(root.querySelector("#btnSendBeide"));                 // … der Abschluss ändert daran nichts
     mr = await backend.bstate.get("measurements");
     expect(mr.items[0].status).toBe("revealed");
   });

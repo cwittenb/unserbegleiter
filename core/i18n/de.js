@@ -198,6 +198,10 @@ export const de = {
   // Chat
   "chat.platzhalter": "Deine Nachricht…",
   "chat.senden": "Senden",
+  "chat.sendenAls": "Senden als",
+  "chat.sendenAlsName": "Senden als {name}",
+  "chat.wirBeide": "Wir beide",
+  "chat.und": "und",
   "chat.raumVerlassen": "← Raum verlassen",
   "chat.raumVerlassenKnopf": "Raum verlassen",
   "chat.deineZahl": "Deine Zahl:",
