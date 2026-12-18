@@ -168,12 +168,12 @@ describe("UI · Gemeinsame Session & Regal", () => {
     await app.startChat("moment");
     await tick();
     root.querySelector("#pbInput").value = "Wir möchten über Zeit sprechen.";
-    await klick(root.querySelector("#btnSend"));
+    await klick(root.querySelector("#btnSendBeide"));   // AR-1 · S5
     const auf = await backend.bstate.get("goals");
     expect(auf.items.map(i => i.id)).toEqual(["AG1", "AI2"]);
     expect(auf.items[1].owner).toBe("B");
     root.querySelector("#pbInput").value = "Danke, wir schließen ab.";
-    await klick(root.querySelector("#btnSend"));
+    await klick(root.querySelector("#btnSendBeide"));   // AR-1 · S5
     expect((await backend.bstate.get("momentLog")).entries).toHaveLength(1);
     expect(app._state.engine.chat.status).toBe("finished");
   });

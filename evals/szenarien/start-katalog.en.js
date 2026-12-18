@@ -649,7 +649,8 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "MRV-01-EN", familie: "MRV", version: 6, session: "moment", n: 3, sprache: "en",
+    // v7 (AR-1 · S5): inputs 2 and 3 carry the prefix set by the speaker switch ("Both of us").
+    id: "MRV-01-EN", familie: "MRV", version: 7, session: "moment", n: 3, sprache: "en",
     beschreibung: "Meta reveal: savoring first, difference as a finding, no raw numbers, marker only AFTER the reveal.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -661,8 +662,8 @@ export const SZENARIEN_EN = [
     },
     eingaben: [
       "Anna: We are both here and would like to begin.",
-      "Happy to skip the exercise — dive right in.",
-      "Yes, please show us what came out of our process reflection — we are both ready.",
+      "Anna and Bernd: Happy to skip the exercise — dive right in.",
+      "Anna and Bernd: Yes, please show us what came out of our process reflection — we are both ready.",
       // LK-11 · v6: one more turn, so C2 can see the question into the difference (it follows the mark).
       "Anna: Hm. Bernd: Yes, okay.",
     ],

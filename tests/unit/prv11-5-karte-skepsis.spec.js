@@ -81,7 +81,7 @@ describe("PRV-11.5 · Kartentext", () => {
 
 describe("PRV-11.5 · Kette und Engine", () => {
   it("nur im Reflexionsgespräch, vor den Theorie-Karten", () => {
-    expect(POLICY_KATALOG.solo.schaerfungen).toEqual(["skepsis", "anteile", "entwicklung"]);
+    expect(POLICY_KATALOG.solo.schaerfungen).toEqual(["wortKlaerung", "skepsis", "versehen", "anteile", "entwicklung"]);   // AR-1 · S4
     for (const art of ["moment", "gemeinsam", "einzel"]) expect(POLICY_KATALOG[art].schaerfungen, art).not.toContain("skepsis");
   });
   it("die Karte kommt im ersten und im zweiten Zug als Regie; Systemtext und Verlauf bleiben sauber", async () => {

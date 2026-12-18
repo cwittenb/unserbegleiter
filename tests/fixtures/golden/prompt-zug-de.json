@@ -1,0 +1,131 @@
+{
+  "sprache": "de",
+  "kontext": {
+    "me": "Anna",
+    "partner": "Bernd",
+    "nameA": "Anna",
+    "nameB": "Bernd"
+  },
+  "kern": {
+    "solo": 17231,
+    "moment": 24901,
+    "gemeinsam": 17706,
+    "einzel": 12941
+  },
+  "kernZuwachs": [
+    {
+      "sprache": "de",
+      "art": "moment",
+      "von": 24823,
+      "nach": 24901,
+      "protokoll": "docs/SPRINT-AR-1-PROTOKOLL.md"
+    },
+    {
+      "sprache": "de",
+      "art": "gemeinsam",
+      "von": 17628,
+      "nach": 17706,
+      "protokoll": "docs/SPRINT-AR-1-PROTOKOLL.md"
+    }
+  ],
+  "zuege": {
+    "solo": {
+      "anfang": {
+        "kern": 17231,
+        "modul": 2443,
+        "karten": 0,
+        "gesamt": 19674
+      },
+      "mitte": {
+        "kern": 17231,
+        "modul": 0,
+        "karten": 0,
+        "gesamt": 17231
+      },
+      "mitteTeilen": {
+        "kern": 17231,
+        "modul": 7354,
+        "karten": 0,
+        "gesamt": 24585
+      },
+      "abschluss": {
+        "kern": 17231,
+        "modul": 19096,
+        "karten": 0,
+        "gesamt": 36327
+      }
+    },
+    "moment": {
+      "anfang": {
+        "kern": 24901,
+        "modul": 5955,
+        "karten": 0,
+        "gesamt": 30856
+      },
+      "mitte": {
+        "kern": 24901,
+        "modul": 0,
+        "karten": 0,
+        "gesamt": 24901
+      },
+      "abschluss": {
+        "kern": 24901,
+        "modul": 4869,
+        "karten": 0,
+        "gesamt": 29770
+      }
+    },
+    "gemeinsam": {
+      "anfang": {
+        "kern": 17706,
+        "modul": 6726,
+        "karten": 0,
+        "gesamt": 24432
+      },
+      "mitte": {
+        "kern": 17706,
+        "modul": 6647,
+        "karten": 0,
+        "gesamt": 24353
+      },
+      "befund": {
+        "kern": 17706,
+        "modul": 8188,
+        "karten": 0,
+        "gesamt": 25894
+      }
+    },
+    "einzel": {
+      "anfang": {
+        "kern": 12941,
+        "modul": 4931,
+        "karten": 0,
+        "gesamt": 17872
+      },
+      "kapitel1": {
+        "kern": 12941,
+        "modul": 4931,
+        "karten": 0,
+        "gesamt": 17872
+      },
+      "kapitel2": {
+        "kern": 12941,
+        "modul": 3528,
+        "karten": 0,
+        "gesamt": 16469
+      },
+      "kapitel3": {
+        "kern": 12941,
+        "modul": 2158,
+        "karten": 0,
+        "gesamt": 15099
+      },
+      "kapitel4": {
+        "kern": 12941,
+        "modul": 8855,
+        "karten": 0,
+        "gesamt": 21796
+      }
+    }
+  }
+}
