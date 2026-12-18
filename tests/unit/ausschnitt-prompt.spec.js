@@ -79,6 +79,27 @@ describe("WB-1 · Wut-Bremse: kein Weg zum Partner aus offener Erregung", () => 
     expect(raum()).not.toContain("WB-1");
     setKorpusSprache("de");
   });
+
+  it("WB-2: Grund offen nennen, Alternative anbieten, still vormerken, am Ende nach Lage einlösen", () => {
+    setKorpusSprache("de");
+    const de = raum();
+    expect(de).toContain("Den Wunsch merkst du still vor.");
+    expect(de).toContain("sagst offen, warum Teilen gerade nicht weiterhilft");
+    expect(de).toContain("Dann bietest du eine Alternative an");
+    expect(de).toContain("wenn die Wut abgeklungen ist, also");
+    expect(de).toContain("ist sie noch offen, rundest du ab");
+    expect(de).not.toContain("Vorgemerkt wird nichts");
+    expect(de).not.toContain("WB-2");
+    setKorpusSprache("en");
+    const en = raum();
+    expect(en).toContain("Note the wish silently.");
+    expect(en).toContain("say openly why sharing would not help right now");
+    expect(en).toContain("Then offer an alternative");
+    expect(en).toContain("if the anger has subsided, that is,");
+    expect(en).toContain("if it is still open, you round off");
+    expect(en).not.toContain("WB-2");
+    setKorpusSprache("de");
+  });
 });
 
 describe("S95.4 · Dreiwertige Gabelung", () => {

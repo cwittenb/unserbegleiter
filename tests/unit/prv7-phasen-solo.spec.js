@@ -18,6 +18,8 @@ describe("PRV-7 · Signale", () => {
     teilen: ["Das soll er wissen.", "Ich glaube, ich möchte ihm etwas davon zeigen.", "Ich wünschte, sie könnte das lesen.", "Das möchte ich teilen.", "I want to share this with him.", "He should know this.",
       "Bernd kümmert sich abends nie um die Kinder. Ich will ihm das endlich sagen, ohne dass es wieder Streit gibt.",
       "Ich hätte Angst, dass ihn das verletzt, wenn er das liest.",
+      "Ich bin so wuetend. Er soll ruhig mal spueren, wie das ist. Das zeig ich ihm.",   // WB-2: Kurzform „zeig“ (AUS-07 lud das Modul vorher nicht)
+      "Dem zeige ich das jetzt.",
       "Ehrlich gesagt traue ich mich gerade überhaupt nicht, irgendetwas davon anzusprechen. Ich habe Angst, wie Bernd reagiert."],
     abruf: ["Wir hatten doch vor ein paar Wochen dieses Gespräch über meine Schwester.", "Was hatte ich denn damals dazu gesagt?", "Wir hatten letzte Woche über die Abende gesprochen.", "We talked about this last week.", "What did I say back then?"],
     ende: ["[CLOSE SESSION]", "[CLOSE SESSION · KEEP]", "Lass uns für heute aufhören.", "Danke für heute, ich muss los.", "Let's stop here for today.", "[CHECKPOINT]"],
