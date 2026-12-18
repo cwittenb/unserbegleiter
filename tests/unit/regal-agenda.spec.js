@@ -128,7 +128,11 @@ describe("UI · MOMENT-CONTEXT fließt in die gemeinsame Session", () => {
     expect(anModell[0].hidden).toBe(true);
     expect(anModell[0].content).toContain("MOMENT-CONTEXT");
     expect(anModell[0].content).toContain("GEHOBENES-THEMA");
-    expect(anModell[1].content).toContain("Wir sind beide da");
+    // BG-1 · Dazwischen die Lage beim Ankommen — ebenfalls versteckt.
+    expect(anModell[1].hidden).toBe(true);
+    expect(anModell[1].content).toContain("Es ist eure erste Qualitätszeit.");
+    expect(anModell[2].content).toContain("Wir sind beide da");
     expect(root.querySelector("#pbMsgs").textContent).not.toContain("MOMENT-CONTEXT");   // versteckt
+    expect(root.querySelector("#pbMsgs").textContent).not.toContain("erste Qualitätszeit");
   });
 });

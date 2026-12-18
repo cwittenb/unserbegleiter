@@ -101,11 +101,16 @@ describe("S39 · COMPANION-CONTEXT fürs Reflexionsgespräch", () => {
   it("Korpus-Kanarien: beide Einstiegsvarianten kanonisch (de/en)", () => {
     const p = reflexionsPrompt("Anna", "Bernd"), pe = reflexionsPromptEn("Anna", "Bernd");
     expect(p).toContain("starten wir einfach gemeinsam bei null");
-    expect(p).toContain("Schön, dass du wieder da bist");
-    expect(p).toContain("Wollen wir an <Anknüpf-Anker> anknüpfen?");
+    // BG-1 · Die Wiederkehr hat keinen festen Wortlaut mehr: Teile + Lage statt Formel.
+    expect(p).toContain("Eröffne in eigenen Worten und kurz");
+    expect(p).toContain("an <Anknüpf-Anker> anknüpfen");
+    expect(p).toContain("BEGRÜSSUNG NACH LAGE");
+    expect(p).not.toContain("Schön, dass du wieder da bist");
     expect(p).toContain("Mit Kontext kennt ihr euch, und der Einstieg sagt das");
     expect(pe).toContain("we simply start from zero together");
-    expect(pe).toContain("It's good to have you back");
+    expect(pe).toContain("Open in your own words and briefly");
+    expect(pe).toContain("GREETING BY SITUATION");
+    expect(pe).not.toContain("It's good to have you back");
   });
 });
 
