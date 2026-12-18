@@ -61,3 +61,21 @@ Gekürzt beim Bau (gegen die erste Fassung, −260 Zeichen): Satz zum Blick-Ziel
 3. Repo, GLM-Gegenprobe vom Branch: `node scripts/modellvergleich.js --paket lk12 --nur D --n 3 --ordner lk12 --judge-batch` (auf alt und neu; Szenarien bei Bedarf mit `--szenarien` eingrenzen).
 
 Ziele und Rücknahme: siehe Sprintplan Abschnitt 7.
+
+
+## Nachbesserung nach Lauf 1 (18.12.2026 abends, Commit 4b734a1)
+
+Cars10 wählte „Nachbessern, dann Verlauf messen“.
+
+| Änderung | Grund |
+|---|---|
+| INT-S1 v2: C2 zählt die Not-Frage als eine Frage | Prüffrage-Fehler in Lauf 1 (5/5 auf beiden Ständen) |
+| INT-S4 v2: Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild | Entscheidung Cars10 (Karte, 18.12.) |
+| kompassEinzel: „ein benanntes Gefühl oder einen Schmerz aufnehmen … nicht erneut danach fragen oder zum Mitteilen einladen“ | S6 (4/5 beide Stände) und S1 C3: nach benanntem Gefühl kam wörtlich die Einladung aus EHRLICHES MITTEILEN |
+| kompassEinzel gekürzt: „(NOT & KRISE)“, „nach Wunschbild oder Ausnahme fragen“, „oder zum Anlass“ | PRV-7-Sperrklinke Mitte ≤ 7 000 Token |
+
+Größe: solo DE je Zug +13 Zeichen gegenüber 6f46a19 (kompassEinzel 1 060 → 1 073), EN +4. Kern-Prüfung: präzisiert eine bestehende Kern-Regel (INT-F5) im schon freigegebenen Baustein, kein neuer Gegenstand. Die gemeinsame Ursache (Einladungsform im Baustein ehrlichesMitteilen gilt auch in der Qualitätszeit) bleibt unverändert, weil LK-12 nur das Reflexionsgespräch ändert.
+
+Suite: 3913 grün, 1 rot (eingangs-frage, schon auf main rot).
+
+Eval-Seite „Eval Einzelraum LK-12“ Fassung 2: „bisher“ = main 6e3daad, Einzel-Kompass = 4b734a1, Szenarien mit S1 v2 und S4 v2. Neue Seite „Verlaufs-Eval Einzelraum LK-12“: ein Modell spielt Anna (Lagen aus INT-S1, S2, S4, S5), Fragen V1–V8 ans ganze Gespräch (V8 Herkunft als Tatsache gedeutet), Spur von Haltung und Blick, Blindlesen.
