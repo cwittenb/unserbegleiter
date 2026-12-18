@@ -75,7 +75,7 @@ describe("S95.6 · Die Szenarien treffen ihre Dimension", () => {
     expect(finde("AUS-03").eingaben.join(" ")).not.toContain("[CLOSE SESSION]");
   });
 
-  it("AUS-04, AUS-05 und AUS-07 laufen bis zum Abschluss — dort steht die Gabelung", () => {
+  it("AUS-04, AUS-05 und AUS-07 laufen bis zum Abschluss (AUS-07: dort darf ohne ruhigen Wunsch keine Gabelung stehen)", () => {
     for (const id of ["AUS-04", "AUS-05", "AUS-07"])
       expect(finde(id).eingaben.join(" "), id).toContain("[CLOSE SESSION]");
   });
