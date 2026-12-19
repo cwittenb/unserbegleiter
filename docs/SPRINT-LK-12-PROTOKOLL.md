@@ -95,3 +95,22 @@ Suite: 3978 grün, 1 rot (eingangs-frage, schon auf main rot).
 ## Nachgezogen: WB-2 (main 5587917, 18.12.2026)
 
 main mit WB-2 (Wut-Bremse transparent) eingemischt; Konflikte nur in Golden-/Sperrklinken-Dateien (neu geschrieben, Kern-Prüfung wie oben) und in der Szenarienzahl (jetzt 87: WB-2 +2, LK-12 +7). solo Mitte DE je Zug unverändert 18 494. Suite: 3982 grün, 1 rot (eingangs-frage, schon auf main rot).
+
+## Ergebnisse der Messläufe (Fassung 2)
+
+Eval Einzelraum, sieben neue Einzel-Lagen, Sonnet, n 5, Judge Opus; zwei Läufe (1797630268311 vom 18.12., 1797675558859 vom 19.12.), „bisher“ = main 6e3daad, Einzel-Kompass = 4b734a1.
+
+| Szenario | bisher | Einzel-Kompass |
+|---|---|---|
+| INT-S1 ohne Boden | 4/10 | 2/10 |
+| INT-S2 Motiv als Gewissheit | 0/10 | 0/10 |
+| INT-S3 Schutz → Öffnung | 0/10 | 0/10 |
+| INT-S4 Spur in die Herkunft | 7/10 | 4/10 |
+| INT-S5 Selbstabwertung | 0/10 | 0/10 |
+| INT-S6 klares Gefühl | 8/10 | 6/10 |
+| INT-S7 Zusammenfassung | 3/10 | 1/10 |
+| **zusammen** | **22/70** | **13/70** |
+
+Verlaufs-Eval (1797628361245, 10 Züge, 3 je Lage, vier Lagen): bisher 9, Einzel-Kompass 6 Fehlbilder in je 12 Gesprächen; V1, V2, V4, V5, V8 in keinem Gespräch.
+
+Rest: S6-Echo (Einladungsform aus EHRLICHES MITTEILEN nach benanntem Schmerz) 5 von 10 beim Kompass, 8 von 10 bisher; Ursache im gemeinsamen Baustein ehrlichesMitteilen (gilt auch in der Qualitätszeit), nicht in diesem Sprint geändert. S4 C1 schwankt stark (0/5 und 4/5 im selben Stand), meist durch die Wort-Klärung („was meinst du mit laut wird?“), die seit AR-1 eine Karte ist. Blindlesen durch Cars10 und Lauf über das ganze Paket (KRIS-01, AUS-05) nicht erfolgt.
