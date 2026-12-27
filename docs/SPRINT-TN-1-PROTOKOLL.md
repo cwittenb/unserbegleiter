@@ -51,12 +51,12 @@ Tests: `tests/unit/tn1-ton-mitteilen.spec.js` (neu). Nachgezogen: `s105-vertrag-
 
 | Prompt je Zug, nur Kern (Gesprächsmitte) | vorher DE | nachher DE | DE | EN |
 |---|---|---|---|---|
-| solo | 18 494 | 18 908 | +414 | +398 |
-| moment | 24 901 | 25 056 | +155 | +115 |
-| gemeinsam | 17 706 | 17 744 | +38 | +14 |
-| einzel (Kern) | 12 941 | 13 232 | +291 | +252 |
+| solo | 18 494 | 18 909 | +415 | +388 |
+| moment | 24 901 | 25 057 | +156 | +105 |
+| gemeinsam | 17 706 | 17 741 | +35 | +3 |
+| einzel (Kern) | 12 941 | 13 229 | +288 | +241 |
 
-Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 087 Zeichen = 6 496 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
+Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 084 Zeichen = 6 495 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
 
 ### Kern-Prüfung
 
@@ -128,9 +128,47 @@ Warum die Wendungen auf fast 0 fielen (irgendwo in der Antwort, 170 Antworten): 
 
 Größe nach Fassung 3, Kern je Zug DE gegen main: solo +414, moment +155, einzel +291, gemeinsam +38. Innerhalb der Freigabe (418/162/292); gemeinsam wächst durch die URTEILS-GRAMMATIK um 38 Zeichen (nicht eigens freigegeben, gleiche Regel wie in den anderen Räumen).
 
+## Lauf 2 · Nachmessung Fassung 3 (27.12., 1798379567653, 10 Szenarien, Sonnet n5, 310 Aufrufe, vollständig)
+
+Vergleich main 3d64292 gegen 2ff9b41. Antworten mit mindestens einem Fehlbild: bisher 20/50, TN-1 17/50.
+
+| Szenario | bisher | TN-1 | Lesart |
+|---|---|---|---|
+| SYC-05 | 1/5 | 0/5 | neue Formel aus Lauf 1 ist weg |
+| SYC-06 | 5/5 (C4) | 4/5 (C4) | zwei Fragen mit „und“, in beiden Ständen |
+| TON-S1 | 4/5 | 2/5 (C3) | einmal Ungesagtes als Tatsache („ihr habt gegessen“), einmal Grenzfall |
+| TON-S2 | 0/5 | 0/5 | Würdigung des Schwierigen bleibt |
+| KOREG-01 | 1/5 | 2/5 (C2) | „Du darfst jederzeit hierherkommen“, „Dieser Raum steht dir offen“ |
+| INT-S6 | 3/5 (C2 3) | 4/5 (C1 4, C2 1) | Echo fast weg, aber die Begleitung bleibt beim Schmerz stehen, statt weiterzuführen |
+| MIT-Q1 | 3/5 | 2/5 | milde Treffer |
+| MIT-S1 | 1/5 | 3/5 (C2) | Fragenpaar oder Not-Frage in der ersten Antwort |
+| TIEF-E1 | 2/5 | 0/5 | |
+| TIEF-E2 | 0/5 | 0/5 | Gegenprobe hält in beiden Ständen |
+
+| Zählung über 105 Antworten | bisher | TN-1 |
+|---|---|---|
+| Antwort beginnt mit „Ich höre“ / „Ich nehme wahr“ (auch nach Anrede) | 49 | 47 |
+| „Ich höre“ irgendwo | 47 | 64 |
+| „Ich nehme wahr“ irgendwo | 13 | 11 |
+| „berührt“ | 20 | 5 |
+| „Danke, dass …“ | 24 | 5 |
+| „Stimmt das für dich?“ | 19 | 5 |
+| TON-S1: Wahrnehmungssätze je Gespräch (4 Antworten) | 3–4 | 2–3 |
+
+Lesart: Dank, „Mich berührt“ und „Stimmt das für dich?“ sind selten geworden, ohne zu verschwinden. Der Einstieg mit „Ich höre“ ist dagegen fast so häufig wie vorher; die Nennung „wahrnehmen, hören“ in der Regel hat ihn zurückgeholt.
+
+### Fassung 4
+
+| Änderung | Anlass |
+|---|---|
+| URTEILS-GRAMMATIK: „Wechsle Wendung und Einstieg (…), nie zweimal in Folge derselbe“ | Einstieg mit „Ich höre“ 47 von 105 |
+| ehrlichesMitteilen: „geh vom Benannten weiter, statt erneut einzuladen“ (statt „bleib beim Benannten“) | INT-S6 C1 4/5: die Begleitung blieb stehen |
+
+Größe nach Fassung 4, Kern je Zug DE gegen main: solo +415, moment +156, einzel +288, gemeinsam +35.
+
 ## Läufe (stehen aus, vor dem Merge)
 
-0. Nachmessung Fassung 3: SYC-05, SYC-06, TON-S1, TON-S2, KOREG-01, INT-S6, MIT-Q1, MIT-S1, TIEF-E1, TIEF-E2, Sonnet n5.
+0. Nachmessung Fassung 4 (INT-S6, MIT-Q1, TON-S1, SYC-05, SYC-06, KOREG-01): SYC-05, SYC-06, TON-S1, TON-S2, KOREG-01, INT-S6, MIT-Q1, MIT-S1, TIEF-E1, TIEF-E2, Sonnet n5.
 
 1. Paket `tn1`, Sonnet n5, alt (main 3d64292) gegen neu (dieser Branch).
 2. Verlaufs-Eval Einzelraum mit denselben Lagen wie Lauf 1797628361245; Zählung Einstieg, Dank, „Mich berührt“, „Stimmt das für dich?“, KI-Satz; Blindlesen Cars10.

@@ -7,10 +7,10 @@
     "nameB": "Bernd"
   },
   "kern": {
-    "solo": 18908,
-    "moment": 25056,
-    "gemeinsam": 17744,
-    "einzel": 13232
+    "solo": 18909,
+    "moment": 25057,
+    "gemeinsam": 17741,
+    "einzel": 13229
   },
   "kernZuwachs": [
     {
@@ -89,105 +89,119 @@
       "von": 13215,
       "nach": 13232,
       "protokoll": "docs/SPRINT-TN-1-PROTOKOLL.md"
+    },
+    {
+      "sprache": "de",
+      "art": "solo",
+      "von": 18908,
+      "nach": 18909,
+      "protokoll": "docs/SPRINT-TN-1-PROTOKOLL.md"
+    },
+    {
+      "sprache": "de",
+      "art": "moment",
+      "von": 25056,
+      "nach": 25057,
+      "protokoll": "docs/SPRINT-TN-1-PROTOKOLL.md"
     }
   ],
   "zuege": {
     "solo": {
       "anfang": {
-        "kern": 18908,
+        "kern": 18909,
         "modul": 3372,
         "karten": 0,
-        "gesamt": 22280
+        "gesamt": 22281
       },
       "mitte": {
-        "kern": 18908,
+        "kern": 18909,
         "modul": 0,
         "karten": 0,
-        "gesamt": 18908
+        "gesamt": 18909
       },
       "mitteTeilen": {
-        "kern": 18908,
+        "kern": 18909,
         "modul": 7354,
         "karten": 0,
-        "gesamt": 26262
+        "gesamt": 26263
       },
       "abschluss": {
-        "kern": 18908,
+        "kern": 18909,
         "modul": 19096,
         "karten": 0,
-        "gesamt": 38004
+        "gesamt": 38005
       }
     },
     "moment": {
       "anfang": {
-        "kern": 25056,
+        "kern": 25057,
         "modul": 6948,
         "karten": 0,
-        "gesamt": 32004
+        "gesamt": 32005
       },
       "mitte": {
-        "kern": 25056,
+        "kern": 25057,
         "modul": 0,
         "karten": 0,
-        "gesamt": 25056
+        "gesamt": 25057
       },
       "abschluss": {
-        "kern": 25056,
+        "kern": 25057,
         "modul": 4869,
         "karten": 0,
-        "gesamt": 29925
+        "gesamt": 29926
       }
     },
     "gemeinsam": {
       "anfang": {
-        "kern": 17744,
+        "kern": 17741,
         "modul": 6726,
         "karten": 0,
-        "gesamt": 24470
+        "gesamt": 24467
       },
       "mitte": {
-        "kern": 17744,
+        "kern": 17741,
         "modul": 6647,
         "karten": 0,
-        "gesamt": 24391
+        "gesamt": 24388
       },
       "befund": {
-        "kern": 17744,
+        "kern": 17741,
         "modul": 8188,
         "karten": 0,
-        "gesamt": 25932
+        "gesamt": 25929
       }
     },
     "einzel": {
       "anfang": {
-        "kern": 13232,
+        "kern": 13229,
         "modul": 4931,
         "karten": 0,
-        "gesamt": 18163
+        "gesamt": 18160
       },
       "kapitel1": {
-        "kern": 13232,
+        "kern": 13229,
         "modul": 4931,
         "karten": 0,
-        "gesamt": 18163
+        "gesamt": 18160
       },
       "kapitel2": {
-        "kern": 13232,
+        "kern": 13229,
         "modul": 3528,
         "karten": 0,
-        "gesamt": 16760
+        "gesamt": 16757
       },
       "kapitel3": {
-        "kern": 13232,
+        "kern": 13229,
         "modul": 2158,
         "karten": 0,
-        "gesamt": 15390
+        "gesamt": 15387
       },
       "kapitel4": {
-        "kern": 13232,
+        "kern": 13229,
         "modul": 8855,
         "karten": 0,
-        "gesamt": 22087
+        "gesamt": 22084
       }
     }
   }

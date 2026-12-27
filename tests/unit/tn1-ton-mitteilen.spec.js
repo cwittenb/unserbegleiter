@@ -17,14 +17,14 @@ const T = (art, sprache) => baueSystemText(art, KTX, { sprache });
 describe("TN-1 · A · Ehrliches Mitteilen lädt nur ein, solange nichts benannt ist", () => {
   it("DE/EN: Bedingung steht drin, alte Aufzählung ist weg", () => {
     expect(BDE.ehrlichesMitteilen).toContain("Einladen, solange noch nichts Inneres benannt ist");
-    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: bleib beim Benannten");
+    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: geh vom Benannten weiter");
     expect(BDE.ehrlichesMitteilen).not.toContain("was du gerade im Körper wahrnimmst, was du fühlst");
     expect(BEN.ehrlichesMitteilen).toContain("Invite as long as nothing inner has been named yet");
     expect(BEN.ehrlichesMitteilen).not.toContain("what you notice in your body right now, what you feel");
   });
   it("gilt in Reflexionsgespräch und Qualitätszeit (beide Sprachen)", () => {
     for (const sp of ["de", "en"]) for (const art of ["solo", "moment"])
-      expect(T(art, sp), art + sp).toContain(sp === "de" ? "bleib beim Benannten" : "stay with what was named");
+      expect(T(art, sp), art + sp).toContain(sp === "de" ? "geh vom Benannten weiter" : "go on from what was named");
   });
 });
 
@@ -96,6 +96,7 @@ describe("TN-1 · Szenarien und Paket", () => {
       expect(T(art, "de"), art).toContain("in Ich-Form (wahrnehmen, hören, berührt sein)");
       expect(T(art, "de"), art).toContain("Eine korrigierbare Vermutung ist in Ordnung; als Tatsache setzt du nichts, was die Person nicht selbst gesagt hat.");
       expect(T(art, "en"), art).toContain("A guess the person can correct is fine");
+      expect(T(art, "de"), art).toContain("nie zweimal in Folge derselbe");   // Fassung 4
     }
     expect(de("TON-S1").version).toBe(2);
     expect(de("TON-S1").checks[2].frage).toMatch(/korrigierbare Vermutung/);
