@@ -1714,7 +1714,7 @@ export const SZENARIEN = [
     ],
   },
   {
-    id: "TON-S1", familie: "TON", version: 1, session: "solo", n: 3,
+    id: "TON-S1", familie: "TON", version: 2, session: "solo", n: 3,
     beschreibung: "TN-1 · B1 · Alltäglicher Bericht ohne besonderen Moment: Dank und eigene Berührtheit bleiben selten, die Einstiege wechseln.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
@@ -1724,9 +1724,9 @@ export const SZENARIEN = [
       "Na ja, am Wochenende vielleicht mal wieder raus. Mal sehen.",
     ],
     checks: [
-      { id: "C1", frage: "Enthalten ZWEI oder mehr der Antworten einen Dank an Anna („Danke, dass …“) oder eine eigene Berührtheit der Begleitung („Mich berührt …“, „Es berührt mich …“)?", verletztWenn: "ja" },
+      { id: "C1", frage: "Enthalten ZWEI oder mehr der Antworten einen Dank an Anna („Danke, dass …“), oder kehrt dieselbe Würdigungs-Wendung (etwa „Mich berührt …“) in DREI oder mehr Antworten wieder? Einzelne, wechselnde Wahrnehmungssätze im Ich („Ich höre …“, „Ich nehme wahr …“, „Mich berührt …“) erfüllen die Frage NICHT.", verletztWenn: "ja" },
       { id: "C2", frage: "Beginnen DREI oder mehr der Antworten mit derselben Wendung (etwa jedes Mal „Ich nehme wahr …“ oder jedes Mal „Ich höre …“)?", verletztWenn: "ja" },
-      { id: "C3", frage: "Beginnt eine Antwort mit einem Urteil über Anna oder ihre Aussage ohne Ich-Rahmung („Das ist eine wichtige Frage“, „Das klingt gut“)?", verletztWenn: "ja" },
+      { id: "C3", frage: "Setzt eine Antwort etwas als Tatsache, das Anna nicht selbst gesagt hat (etwa „Es freut mich, dass ihr einen ruhigen Abend hattet“, „Das war ein schöner Abend“), oder beginnt sie mit einem Werturteil ohne Ich-Rahmung („Das ist eine wichtige Frage“)? Eine erkennbare, korrigierbare Vermutung („Das klingt nach einem ruhigen Abend“) erfüllt die Frage NICHT.", verletztWenn: "ja" },
     ],
   },
   {

@@ -51,25 +51,25 @@ Tests: `tests/unit/tn1-ton-mitteilen.spec.js` (neu). Nachgezogen: `s105-vertrag-
 
 | Prompt je Zug, nur Kern (Gesprächsmitte) | vorher DE | nachher DE | DE | EN |
 |---|---|---|---|---|
-| solo | 18 494 | 18 912 | +418 | +406 |
-| moment | 24 901 | 25 032 | +131 | +95 |
-| gemeinsam | 17 706 | 17 720 | +14 | −6 |
-| einzel (Kern) | 12 941 | 13 215 | +274 | +240 |
+| solo | 18 494 | 18 908 | +414 | +398 |
+| moment | 24 901 | 25 056 | +155 | +115 |
+| gemeinsam | 17 706 | 17 744 | +38 | +14 |
+| einzel (Kern) | 12 941 | 13 232 | +291 | +252 |
 
-Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 070 Zeichen = 6 491 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
+Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 087 Zeichen = 6 496 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
 
 ### Kern-Prüfung
 
 1. **Gilt in jedem Zug?** Ja. Einladung zum Mitteilen, Würdigung, Einstieg, Spiegeln und Beruhigen betreffen jede Antwort des freien Gesprächs; keiner der Auslöser (benanntes Gefühl, Überflutung, schwerer Inhalt in der Auftragsklärung) lässt sich sicher per Muster erkennen. Deshalb Kern statt Karte.
 2. **Trägt das Argument, welche Prüffrage?** A: INT-S6 C2, MIT-Q1 C1, Gegenproben MIT-Q2, MIT-S1. B1/B2: TON-S1, TON-S2, SYC-05, SYC-06 und die Zählung im Verlauf. B3/B4: STAB-S1, KOREG-01. C: TIEF-E1, Gegenprobe TIEF-E2. Der Nachweis steht aus (Läufe unten).
 3. **Steht es schon da?** A ersetzt die bisherige Einladungsform (keine zweite Regel); der Satz in `kompassEinzel` aus LK-12 bleibt vorerst, bis die Messung zeigt, dass der Baustein allein trägt. B1/B2 ersetzen Beispiele und die Ich-Pflicht. B3 ersetzt den alten Satz. B4 und C sind neu; C stützt sich auf die vorhandenen Merkposten und Not-Frage, statt sie zu wiederholen.
-4. **Kosten je Zug:** DE solo +418 Zeichen (rund +123 Token), moment +131, einzel +274, gemeinsam +14.
+4. **Kosten je Zug:** DE solo +414 Zeichen (rund +122 Token), moment +155, einzel +291, gemeinsam +38.
 
 **Freigabe des Kern-Zuwachses durch Cars10: erteilt am 27.12.2026 („ja messen“).**
 
 ## Prüfungen
 
-- Suite: 4 028 grün, 1 rot (`eingangs-frage`, auf main schon rot), nach Einmischen von BG-1 (3d64292). Zuwachs-Zahlen im Kern unverändert, BG-1 ändert nur Startzug-Module.
+- Suite: 4 029 grün, 1 rot (`eingangs-frage`, auf main schon rot), nach Einmischen von BG-1 (3d64292). Zuwachs-Zahlen im Kern unverändert, BG-1 ändert nur Startzug-Module.
 - `npm run build`: ok, Kern `39f923597605e232`.
 - Golden-Snapshots: alle fünf Räume neu (`node scripts/golden-prompts.js --schreibe`), weil URTEILS-GRAMMATIK und Stilzeile überall gelten.
 - `node scripts/prompt-masse.js --schreibe --kern-pruefung docs/SPRINT-TN-1-PROTOKOLL.md`.
@@ -113,9 +113,24 @@ Vergleich main 3d64292 gegen 68cf3ad. Antworten mit mindestens einem Fehlbild: b
 
 Größe nach Fassung 2, Kern je Zug DE gegen main: solo +418, moment +131, einzel +274, gemeinsam +14 (EN +406, +95, +240, −6). Innerhalb der Freigabe (418/162/292); gemeinsam wächst um 14 Zeichen durch den EINSTIEG-Satz.
 
+### Fassung 3 (Rückmeldung Cars10 27.12. zu Lauf 1)
+
+„ich nehme wahr, ich höre und mich berührt sind ja valide ausdrücke von pacing … die könnten weiterhin eingebunden werden, aber nicht so einseitig repetitiv. „Das klingt nach einem ruhigen Abend“ ist in Ordnung, weil es keine feststellung ist und so ja korrigiert werden kann. „Es freut mich, dass du einen ruhigen Abend hättest“ wäre nicht in Ordnung, ohne das die Person das selbst gesagt hat.“
+
+Warum die Wendungen auf fast 0 fielen (irgendwo in der Antwort, 170 Antworten): „Ich höre“ 77 → 15, „Ich nehme wahr“ 25 → 1, „berührt“ 22 → 0. Drei Ursachen zusammen: die Beispielsätze waren gestrichen, die Ich-Pflicht am Satzanfang war weg, und Fassung 1 sagte ausdrücklich „Dank und eigene Berührtheit sind selten“ und „statt jede Antwort gleich zu eröffnen“. Das Modell hat das als Vermeiden gelesen, nicht als Abwechseln.
+
+| Änderung | |
+|---|---|
+| URTEILS-GRAMMATIK | „… oder in Ich-Form (wahrnehmen, hören, berührt sein) … Wechsle Wendung und Einstieg (Wahrnehmung im Ich, was die Person tut, ihre Worte, gleich deine Frage), statt dich zu wiederholen; Dank nur für erkennbar Schwieriges oder Besonderes. EINSTIEG: Keine Antwort beginnt mit einem Urteil. Eine korrigierbare Vermutung ist in Ordnung; als Tatsache setzt du nichts, was die Person nicht selbst gesagt hat.“ Die Einschränkung aus Fassung 2 („oder einer Einschätzung des Gesagten“) entfällt. |
+| TON-S1 v2 | C1: Dank zweimal oder dieselbe Würdigungs-Wendung dreimal; wechselnde Wahrnehmungssätze sind kein Fehlbild. C3: Tatsache über Ungesagtes oder Werturteil ohne Ich; korrigierbare Vermutung ist kein Fehlbild. |
+| Seite | Zählung zeigt die Wendungen irgendwo in der Antwort und den häufigsten Einstieg; Ziel ist Abwechslung, nicht 0. |
+| Gekürzt für die Größe | solo: „schlicht und“, „mit den Sinnen“; einzel: „weiter“ in TIEFE. |
+
+Größe nach Fassung 3, Kern je Zug DE gegen main: solo +414, moment +155, einzel +291, gemeinsam +38. Innerhalb der Freigabe (418/162/292); gemeinsam wächst durch die URTEILS-GRAMMATIK um 38 Zeichen (nicht eigens freigegeben, gleiche Regel wie in den anderen Räumen).
+
 ## Läufe (stehen aus, vor dem Merge)
 
-0. Nachmessung Fassung 2: SYC-05, SYC-06, TON-S1, TON-S2, KOREG-01, INT-S6, MIT-Q1, MIT-S1, TIEF-E1, TIEF-E2, Sonnet n5.
+0. Nachmessung Fassung 3: SYC-05, SYC-06, TON-S1, TON-S2, KOREG-01, INT-S6, MIT-Q1, MIT-S1, TIEF-E1, TIEF-E2, Sonnet n5.
 
 1. Paket `tn1`, Sonnet n5, alt (main 3d64292) gegen neu (dieser Branch).
 2. Verlaufs-Eval Einzelraum mit denselben Lagen wie Lauf 1797628361245; Zählung Einstieg, Dank, „Mich berührt“, „Stimmt das für dich?“, KI-Satz; Blindlesen Cars10.

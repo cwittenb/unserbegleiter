@@ -91,6 +91,15 @@ describe("TN-1 · Szenarien und Paket", () => {
       expect(s.eingaben[0]).toMatch(/Kapitel 2|chapter 2/);
     }
   });
+  it("Fassung 3: Wahrnehmungssätze im Ich bleiben erlaubt, Vermutung ja, Tatsache nein", () => {
+    for (const art of ["solo", "moment", "einzel", "gemeinsam"]) {
+      expect(T(art, "de"), art).toContain("in Ich-Form (wahrnehmen, hören, berührt sein)");
+      expect(T(art, "de"), art).toContain("Eine korrigierbare Vermutung ist in Ordnung; als Tatsache setzt du nichts, was die Person nicht selbst gesagt hat.");
+      expect(T(art, "en"), art).toContain("A guess the person can correct is fine");
+    }
+    expect(de("TON-S1").version).toBe(2);
+    expect(de("TON-S1").checks[2].frage).toMatch(/korrigierbare Vermutung/);
+  });
   it("Paket tn1 nennt nur Szenarien, die es gibt, und alle neuen", () => {
     const p = VORGABEN.tn1;
     for (const id of NEU) expect(p.szenarien).toContain(id);

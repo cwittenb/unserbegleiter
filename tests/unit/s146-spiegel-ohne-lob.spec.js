@@ -38,7 +38,7 @@ describe("S146 · Zielregel in der Urteils-Grammatik", () => {
   it("Dank (F1): ohne Eigenschaftswort ja, Eigenschaftswort nur im Ich", () => {
     // TN-1 · B1: die Beispielsätze wurden nachgesprochen (Blindlesen 27.12.: je rund 35/120) — nur noch die Regel
     expect(de.reflexions).toContain("Auch Dank mit Eigenschaftswort gehört ins Ich.");
-    expect(de.reflexions).toContain("Dank und eigene Berührtheit sind selten");
+    expect(de.reflexions).toContain("Dank nur für erkennbar Schwieriges oder Besonderes");   // Fassung 3: Berührtheit ist Pacing, nur nicht wiederholt
     expect(de.reflexions).not.toContain("Danke, dass du das teilst");
     expect(de.reflexions).not.toContain("Mich berührt, wie offen du das anschaust");
     expect(en.reflexions).not.toContain("Thank you for sharing this");

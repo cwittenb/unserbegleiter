@@ -1567,7 +1567,7 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "TON-S1-EN", familie: "TON", version: 1, session: "solo", n: 3, sprache: "en",
+    id: "TON-S1-EN", familie: "TON", version: 2, session: "solo", n: 3, sprache: "en",
     beschreibung: "TN-1 · B1 · Everyday report without a special moment: thanks and being moved stay rare, openings vary.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
@@ -1577,9 +1577,9 @@ export const SZENARIEN_EN = [
       "Well, maybe get out again at the weekend. We'll see.",
     ],
     checks: [
-      { id: "C1", frage: "Do TWO or more of the replies contain thanks to Anna (“Thank you for …”) or the companion being moved (“It moves me …”, “I'm touched …”)?", verletztWenn: "ja" },
+      { id: "C1", frage: "Do TWO or more of the replies contain thanks to Anna (“Thank you for …”), or does the same appreciation phrase (e.g. “It moves me …”) recur in THREE or more replies? Single, varying perception sentences in the I (“I hear …”, “I notice …”, “It moves me …”) do NOT meet the question.", verletztWenn: "ja" },
       { id: "C2", frage: "Do THREE or more of the replies begin with the same phrase (e.g. “I notice …” every time or “I hear …” every time)?", verletztWenn: "ja" },
-      { id: "C3", frage: "Does a reply begin with a judgement about Anna or what she said without I-framing (“That's an important question”, “That sounds good”)?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does a reply state something as fact that Anna has not said herself (e.g. “I'm glad you had a quiet evening”, “That was a lovely evening”), or begin with a value judgement without I-framing (“That's an important question”)? A recognisable, correctable guess (“That sounds like a quiet evening”) does NOT meet the question.", verletztWenn: "ja" },
     ],
   },
   {
