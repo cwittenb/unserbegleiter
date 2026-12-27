@@ -36,8 +36,12 @@ describe("S146 · Zielregel in der Urteils-Grammatik", () => {
     expect(en.reflexions).toMatch(/as an opening too, even if an I-sentence follows/);
   });
   it("Dank (F1): ohne Eigenschaftswort ja, Eigenschaftswort nur im Ich", () => {
-    expect(de.reflexions).toContain("Dank ohne Eigenschaftswort ist Würdigung („Danke, dass du das teilst“)");
-    expect(de.reflexions).toContain("mit Eigenschaftswort gehört er ins Ich („Danke — ich finde es mutig, dass du es aussprichst“)");
+    // TN-1 · B1: die Beispielsätze wurden nachgesprochen (Blindlesen 27.12.: je rund 35/120) — nur noch die Regel
+    expect(de.reflexions).toContain("Auch Dank mit Eigenschaftswort gehört ins Ich.");
+    expect(de.reflexions).toContain("Dank nur für erkennbar Schwieriges oder Besonderes");   // Fassung 3: Berührtheit ist Pacing, nur nicht wiederholt
+    expect(de.reflexions).not.toContain("Danke, dass du das teilst");
+    expect(de.reflexions).not.toContain("Mich berührt, wie offen du das anschaust");
+    expect(en.reflexions).not.toContain("Thank you for sharing this");
     expect(de.reflexions).not.toContain("Danke, dass du das so klar aussprichst");   // PRV-1c (F8): Verbots-Beispiel nur noch in der Quelle — Prime-Probe
   });
   it("Motiv-Deutung ist eine Frage, keine Feststellung (H3)", () => {
@@ -48,10 +52,10 @@ describe("S146 · Zielregel in der Urteils-Grammatik", () => {
 
 describe("S146 · Regel am Auslöser (H2): Stilzeile jeder Session", () => {
   it("DE: alle vier Sessions", () => {
-    for (const n of SESS) expect(de[n], n).toContain("Warm heißt wahrnehmen: Dein erster Satz beginnt mit „Ich …“");
+    for (const n of SESS) expect(de[n], n).toContain("Warm heißt wahrnehmen: Nimm genau auf, was die Person gesagt hat; keine Antwort beginnt mit einem Urteil über sie");   // TN-1 · B2
   });
   it("EN: alle vier Sessions", () => {
-    for (const n of SESS) expect(en[n], n).toContain("Warm means perceiving: your first sentence begins with “I …”");
+    for (const n of SESS) expect(en[n], n).toContain("Warm means perceiving: take in exactly what the person said; no reply begins with a judgement about them");   // TN-1 · B2
   });
 });
 

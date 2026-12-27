@@ -13,7 +13,10 @@ import { SZENARIEN } from "../../evals/szenarien/start-katalog.js";
 const DE = bausteine.bedeutsameMomente, EN = bausteineEn.bedeutsameMomente;
 const alt = sprache => {
   const quelle = execFileSync("git", ["show", "e2a4d08:core/korpus/" + sprache + "/bausteine/wissen/bedeutsameMomente.md"], { encoding: "utf8" });
-  return quelle.replace(/<!--[\s\S]*?-->/g, "").replace(/[ \t]{2,}/g, " ").trim();
+  return quelle.replace(/<!--[\s\S]*?-->/g, "").replace(/[ \t]{2,}/g, " ").trim()
+    // TN-1 · B1: die Formel-Liste der Ich-Rahmung ist bewusst gestrichen (wurde nachgesprochen); sonst wörtlich gleich
+    .replace(': "Ich empfinde …", "Mich berührt …", "Bei mir kommt an …" — wähle', " — wähle")
+    .replace(': "I experience …", "It touches me …", "What arrives with me …" — pick', " — pick");
 };
 const teil1 = (t, marke) => t.slice(0, t.indexOf(marke));
 

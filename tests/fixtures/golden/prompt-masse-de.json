@@ -8,11 +8,11 @@
   },
   "sessions": {
     "solo": {
-      "zeichen": 43853,
-      "tokenSchaetzung": 12898,
+      "zeichen": 44268,
+      "tokenSchaetzung": 13020,
       "zeilen": 75,
       "langeZeilen": 20,
-      "capsWoerter": 204,
+      "capsWoerter": 203,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
@@ -27,11 +27,11 @@
       }
     },
     "moment": {
-      "zeichen": 36718,
-      "tokenSchaetzung": 10799,
+      "zeichen": 36874,
+      "tokenSchaetzung": 10845,
       "zeilen": 62,
       "langeZeilen": 18,
-      "capsWoerter": 172,
+      "capsWoerter": 171,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
@@ -46,9 +46,9 @@
       }
     },
     "einzel": {
-      "zeichen": 34637,
-      "tokenSchaetzung": 10187,
-      "zeilen": 74,
+      "zeichen": 34925,
+      "tokenSchaetzung": 10272,
+      "zeilen": 75,
       "langeZeilen": 21,
       "capsWoerter": 77,
       "genauWoerter": 0,
@@ -65,11 +65,11 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 33030,
-      "tokenSchaetzung": 9715,
+      "zeichen": 33065,
+      "tokenSchaetzung": 9725,
       "zeilen": 64,
       "langeZeilen": 16,
-      "capsWoerter": 102,
+      "capsWoerter": 101,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
@@ -84,11 +84,11 @@
       }
     },
     "qualitytime": {
-      "zeichen": 4037,
-      "tokenSchaetzung": 1187,
+      "zeichen": 4153,
+      "tokenSchaetzung": 1221,
       "zeilen": 11,
       "langeZeilen": 2,
-      "capsWoerter": 15,
+      "capsWoerter": 14,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,
