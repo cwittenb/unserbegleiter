@@ -67,6 +67,7 @@ const ORDNUNG = [
   "notFrage",
   "gewaltNichtEinfuehren",
   "endSignal",
+  "begruessungLage",   // BG-1
   "abschlussPflichten",
 ];
 

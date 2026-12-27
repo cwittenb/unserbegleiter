@@ -60,9 +60,9 @@
     "solo": {
       "anfang": {
         "kern": 18912,
-        "modul": 2443,
+        "modul": 3372,
         "karten": 0,
-        "gesamt": 21355
+        "gesamt": 22284
       },
       "mitte": {
         "kern": 18912,
@@ -86,9 +86,9 @@
     "moment": {
       "anfang": {
         "kern": 25063,
-        "modul": 5955,
+        "modul": 6948,
         "karten": 0,
-        "gesamt": 31018
+        "gesamt": 32011
       },
       "mitte": {
         "kern": 25063,

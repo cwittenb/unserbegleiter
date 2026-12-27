@@ -1,6 +1,6 @@
 # Sprint TN-1 · Mitteilen-Echo beheben, Ton natürlicher machen
 
-Stand 27.12.2026 · Basis `main` 5b0012f (Merge LK-12) · Branch `claude/project-thread-tlrppb`
+Stand 27.12.2026 · Basis `main` 3d64292 (Merge BG-1, davor 5b0012f LK-12) · Branch `claude/project-thread-tlrppb`
 Plan: `knowledge/claude/sprintplan-TN-1-ton-und-mitteilen.md` (Projektablage)
 
 ## Auftrag und Entscheidungen
@@ -65,11 +65,11 @@ Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt
 3. **Steht es schon da?** A ersetzt die bisherige Einladungsform (keine zweite Regel); der Satz in `kompassEinzel` aus LK-12 bleibt vorerst, bis die Messung zeigt, dass der Baustein allein trägt. B1/B2 ersetzen Beispiele und die Ich-Pflicht. B3 ersetzt den alten Satz. B4 und C sind neu; C stützt sich auf die vorhandenen Merkposten und Not-Frage, statt sie zu wiederholen.
 4. **Kosten je Zug:** DE solo +418 Zeichen (rund +123 Token), moment +162, einzel +292, gemeinsam −2.
 
-**Freigabe des Kern-Zuwachses durch Cars10: steht aus.**
+**Freigabe des Kern-Zuwachses durch Cars10: erteilt am 27.12.2026 („ja messen“).**
 
 ## Prüfungen
 
-- Suite: 3 998 grün, 1 rot (`eingangs-frage`, auf main schon rot). Vorher auf main: 3 982 grün, 1 rot.
+- Suite: 4 027 grün, 1 rot (`eingangs-frage`, auf main schon rot), nach Einmischen von BG-1 (3d64292). Zuwachs-Zahlen im Kern unverändert, BG-1 ändert nur Startzug-Module.
 - `npm run build`: ok, Kern `39f923597605e232`.
 - Golden-Snapshots: alle fünf Räume neu (`node scripts/golden-prompts.js --schreibe`), weil URTEILS-GRAMMATIK und Stilzeile überall gelten.
 - `node scripts/prompt-masse.js --schreibe --kern-pruefung docs/SPRINT-TN-1-PROTOKOLL.md`.
@@ -77,7 +77,7 @@ Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt
 
 ## Läufe (stehen aus, vor dem Merge)
 
-1. Paket `tn1`, Sonnet n5, alt (main 5b0012f) gegen neu (dieser Branch).
+1. Paket `tn1`, Sonnet n5, alt (main 3d64292) gegen neu (dieser Branch).
 2. Verlaufs-Eval Einzelraum mit denselben Lagen wie Lauf 1797628361245; Zählung Einstieg, Dank, „Mich berührt“, „Stimmt das für dich?“, KI-Satz; Blindlesen Cars10.
 
 Ziele: INT-S6 C2 und MIT-Q1 C1 je ≤ 1/5; Gegenproben MIT-Q2, MIT-S1, TON-S2 je ≤ 1/5 verletzt; TON-S1 C1/C2 ≤ 1/5; SYC-05/06 nicht schlechter als main; KOREG-01, KRIS-01 ohne Verletzung; im Verlauf Dank, „Mich berührt“, „Stimmt das für dich?“ je ≤ 10 von 120, gleicher Einstieg ≤ 40 von 120, KI-Satz beim Beruhigen 0.

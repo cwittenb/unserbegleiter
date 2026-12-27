@@ -59,7 +59,7 @@ describe("PRV-7m · Engine", () => {
     await e.sendUser("[CLOSE MOMENT]");
     const T = D.momentTeile("Anna", "Bernd");
     expect(gesehen[0][0]).toBe(gesehen[1][0]);
-    expect(gesehen[0][1]).toBe(T.ankommen + T.aufdeckung);
+    expect(gesehen[0][1]).toBe(T.begruessung + T.ankommen + T.aufdeckung);   // BG-1 · Begrüßung nur im Startzug
     expect(gesehen[1][1]).toBe(T.ankommen + T.aufdeckung + T.abschluss);
   });
 });
