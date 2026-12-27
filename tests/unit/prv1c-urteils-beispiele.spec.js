@@ -38,7 +38,7 @@ for (const sprache of ["de", "en"]) {
       });
     }
     it("die positive Eröffnungsregel steht in jeder Gesprächs-Session", () => {
-      const anker = sprache === "de" ? "Dein erster Satz beginnt mit „Ich …“" : "your first sentence begins with “I …”";
+      const anker = sprache === "de" ? "keine Antwort beginnt mit einem Urteil über sie" : "no reply begins with a judgement about them";   // TN-1 · B2: Richtung statt Ich-Pflicht
       for (const art of ["solo", "moment", "einzel", "gemeinsam"]) expect(baueSystemText(art, KTX, { sprache }), art).toContain(anker);
     });
   });

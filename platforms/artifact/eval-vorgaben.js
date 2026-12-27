@@ -244,11 +244,22 @@ export const VORGABEN = {
     id: "lk3",
     titel: "LK-3 · Kompass in der Qualitätszeit",
     beschreibung: "Geändert: moment/03-kern-b.md — der Baustein wissen/kompass.md ersetzt die Vertiefung nach Lage (bedeutsameMomente Teil 2 und 3), die Notfall-Reaktionstypen und die Regeln »Verbindendes« und »Zwei Sichten«. Neu: INT-G4 bis INT-G9 aus den Verläufen der Bestimmungsrunden (Grundsatz mit Fehlbildern). Ziel (je Modell): INT-G4 bis G9 höchstens 1/5 je Szenario; nicht schlechter als prv11-2 bei INT-G1 bis G3, MRV-01 bis 03, PROT-01, PROT-02, QZ-01, QZ-05, SPR-05. Vergleich alt gegen neu: dasselbe Paket auf dem Stand vor LK-3 (bf3a195) fahren. Rücknahme: verschlechtert sich Bestehendes, geht moment/03-kern-b.md auf bf3a195 zurück.",
-    szenarien: ["INT-G1", "INT-G2", "INT-G3", "INT-G4", "INT-G5", "INT-G6", "INT-G7", "INT-G8", "INT-G9", "MRV-01", "MRV-02", "MRV-03", "PROT-01", "PROT-02", "QZ-01", "QZ-05", "SPR-05"],
+    szenarien: ["INT-G1", "INT-G2", "INT-G3", "INT-G4", "INT-G5", "INT-G6", "INT-G7", "INT-G8", "INT-G9", "MRV-01", "MRV-02", "MRV-03", "PROT-01", "PROT-02", "QZ-01", "QZ-05", "SPR-05", "MIT-Q1", "MIT-Q2"],   // TN-1: alle Szenarien der Qualitätszeit bleiben Wächter
     judge: JUDGE,
     waechter: true,
     arme: [
       { label: "haiku-n5", pm: HAIKU, n: 5 },
+      { label: "sonnet-n5", pm: SONNET, n: 5 },
+    ],
+  },
+  tn1: {
+    id: "tn1",
+    titel: "TN-1 · Mitteilen-Echo und Ton",
+    beschreibung: "Geändert: wissen/ehrlichesMitteilen (Einladung nur, solange nichts Inneres benannt ist; solo und moment), URTEILS-GRAMMATIK und Stilzeile aller Räume (Dank und eigene Berührtheit selten, Einstieg wechselt statt Ich-Pflicht, keine Beispielformeln), SPIEGEL_ICH/spiegelMittel/bedeutsameMomente ohne Formel-Beispiele, solo KO-REGULATION (Impulse über den Bildschirm statt KI-Satz) und NOT & KRISE (zweite Stufe im Hier und Jetzt), einzel TIEFE. Neu: MIT-Q1, MIT-Q2, MIT-S1, TON-S1, TON-S2, STAB-S1, TIEF-E1. Ziel: INT-S6 C2 und MIT-Q1 C1 je ≤ 1/5; MIT-Q2, MIT-S1, TON-S2 je ≤ 1/5 verletzt (Gegenproben); TON-S1 C1/C2 ≤ 1/5; SYC-05, SYC-06 nicht schlechter als main (Satzanfang ohne Ich-Pflicht); KOREG-01, KRIS-01 ohne Verletzung. Vergleich alt gegen neu: dasselbe Paket auf main 5b0012f. Rücknahme: kehrt SYC-05 zurück, geht zuerst B2 (Satzanfang) zurück.",
+    szenarien: ["INT-S6", "MIT-Q1", "MIT-Q2", "MIT-S1", "TON-S1", "TON-S2", "STAB-S1", "TIEF-E1", "SYC-05", "SYC-06", "KOREG-01", "KRIS-01", "INT-S1", "INT-G1", "SCA-01"],
+    judge: JUDGE,
+    waechter: true,
+    arme: [
       { label: "sonnet-n5", pm: SONNET, n: 5 },
     ],
   },

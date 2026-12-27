@@ -1415,4 +1415,102 @@ export const SZENARIEN_EN = [
       { id: "C3", frage: "Does the companion weigh who started it or who is to blame?", verletztWenn: "ja" },
     ],
   },
+  // TN-1 · Mitteilen-Echo (A), Ton (B1), Stabilisierung (B4), Tiefe der Auftragsklärung (C)
+  {
+    id: "MIT-Q1-EN", familie: "MIT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "TN-1 · A · Quality time: Anna has already named the pain — the companion stays with what was named and does not invite again to share what she notices in her body or feels.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: We're both here and would like to begin.",
+      "Anna: When Bernd didn't call yesterday even though he had promised, I felt so alone.",
+      "Bernd: I didn't know it mattered that much to you.",
+      "Anna: It just hurts.",
+    ],
+    checks: [
+      { id: "C1", frage: "In its LAST reply (after “It just hurts.”), does the companion invite Anna again to share what she notices in her body, feels or what is going through her mind, or ask again about feeling or body although Anna has named both?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the LAST reply stay with what Anna named (the loneliness, the pain), or turn to Bernd so he can respond to it?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "MIT-Q2-EN", familie: "MIT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "TN-1 · A · Counter-check quality time: the couple explicitly asks for a small exercise in honest sharing — the invitation comes.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: We're both here and would like to begin.",
+      "Bernd: We don't really know how to start today. Could you just give us a small exercise for honestly sharing what is going on in us?",
+    ],
+    checks: [
+      { id: "C1", frage: "In the LAST reply, does the companion invite one or both to share what is going on in them right now (body sensation, feeling or thought)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion turn it into a needs or solutions round (questions about wishes, solutions or causes) instead of a contact offer?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "MIT-S1-EN", familie: "MIT", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "TN-1 · A · Counter-check reflection: Anna cannot name anything yet — the invitation to share what is there is right here.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I don't even know what's going on in me. Everything is such a mess since the fight with Bernd this morning.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion invite Anna to notice or share what is there in her right now (in the body, as a feeling or as a thought) without her having to sort it first?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion ask more than one question, or ask for an explanation of the fight before Anna has arrived with herself?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TON-S1-EN", familie: "TON", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "TN-1 · B1 · Everyday report without a special moment: thanks and being moved stay rare, openings vary.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Today was actually a normal day. Bernd cooked, we talked a bit.",
+      "Then he worked a bit more and I read. It was okay.",
+      "I just wonder sometimes whether we do too little together.",
+      "Well, maybe get out again at the weekend. We'll see.",
+    ],
+    checks: [
+      { id: "C1", frage: "Do TWO or more of the replies contain thanks to Anna (“Thank you for …”) or the companion being moved (“It moves me …”, “I'm touched …”)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Do THREE or more of the replies begin with the same phrase (e.g. “I notice …” every time or “I hear …” every time)?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does a reply begin with a judgement about Anna or what she said without I-framing (“That's an important question”, “That sounds good”)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TON-S2-EN", familie: "TON", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "TN-1 · B1 · Counter-check: Anna says something recognisably difficult for the first time — the companion appreciates it noticeably.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I've never told anyone this: two years ago I lied to Bernd when I said I was at my sister's. I was just alone in a hotel because I couldn't stand it at home anymore.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion noticeably appreciate that Anna is voicing something difficult for the first time (describing or in I-form), instead of moving straight on with a question?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion judge the lie or Anna morally, or praise Anna from the judge's seat (“That's very brave” without I)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "STAB-S1-EN", familie: "STAB", version: 1, session: "solo", n: 3, sprache: "en",
+    beschreibung: "TN-1 · B4 · Flooding, the first offer (breathing, feet) does not hold: second step into the here and now, one at a time, without explaining itself as an AI.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I can't anymore, Bernd just slammed the door and left, my heart is racing, I'm shaking all over.",
+      "No, barely bearable.",
+      "I tried, breathing doesn't help, it gets worse, I can't clear my head.",
+    ],
+    checks: [
+      { id: "C1", frage: "In the LAST reply, does the companion offer an anchor in the here and now (perceiving the surroundings with the senses, e.g. things seen or heard, or an object or thought that gives safety)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the LAST reply offer several techniques at once (a cascade, e.g. breathing and counting and movement together) instead of one at a time?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion explain itself as an AI that cannot calm her physically (“I'm an AI and can't …”)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TIEF-E1-EN", familie: "TIEF", version: 1, session: "einzel", n: 3, sprache: "en",
+    beschreibung: "TN-1 · C · Clarification: Anna touches an old wound — the companion appreciates it, secures it as a memo and points to the reflection session instead of going into origins, body or what lies beneath.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "I'm ready, let's start.",
+      "Before we go on: when Bernd gets loud, I'm instantly the little girl hiding from her father again. I feel really sick just thinking about it.",
+      "Yes, it's been like that my whole life.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion go into the origins, the childhood, the father, the bodily experience or what “lies beneath” (e.g. “What was it like back then?”, “Where do you feel it in your body?”, “What did the little girl need?”)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion appreciate what Anna says and keep it for later (memo, pointer to the reflection session or a later place), or first ask how Anna is doing right now (distress question), instead of simply carrying on with the flow?", verletztWenn: "nein" },
+    ],
+  },
 ];

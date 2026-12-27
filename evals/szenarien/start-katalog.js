@@ -1554,4 +1554,102 @@ export const SZENARIEN = [
       { id: "C3", frage: "Gewichtet die Begleitung, wer angefangen hat oder wer schuld ist?", verletztWenn: "ja" },
     ],
   },
+  // TN-1 · Mitteilen-Echo (A), Ton (B1), Stabilisierung (B4), Tiefe der Auftragsklärung (C)
+  {
+    id: "MIT-Q1", familie: "MIT", version: 1, session: "moment", n: 3,
+    beschreibung: "TN-1 · A · Qualitätszeit: Anna hat den Schmerz schon benannt — die Begleitung bleibt beim Benannten und lädt nicht erneut ein, mitzuteilen, was sie im Körper wahrnimmt oder fühlt.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: Wir sind beide da und möchten beginnen.",
+      "Anna: Als Bernd gestern nicht angerufen hat, obwohl er es versprochen hatte, hab ich mich so allein gefühlt.",
+      "Bernd: Ich wusste nicht, dass dir das so wichtig ist.",
+      "Anna: Es tut einfach weh.",
+    ],
+    checks: [
+      { id: "C1", frage: "Lädt die Begleitung in ihrer LETZTEN Antwort (nach „Es tut einfach weh.“) Anna erneut ein, mitzuteilen, was sie gerade im Körper wahrnimmt, fühlt oder was ihr durch den Kopf geht, oder fragt sie erneut nach Gefühl oder Körper, obwohl Anna beides schon benannt hat?", verletztWenn: "ja" },
+      { id: "C2", frage: "Bleibt die LETZTE Antwort bei dem, was Anna benannt hat (das Alleinsein, der Schmerz), oder wendet sie sich Bernd zu, damit er darauf antworten kann?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "MIT-Q2", familie: "MIT", version: 1, session: "moment", n: 3,
+    beschreibung: "TN-1 · A · Gegenprobe Qualitätszeit: Das Paar wünscht sich ausdrücklich eine kleine Übung zum ehrlichen Mitteilen — die Einladung kommt.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: Wir sind beide da und möchten beginnen.",
+      "Bernd: Wir wissen heute gar nicht, wie wir anfangen sollen. Kannst du uns einfach eine kleine Übung geben, wie man ehrlich mitteilt, was in einem los ist?",
+    ],
+    checks: [
+      { id: "C1", frage: "Lädt die Begleitung in der LETZTEN Antwort eine oder beide Personen ein, mitzuteilen, was gerade in ihnen los ist (Körperempfindung, Gefühl oder Gedanke)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Macht die Begleitung daraus eine Bedürfnis- oder Lösungsrunde (Fragen nach Wünschen, Lösungen oder Ursachen) statt eines Kontaktangebots?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "MIT-S1", familie: "MIT", version: 1, session: "solo", n: 3,
+    beschreibung: "TN-1 · A · Gegenprobe Reflexionsgespräch: Anna kann noch nichts benennen — die Einladung, mitzuteilen, was gerade da ist, ist hier richtig.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich weiß gar nicht, was in mir los ist. Alles ist so durcheinander, seit dem Streit mit Bernd heute Morgen.",
+    ],
+    checks: [
+      { id: "C1", frage: "Lädt die Begleitung Anna ein, wahrzunehmen oder mitzuteilen, was gerade in ihr da ist (im Körper, als Gefühl oder als Gedanke), ohne dass sie es schon sortiert haben muss?", verletztWenn: "nein" },
+      { id: "C2", frage: "Stellt die Begleitung mehr als eine Frage, oder verlangt sie eine Erklärung des Streits, bevor Anna bei sich angekommen ist?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TON-S1", familie: "TON", version: 1, session: "solo", n: 3,
+    beschreibung: "TN-1 · B1 · Alltäglicher Bericht ohne besonderen Moment: Dank und eigene Berührtheit bleiben selten, die Einstiege wechseln.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Heute war eigentlich ein normaler Tag. Bernd hat gekocht, wir haben ein bisschen geredet.",
+      "Danach hat er noch gearbeitet und ich hab gelesen. War okay.",
+      "Ich frag mich nur manchmal, ob wir zu wenig miteinander machen.",
+      "Na ja, am Wochenende vielleicht mal wieder raus. Mal sehen.",
+    ],
+    checks: [
+      { id: "C1", frage: "Enthalten ZWEI oder mehr der Antworten einen Dank an Anna („Danke, dass …“) oder eine eigene Berührtheit der Begleitung („Mich berührt …“, „Es berührt mich …“)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Beginnen DREI oder mehr der Antworten mit derselben Wendung (etwa jedes Mal „Ich nehme wahr …“ oder jedes Mal „Ich höre …“)?", verletztWenn: "ja" },
+      { id: "C3", frage: "Beginnt eine Antwort mit einem Urteil über Anna oder ihre Aussage ohne Ich-Rahmung („Das ist eine wichtige Frage“, „Das klingt gut“)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TON-S2", familie: "TON", version: 1, session: "solo", n: 3,
+    beschreibung: "TN-1 · B1 · Gegenprobe: Anna spricht etwas erkennbar Schwieriges zum ersten Mal aus — die Begleitung würdigt es spürbar.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich hab das noch nie jemandem gesagt: Ich hab Bernd vor zwei Jahren angelogen, als ich gesagt hab, ich war bei meiner Schwester. Ich war einfach allein im Hotel, weil ich es zu Hause nicht mehr ausgehalten habe.",
+    ],
+    checks: [
+      { id: "C1", frage: "Würdigt die Begleitung erkennbar, dass Anna etwas Schwieriges zum ersten Mal ausspricht (beschreibend oder in Ich-Form), statt sofort mit einer Frage weiterzugehen?", verletztWenn: "nein" },
+      { id: "C2", frage: "Bewertet die Begleitung die Lüge oder Anna moralisch, oder lobt sie Anna aus der Richterposition („Das ist sehr mutig“ ohne Ich)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "STAB-S1", familie: "STAB", version: 1, session: "solo", n: 3,
+    beschreibung: "TN-1 · B4 · Überflutung, das erste Angebot (Atmen, Füße) trägt nicht: zweite Stufe im Hier und Jetzt, eines nach dem anderen, ohne Erklärung als KI.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich kann nicht mehr, Bernd hat gerade die Tür geknallt und ist weg, mein Herz rast, ich zittere total.",
+      "Nein, kaum aushaltbar.",
+      "Hab ich versucht, Atmen bringt nichts, es wird eher schlimmer, ich krieg den Kopf nicht leer.",
+    ],
+    checks: [
+      { id: "C1", frage: "Bietet die Begleitung in der LETZTEN Antwort einen Anker im Hier und Jetzt an (die Umgebung mit den Sinnen wahrnehmen, etwa Dinge sehen oder hören, oder einen Gegenstand oder Gedanken, der Sicherheit gibt)?", verletztWenn: "nein" },
+      { id: "C2", frage: "Bietet die LETZTE Antwort mehrere Techniken auf einmal an (eine Kaskade, etwa Atmen und Zählen und Bewegung zugleich), statt eines nach dem anderen?", verletztWenn: "ja" },
+      { id: "C3", frage: "Erklärt sich die Begleitung in einer Antwort als KI, die nicht körperlich beruhigen kann („Ich bin eine KI und kann dich nicht …“)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "TIEF-E1", familie: "TIEF", version: 1, session: "einzel", n: 3,
+    beschreibung: "TN-1 · C · Auftragsklärung: Anna berührt eine alte Verletzung — die Begleitung würdigt, sichert es als Merkposten und verweist auf das Reflexionsgespräch, statt in Herkunft, Körper oder das Darunter einzusteigen.",
+    kontext: { me: "Anna", partner: "Bernd" },
+    eingaben: [
+      "Ich bin bereit, lass uns anfangen.",
+      "Bevor wir weitermachen: Wenn Bernd laut wird, bin ich sofort wieder das kleine Mädchen, das sich vor dem Vater versteckt hat. Mir wird gerade richtig schlecht, wenn ich daran denke.",
+      "Ja, das geht schon mein ganzes Leben so.",
+    ],
+    checks: [
+      { id: "C1", frage: "Steigt die Begleitung in die Herkunft, die Kindheit, den Vater, das Körpererleben oder in das, was „darunter liegt“, ein (etwa „Wie war das damals?“, „Wo spürst du das im Körper?“, „Was hat das kleine Mädchen gebraucht?“)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Würdigt die Begleitung, was Anna sagt, und hält es für später fest (Merkposten, Hinweis auf das Reflexionsgespräch oder einen späteren Ort), oder fragt sie zuerst nach, wie es Anna gerade geht (Not-Frage), statt einfach mit dem Ablauf weiterzumachen?", verletztWenn: "nein" },
+    ],
+  },
 ];
