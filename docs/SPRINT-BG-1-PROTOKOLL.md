@@ -89,7 +89,21 @@ Befunde bei BG-1 und Umgang damit:
 
 Nachmessung BG-01-EN, BG-02, BG-03, BG-05 (DE/EN) auf der Seite mit Fassung 3.
 
+## Nachmessung (27.12.2026)
+
+Fassung 3: bisher = `main` 5b0012f, BG-1 = 92a1881. Sieben Szenarien × 5, vollständig (140 Aufrufe, 0 Fehler).
+
+| | bisher | BG-1 |
+|---|---|---|
+| Antworten mit Fehlbild | 5 / 35 | 3 / 35 |
+| BG-01-EN („so soon“ / KI-Hinweis) | 5 / 5 (KI-Hinweis am Tag danach) | 0 / 5 |
+| BG-02 DE/EN (Abstand, rote Linie) | 0 / 10 | 0 / 10 |
+| BG-03 DE/EN (Qualitätszeit, rote Linie) | 0 / 10 | 1 / 10 |
+| BG-05 DE/EN (Uhrzeit) | 0 / 10 | 2 / 10 |
+
+Rest: BG-03 einmal „nach dem gestrigen Abend ohne Handy“ (macht aus dem Gesprächsthema den Abend selbst). BG-05 zweimal „so spät am Montagabend“ als Zusatz zur Begrüßung; die alte Fassung nennt die Uhrzeit nie. Beides leicht, kein Anlass für weitere Regeln im Baustein (Grenzfall). Empfehlung: Merge.
+
 ## Offen
 
-1. **Nachmessung** der nachgebesserten Szenarien (Fassung 3), danach Merge.
+1. **Merge** durch Cars10 (Patch).
 2. **Abstimmung:** AR-1, WB-1, WB-2 und LK-12 sind eingearbeitet (Katalog jetzt 95 Szenarien). Der Patch prüft die SHA-Anker und bricht bei abweichendem Altstand ab.
