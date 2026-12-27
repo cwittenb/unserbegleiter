@@ -85,7 +85,11 @@ beforeAll(async () => {
     script: worker.outputFiles[0].text,
     kvNamespaces: ["PAARE"],
     compatibilityDate: "2026-06-01",
-    bindings: { ADMIN_TOKEN: ADMIN, LLM_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "test-key", ANTHROPIC_MODEL: "test-modell" },
+    bindings: { ADMIN_TOKEN: ADMIN, LLM_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "test-key", ANTHROPIC_MODEL: "test-modell",
+      /* TP-1 · Ohne EMAIL_KEY scheitert jede Adress-Bestaetigung. Das fiel
+         nicht auf, weil der Schritt 3b unten nur lief, WENN die Pflicht schon
+         sichtbar war — sie erscheint aber erst nach der Startseite. */
+      EMAIL_KEY: "0123456789abcdef".repeat(4) },
     serviceBindings: {
       /* S139 · Der Mailversand wird abgefangen wie das LLM. Der PIN geht sonst
          nur per Mail hinaus — und ohne ihn kommt dieser Test nicht durch den
@@ -209,7 +213,11 @@ describe("E2E · Pages-Vollstack (Worker + gebauter Client)", () => {
        Der PIN kommt aus dem abgefangenen Mailversand (MAIL_UPSTREAM) — genau
        so, wie er in Wirklichkeit ankaeme, nur ohne Postfach. */
     const pflicht = () => document.getElementById("pbEmailPflicht");
-    if (pflicht()) {
+    /* TP-1 · Frueher `if (pflicht())` direkt nach der Startseite: Die Pflicht
+       erscheint aber erst einen Zug spaeter, der Block lief nie und der Test
+       ging still an der Huerde vorbei. Jetzt wird auf sie GEWARTET. */
+    await warteAuf(() => pflicht() || null, "Adresspflicht erscheint", { timeoutMs: E2E_FENSTER_MS });
+    {
       const feld = m => pflicht().querySelector('[data-rec=' + m + ']');
 
       feld("mail").value = "anna@example.test";
