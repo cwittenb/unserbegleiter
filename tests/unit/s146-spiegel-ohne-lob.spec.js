@@ -24,7 +24,7 @@ const en = Object.fromEntries(SESS.map(n => [n, EN[n + "Prompt"]("Anna", "Bernd"
 describe("S146 · Zielregel in der Urteils-Grammatik", () => {
   it("DE/EN: Würdigung ist Wahrnehmung — beschreibend oder Ich-Form", () => {
     expect(de.reflexions).toMatch(/URTEILS-GRAMMATIK: Würdigung ist Wahrnehmung\./);
-    expect(de.reflexions).toMatch(/beschreibend .* oder in Ich-Form/);
+    expect(de.reflexions).toMatch(/beschreib, was sie gerade tut .* oder sag deine Resonanz in Ich-Form/);   // TN-2
     expect(en.reflexions).toMatch(/JUDGEMENT GRAMMAR: appreciation is perception\./);
   });
   it("jedes „würdige“ meint diese Form (H1 Salienz)", () => {
@@ -52,10 +52,10 @@ describe("S146 · Zielregel in der Urteils-Grammatik", () => {
 
 describe("S146 · Regel am Auslöser (H2): Stilzeile jeder Session", () => {
   it("DE: alle vier Sessions", () => {
-    for (const n of SESS) expect(de[n], n).toContain("Warm heißt wahrnehmen: Nimm genau auf, was die Person gesagt hat; keine Antwort beginnt mit einem Urteil über sie");   // TN-1 · B2
+    for (const n of SESS) expect(de[n], n).toContain("Warm heißt genau aufnehmen, was die Person gesagt hat; keine Antwort beginnt mit einem Urteil über sie");   // TN-1 · B2, TN-2 (ohne „wahrnehmen“)
   });
   it("EN: alle vier Sessions", () => {
-    for (const n of SESS) expect(en[n], n).toContain("Warm means perceiving: take in exactly what the person said; no reply begins with a judgement about them");   // TN-1 · B2
+    for (const n of SESS) expect(en[n], n).toContain("Warm means taking in exactly what the person said; no reply begins with a judgement about them");   // TN-1 · B2, TN-2
   });
 });
 
