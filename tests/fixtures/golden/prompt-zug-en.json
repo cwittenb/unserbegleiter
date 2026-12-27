@@ -10,7 +10,7 @@
     "solo": 18759,
     "moment": 24446,
     "gemeinsam": 17194,
-    "einzel": 13014
+    "einzel": 12994
   },
   "kernZuwachs": [
     {
@@ -125,34 +125,34 @@
     },
     "einzel": {
       "anfang": {
-        "kern": 13014,
+        "kern": 12994,
         "modul": 4967,
         "karten": 0,
-        "gesamt": 17981
+        "gesamt": 17961
       },
       "kapitel1": {
-        "kern": 13014,
+        "kern": 12994,
         "modul": 4967,
         "karten": 0,
-        "gesamt": 17981
+        "gesamt": 17961
       },
       "kapitel2": {
-        "kern": 13014,
+        "kern": 12994,
         "modul": 3533,
         "karten": 0,
-        "gesamt": 16547
+        "gesamt": 16527
       },
       "kapitel3": {
-        "kern": 13014,
+        "kern": 12994,
         "modul": 2079,
         "karten": 0,
-        "gesamt": 15093
+        "gesamt": 15073
       },
       "kapitel4": {
-        "kern": 13014,
+        "kern": 12994,
         "modul": 8802,
         "karten": 0,
-        "gesamt": 21816
+        "gesamt": 21796
       }
     }
   }

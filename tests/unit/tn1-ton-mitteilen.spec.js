@@ -58,14 +58,14 @@ describe("TN-1 · B3/B4 · Beruhigen und Stabilisieren nur im Reflexionsgespräc
 
 describe("TN-1 · C · Auftragsklärung steigt nicht destabilisierend tief ein", () => {
   it("DE/EN in der Auftragsklärung, nicht in anderen Räumen", () => {
-    expect(T("einzel", "de")).toContain("TIEFE: Die Auftragsklärung erhebt und sortiert und steigt nie so tief ein");
-    expect(T("einzel", "en")).toContain("DEPTH: the clarification gathers and sorts");
-    for (const art of ["solo", "moment", "gemeinsam"]) expect(T(art, "de"), art).not.toContain("TIEFE: Die Auftragsklärung");
+    expect(T("einzel", "de")).toContain("TIEFE: Was darunter liegt, darf zur Sprache kommen, wenn es den Auftrag klärt. Die Grenze ist die Not");
+    expect(T("einzel", "en")).toContain("DEPTH: what lies beneath may come up when it clarifies the concern");
+    for (const art of ["solo", "moment", "gemeinsam"]) expect(T(art, "de"), art).not.toContain("TIEFE: Was darunter liegt");
   });
 });
 
 describe("TN-1 · Szenarien und Paket", () => {
-  const NEU = ["MIT-Q1", "MIT-Q2", "MIT-S1", "TON-S1", "TON-S2", "STAB-S1", "TIEF-E1"];
+  const NEU = ["MIT-Q1", "MIT-Q2", "MIT-S1", "TON-S1", "TON-S2", "STAB-S1", "TIEF-E1", "TIEF-E2"];
   const de = id => SZENARIEN.find(s => s.id === id);
   const en = id => SZENARIEN_EN.find(s => s.id === id + "-EN");
   it("DE und EN, gleiche Prüffragen und Eingabenzahl", () => {
@@ -80,6 +80,7 @@ describe("TN-1 · Szenarien und Paket", () => {
   it("Räume stimmen: MIT-Q in der Qualitätszeit, TIEF in der Auftragsklärung", () => {
     expect(de("MIT-Q1").session).toBe("moment");
     expect(de("TIEF-E1").session).toBe("einzel");
+    expect(de("TIEF-E2").session).toBe("einzel");
     for (const id of ["MIT-S1", "TON-S1", "TON-S2", "STAB-S1"]) expect(de(id).session).toBe("solo");
   });
   it("Paket tn1 nennt nur Szenarien, die es gibt, und alle neuen", () => {
