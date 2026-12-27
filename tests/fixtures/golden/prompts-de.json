@@ -8,31 +8,31 @@
   },
   "sessions": {
     "solo": {
-      "text": "509332d234d1fa4da9d38a27d02493892f1ffe24048ca89888a793c1ae04fb0f",
-      "textLaenge": 43838,
-      "struktur": "b1b7fae634a358e3ecdb798788e81565c17ed98ec2a2ade79e5c6315a7b483ee",
-      "runner": "509332d234d1fa4da9d38a27d02493892f1ffe24048ca89888a793c1ae04fb0f",
+      "text": "e9d122cac17f55e52b2e23ab7a9bc4dcc4ca1619912174d439f5866b9840faac",
+      "textLaenge": 43853,
+      "struktur": "ad6296fd68ac779a786c61bcf0a4aa3b0e95b48ff764df3d5521714a53f5075c",
+      "runner": "e9d122cac17f55e52b2e23ab7a9bc4dcc4ca1619912174d439f5866b9840faac",
       "runnerGleichText": true
     },
     "moment": {
-      "text": "4e341dc38fbc281ef1a5bf195c1a373a9ce5532fda97df2238ab8deaa21dff52",
-      "textLaenge": 36703,
-      "struktur": "525271e1a10f965437568bed05ede38c46e89c75536463ba12af75707cffa747",
-      "runner": "4e341dc38fbc281ef1a5bf195c1a373a9ce5532fda97df2238ab8deaa21dff52",
+      "text": "fe591c19d8975dd6493e903a7c682481f70da69300fee798209a9cfcbb833a16",
+      "textLaenge": 36718,
+      "struktur": "57e90618babc74b2212c053792389479ffd1750a7d5b1c7667afef5fd1e26aa6",
+      "runner": "fe591c19d8975dd6493e903a7c682481f70da69300fee798209a9cfcbb833a16",
       "runnerGleichText": true
     },
     "einzel": {
-      "text": "3f48d27319c380ee3d21bf9bcc62c2400689e9220cc5aef4527b785c938b0867",
-      "textLaenge": 34622,
-      "struktur": "617ecafb42594019fa61f1d237898390d9d1cef749588e0f22154b6773b331be",
-      "runner": "3f48d27319c380ee3d21bf9bcc62c2400689e9220cc5aef4527b785c938b0867",
+      "text": "43ef24a2a9d480317234cbd47cbf5a6b02eafebd67db1fe0ffd0bfa82fc2789a",
+      "textLaenge": 34637,
+      "struktur": "5deb386244b316137c0686385fc9b7d3189ced286c4d4a8dd9a1c26c8d968f63",
+      "runner": "43ef24a2a9d480317234cbd47cbf5a6b02eafebd67db1fe0ffd0bfa82fc2789a",
       "runnerGleichText": true
     },
     "gemeinsam": {
-      "text": "81396a6a050a4ef7f0aaaa7a4a3cc7424ead4d220e3db85718a8681a51746d6a",
-      "textLaenge": 33015,
-      "struktur": "9f3926a1323b04e96bb11d957937212537fcff76f2a43c9350055f980bb4d843",
-      "runner": "81396a6a050a4ef7f0aaaa7a4a3cc7424ead4d220e3db85718a8681a51746d6a",
+      "text": "0faef11c3b03bbed6d121e11e4ef641238a06f0001716e8593332a3aab24c1c3",
+      "textLaenge": 33030,
+      "struktur": "41a31374f2baa18ff83e3b24ea6319faa33b17fbc016aa2d521a7b417ea2fb86",
+      "runner": "0faef11c3b03bbed6d121e11e4ef641238a06f0001716e8593332a3aab24c1c3",
       "runnerGleichText": true
     },
     "qualitytime": {

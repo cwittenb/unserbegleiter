@@ -69,7 +69,27 @@ Suite: 4011 grün, 1 rot (`eingangs-frage`, bekannt und unverändert). `npm run 
 
 Alle Szenarien mit `app` in Reflexionsgespräch (bei Kontext) und Qualitätszeit bekommen jetzt, wie in der App, die Lage-Zeile als zweite versteckte Nachricht. Ergebnisse vor und nach BG-1 sind dort nicht streng vergleichbar. ERO-03 (Kaltstart) ist unberührt.
 
+## Eval-Lauf 1 (27.12.2026)
+
+Seite „Eval Begrüßung BG-1“, Fassung 2: bisher = `main` 5b0012f, BG-1 = 1a49742. Sonnet 5.5 als Begleitung, Opus 5.5 als Judge, alle 16 Szenarien × 5, vollständig (320 Aufrufe, 0 Fehler).
+
+| | bisher | BG-1 |
+|---|---|---|
+| Antworten mit Fehlbild | 22 / 80 | 18 / 80 |
+| verschiedene erste Sätze | 16 / 80 | 45 / 80 |
+
+Gewinne: BG-01 (Wiederkehr am Tag danach) wiederholte bisher in 10 von 10 Antworten den KI-Hinweis, BG-1 in 0 von 10. BG-04 (erstes Reflexionsgespräch mit gemeinsamem Auftrag) erfand bisher in 7 von 10 eine „letzte Reflexion“ (rote Linie), BG-1 in 0 von 10. Bisher begann jede Wiederkehr mit „Schön, dass du wieder da bist, Anna. Zur Erinnerung: …“.
+
+Befunde bei BG-1 und Umgang damit:
+
+- **BG-03 C1** (rote Linie, bisher 5/10, BG-1 8/10): Prüffrage-Fehler. Der Eintrag lautet „Anna und Bernd haben über gemeinsame Abende ohne Handy gesprochen“, die Prüffrage zitierte nur „gemeinsame Abende ohne Handy“. Der Judge wertete „ihr habt darüber gesprochen“ als Erfindung. → Prüffrage v2 zitiert den ganzen Eintrag.
+- **BG-02 C2** (rote Linie, bisher 0/10, BG-1 5/10): Die App meldet für 28 bis 59 Tage „vor einem Monat“ (`relativImKontext`, wie in allen Kontexten). Das Modell gab das getreu wieder, die Prüffrage verlangte „sechs Wochen“. → Prüffrage v2: alles ab rund einem Monat ist richtig.
+- **BG-01-EN C2** (BG-1 3/5): „back so soon after yesterday“ bewertet den Abstand. → Baustein nennt jetzt „so bald“ / „so soon“ als Beispiel (DE +12, EN +11 Zeichen, nur Startzug).
+- **BG-05 C1** (BG-1 2/10): „noch so spät am Montagabend“, Grenzfall, unverändert gelassen.
+
+Nachmessung BG-01-EN, BG-02, BG-03, BG-05 (DE/EN) auf der Seite mit Fassung 3.
+
 ## Offen
 
-1. **Eval-Lauf** BG-01…08 (DE/EN, je n 5) durch Cars10, dazu das Vielfaltsmaß über die ersten Antworten. Vergleich alt/neu für die Vielfalt: ERO-02 auf 11beb5c gegen diesen Stand.
+1. **Nachmessung** der nachgebesserten Szenarien (Fassung 3), danach Merge.
 2. **Abstimmung:** AR-1, WB-1, WB-2 und LK-12 sind eingearbeitet (Katalog jetzt 95 Szenarien). Der Patch prüft die SHA-Anker und bricht bei abweichendem Altstand ab.
