@@ -48,6 +48,8 @@ const ORDNUNG = [
   "kompassSpiegeln",
   "kompassIchSicht",
   "kompassFehlbilder",
+  // LK-12 · Kompass im Reflexionsgespraech
+  "kompassEinzel",
   "bedeutsameMomenteKern",
   "entwicklungsRaum",
   "anteileKern",

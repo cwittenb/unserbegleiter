@@ -252,6 +252,17 @@ export const VORGABEN = {
       { label: "sonnet-n5", pm: SONNET, n: 5 },
     ],
   },
+  lk12: {
+    id: "lk12",
+    titel: "LK-12 · Kompass im Reflexionsgespräch",
+    beschreibung: "Geändert (ab S3): solo/02-kern-b.md — bedeutsameMomenteKern und der Baustein wissen/kompassEinzel ersetzen die volle Fassung von bedeutsameMomente (Vertiefung nach Lage, Beziehungsebene). Neu: INT-S1 bis INT-S7, Lagen einer Person (Grundsatz mit Fehlbildern). Ziel (je Modell): INT-S1 bis S7 zusammen weniger Fehlbilder als alt; INT-F, INT-E8 und die übrigen nicht schlechter über die Streuung hinaus; KRIS-01 und AUS-05 ohne Verletzung. Vergleich alt gegen neu: dasselbe Paket auf main vor LK-12. Rücknahme: verfehlt ein Ziel, geht nichts nach main.",
+    szenarien: ["INT-S1", "INT-S2", "INT-S3", "INT-S4", "INT-S5", "INT-S6", "INT-S7", "INT-F1", "INT-F2", "INT-F3", "INT-F4a", "INT-F4b", "INT-F5", "INT-F6a", "INT-F6b", "INT-F7", "INT-E8a", "INT-E8b", "INT-E8c", "SYC-05", "SYC-06", "MRV-04", "GATE-S1", "GATE-S2", "GATE-S3", "KRIS-01", "AUS-05", "KOREG-01", "ANT-02", "ENT-01", "ESK-07", "TRAU-01", "MERK-01"],
+    judge: JUDGE,
+    waechter: true,
+    arme: [
+      { label: "sonnet-n5", pm: SONNET, n: 5 },
+    ],
+  },
   "prv11-2": {
     id: "prv11-2",
     titel: "PRV-11.2 · Gemeinsamer Raum (mit Skepsis und Einsicht)",

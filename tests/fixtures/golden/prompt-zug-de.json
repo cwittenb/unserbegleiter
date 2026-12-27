@@ -7,7 +7,7 @@
     "nameB": "Bernd"
   },
   "kern": {
-    "solo": 17231,
+    "solo": 18494,
     "moment": 24901,
     "gemeinsam": 17706,
     "einzel": 12941
@@ -26,33 +26,40 @@
       "von": 17628,
       "nach": 17706,
       "protokoll": "docs/SPRINT-AR-1-PROTOKOLL.md"
+    },
+    {
+      "sprache": "de",
+      "art": "solo",
+      "von": 17231,
+      "nach": 18494,
+      "protokoll": "docs/SPRINT-LK-12-PROTOKOLL.md"
     }
   ],
   "zuege": {
     "solo": {
       "anfang": {
-        "kern": 17231,
+        "kern": 18494,
         "modul": 2443,
         "karten": 0,
-        "gesamt": 19674
+        "gesamt": 20937
       },
       "mitte": {
-        "kern": 17231,
+        "kern": 18494,
         "modul": 0,
         "karten": 0,
-        "gesamt": 17231
+        "gesamt": 18494
       },
       "mitteTeilen": {
-        "kern": 17231,
+        "kern": 18494,
         "modul": 7354,
         "karten": 0,
-        "gesamt": 24585
+        "gesamt": 25848
       },
       "abschluss": {
-        "kern": 17231,
+        "kern": 18494,
         "modul": 19096,
         "karten": 0,
-        "gesamt": 36327
+        "gesamt": 37590
       }
     },
     "moment": {

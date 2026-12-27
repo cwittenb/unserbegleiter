@@ -443,7 +443,9 @@ HALTUNG: ${wissen.haltungsKern} Zusatz: "wofür?" statt "warum?"; Hypothesen-Ang
 
 ${wissen.anteileKern}
 
-${wissen.bedeutsameMomente}
+${wissen.bedeutsameMomenteKern}
+
+${wissen.kompassEinzel(name, partner)}
 
 ${wissen.ehrlichesMitteilen}
 
@@ -517,7 +519,9 @@ HALTUNG: ${wissen.haltungsKern} Zusatz: "wofür?" statt "warum?"; Hypothesen-Ang
 
 ${wissen.anteileKern}
 
-${wissen.bedeutsameMomente}
+${wissen.bedeutsameMomenteKern}
+
+${wissen.kompassEinzel(name, partner)}
 
 ${wissen.ehrlichesMitteilen}
 

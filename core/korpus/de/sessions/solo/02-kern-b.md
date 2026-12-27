@@ -6,7 +6,9 @@ HALTUNG: {{wissen.haltungsKern}} Zusatz: "wofür?" statt "warum?"; Hypothesen-An
 
 {{wissen.anteileKern}}
 
-{{wissen.bedeutsameMomente}}
+{{wissen.bedeutsameMomenteKern}}
+
+{{wissen.kompassEinzel name=name partner=partner}}
 
 {{wissen.ehrlichesMitteilen}}
 
