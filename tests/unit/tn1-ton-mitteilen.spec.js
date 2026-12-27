@@ -17,7 +17,7 @@ const T = (art, sprache) => baueSystemText(art, KTX, { sprache });
 describe("TN-1 · A · Ehrliches Mitteilen lädt nur ein, solange nichts benannt ist", () => {
   it("DE/EN: Bedingung steht drin, alte Aufzählung ist weg", () => {
     expect(BDE.ehrlichesMitteilen).toContain("Einladen, solange noch nichts Inneres benannt ist");
-    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: nicht erneut einladen. Einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach zum Bedürfnis dahinter und zum Wunsch."   /* TN-2 */);
+    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: nicht erneut einladen."   /* TN-2 */);
     expect(BDE.ehrlichesMitteilen).not.toContain("was du gerade im Körper wahrnimmst, was du fühlst");
     expect(BEN.ehrlichesMitteilen).toContain("Invite as long as nothing inner has been named yet");
     expect(BEN.ehrlichesMitteilen).not.toContain("what you notice in your body right now, what you feel");
@@ -93,7 +93,7 @@ describe("TN-1 · Szenarien und Paket", () => {
   });
   it("Fassung 3: Wahrnehmungssätze im Ich bleiben erlaubt, Vermutung ja, Tatsache nein", () => {
     for (const art of ["solo", "moment", "einzel", "gemeinsam"]) {
-      expect(T(art, "de"), art).toContain("oder sag deine Resonanz in Ich-Form – alle drei gleich gut");   // TN-2: Ich-Form bleibt, ohne die Verben
+      expect(T(art, "de"), art).toContain("oder sag deine Resonanz in Ich-Form – alle drei gleich gut,");   // TN-2: Ich-Form bleibt, ohne die Verben
       expect(T(art, "de"), art).toContain("Eine korrigierbare Vermutung ist in Ordnung; als Tatsache setzt du nichts, was die Person nicht selbst gesagt hat.");
       expect(T(art, "en"), art).toContain("A guess the person can correct is fine");
       expect(T(art, "de"), art).not.toContain("nie zweimal in Folge derselbe");   // TN-2: wirkungslos, gestrichen
