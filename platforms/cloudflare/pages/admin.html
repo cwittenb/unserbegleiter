@@ -562,6 +562,10 @@
       '</td><td style="padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;' + farbe + '">' + wert + "</td></tr>";
   }
 
+  /* TP-1 · Ausdruecklich holen statt auf die benannten Fenster-Globale des
+     Browsers (window.bbGo) zu bauen, wie es alle anderen Abschnitte tun. */
+  var bbGo = $("bbGo"), bbMsg = $("bbMsg"), bbOut = $("bbOut");
+
   bbGo.addEventListener("click", function(){
     var tok = $("tok").value;
     if(!tok){ bbMsg.innerHTML = '<p class="msg err">Bitte das Admin-Token eingeben.</p>'; return; }
