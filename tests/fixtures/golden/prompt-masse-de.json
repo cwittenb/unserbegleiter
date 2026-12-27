@@ -27,8 +27,8 @@
       }
     },
     "moment": {
-      "zeichen": 36880,
-      "tokenSchaetzung": 10847,
+      "zeichen": 36849,
+      "tokenSchaetzung": 10838,
       "zeilen": 62,
       "langeZeilen": 18,
       "capsWoerter": 171,
@@ -46,8 +46,8 @@
       }
     },
     "einzel": {
-      "zeichen": 34895,
-      "tokenSchaetzung": 10263,
+      "zeichen": 34911,
+      "tokenSchaetzung": 10268,
       "zeilen": 75,
       "langeZeilen": 21,
       "capsWoerter": 77,
@@ -65,8 +65,8 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 33028,
-      "tokenSchaetzung": 9714,
+      "zeichen": 33044,
+      "tokenSchaetzung": 9719,
       "zeilen": 64,
       "langeZeilen": 16,
       "capsWoerter": 101,
@@ -84,8 +84,8 @@
       }
     },
     "qualitytime": {
-      "zeichen": 4116,
-      "tokenSchaetzung": 1211,
+      "zeichen": 4132,
+      "tokenSchaetzung": 1215,
       "zeilen": 11,
       "langeZeilen": 2,
       "capsWoerter": 14,

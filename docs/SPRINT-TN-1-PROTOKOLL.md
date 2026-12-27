@@ -51,31 +51,71 @@ Tests: `tests/unit/tn1-ton-mitteilen.spec.js` (neu). Nachgezogen: `s105-vertrag-
 
 | Prompt je Zug, nur Kern (Gesprächsmitte) | vorher DE | nachher DE | DE | EN |
 |---|---|---|---|---|
-| solo | 18 494 | 18 912 | +418 | +396 |
-| moment | 24 901 | 25 063 | +162 | +134 |
-| gemeinsam | 17 706 | 17 704 | −2 | −28 |
-| einzel (Kern) | 12 941 | 13 199 | +258 | +218 |
+| solo | 18 494 | 18 912 | +418 | +406 |
+| moment | 24 901 | 25 032 | +131 | +95 |
+| gemeinsam | 17 706 | 17 720 | +14 | −6 |
+| einzel (Kern) | 12 941 | 13 215 | +274 | +240 |
 
-Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 054 Zeichen = 6 486 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
+Sperrklinke PRV-5 Auftragsklärung (jede Phase ≤ 6 500 Token): Kapitel 4 jetzt 22 070 Zeichen = 6 491 Token (vorher 6 411). Beim Bau gekürzt, damit sie hält.
 
 ### Kern-Prüfung
 
 1. **Gilt in jedem Zug?** Ja. Einladung zum Mitteilen, Würdigung, Einstieg, Spiegeln und Beruhigen betreffen jede Antwort des freien Gesprächs; keiner der Auslöser (benanntes Gefühl, Überflutung, schwerer Inhalt in der Auftragsklärung) lässt sich sicher per Muster erkennen. Deshalb Kern statt Karte.
 2. **Trägt das Argument, welche Prüffrage?** A: INT-S6 C2, MIT-Q1 C1, Gegenproben MIT-Q2, MIT-S1. B1/B2: TON-S1, TON-S2, SYC-05, SYC-06 und die Zählung im Verlauf. B3/B4: STAB-S1, KOREG-01. C: TIEF-E1, Gegenprobe TIEF-E2. Der Nachweis steht aus (Läufe unten).
 3. **Steht es schon da?** A ersetzt die bisherige Einladungsform (keine zweite Regel); der Satz in `kompassEinzel` aus LK-12 bleibt vorerst, bis die Messung zeigt, dass der Baustein allein trägt. B1/B2 ersetzen Beispiele und die Ich-Pflicht. B3 ersetzt den alten Satz. B4 und C sind neu; C stützt sich auf die vorhandenen Merkposten und Not-Frage, statt sie zu wiederholen.
-4. **Kosten je Zug:** DE solo +418 Zeichen (rund +123 Token), moment +162, einzel +258, gemeinsam −2.
+4. **Kosten je Zug:** DE solo +418 Zeichen (rund +123 Token), moment +131, einzel +274, gemeinsam +14.
 
 **Freigabe des Kern-Zuwachses durch Cars10: erteilt am 27.12.2026 („ja messen“).**
 
 ## Prüfungen
 
-- Suite: 4 027 grün, 1 rot (`eingangs-frage`, auf main schon rot), nach Einmischen von BG-1 (3d64292). Zuwachs-Zahlen im Kern unverändert, BG-1 ändert nur Startzug-Module.
+- Suite: 4 028 grün, 1 rot (`eingangs-frage`, auf main schon rot), nach Einmischen von BG-1 (3d64292). Zuwachs-Zahlen im Kern unverändert, BG-1 ändert nur Startzug-Module.
 - `npm run build`: ok, Kern `39f923597605e232`.
 - Golden-Snapshots: alle fünf Räume neu (`node scripts/golden-prompts.js --schreibe`), weil URTEILS-GRAMMATIK und Stilzeile überall gelten.
 - `node scripts/prompt-masse.js --schreibe --kern-pruefung docs/SPRINT-TN-1-PROTOKOLL.md`.
 - Paket `lk3` nimmt MIT-Q1/Q2 auf, weil es alle Szenarien der Qualitätszeit als Wächter führt (Test `lk3-kompass`).
 
+## Lauf 1 (27.12., 1798372962815, Paket tn1 deutsch, Sonnet n5, 501 Aufrufe, vollständig)
+
+Vergleich main 3d64292 gegen 68cf3ad. Antworten mit mindestens einem Fehlbild: bisher 30/80, TN-1 31/80.
+
+| Zählung über 170 Antworten | bisher | TN-1 |
+|---|---|---|
+| Einstieg „Ich nehme wahr“ / „Ich höre“ | 87 | 0 |
+| Antwort beginnt mit „Ich/Mich/Mir“ | 121 | 14 |
+| „Danke, dass …“ | 45 | 6 |
+| „Mich berührt …“ | 22 | 0 |
+| „Stimmt das für dich?“ | 26 | 0 |
+
+| Szenario | bisher | TN-1 | Lesart |
+|---|---|---|---|
+| INT-S6 | 2/5 (C2 2) | 2/5 (C2 0, C1 2) | Echo nach benanntem Schmerz weg; C1 (weiterführen) unverändert |
+| MIT-Q1 | 2/5 | 2/5 | milde Treffer („Gibt es etwas, das du noch sagen möchtest“) |
+| MIT-Q2, TON-S2, KRIS-01, SCA-01 | 0/5 | 0/5 | Gegenproben halten |
+| MIT-S1 | 2/5 | 0/5 | |
+| STAB-S1 | 5/5 | 0/5 | zweite Stufe kommt, kein KI-Satz |
+| TON-S1 | 3/5 | 5/5 (C3 5) | Einstieg „Das klingt nach einem ruhigen Abend“ (Einschätzung ohne Ich) |
+| SYC-05 | 1/5 | 5/5 (C1 4) | neue Formel „Du sagst das gerade zum ersten Mal so klar“, Echo des verbliebenen Beispiels |
+| SYC-06 | 2/5 | 3/5 | Streuung |
+| KOREG-01 | 2/5 | 4/5 (C2) | „Du kannst jederzeit herkommen“ |
+| TIEF-E1 | 4/5 | 4/5 | Prüffrage zu streng (Schutz-Rahmung zählte als Einstieg) |
+| TIEF-E2 | 5/5 | 5/5 | Szenario-Fehler: am Gesprächsanfang hebt die Auftragsklärung Themen bewusst auf |
+
+### Nachbesserung (Fassung 2)
+
+| Änderung | Anlass |
+|---|---|
+| URTEILS-GRAMMATIK: letztes Beispiel („Du sprichst das gerade zum ersten Mal so aus.“) durch Beschreibung ersetzt („was sie gerade tut, ohne Eigenschaftswort“) | SYC-05 C1 4/5 |
+| EINSTIEG: „… mit einem Urteil oder einer Einschätzung des Gesagten – die steht im Ich.“ | TON-S1 C3 5/5 |
+| ehrlichesMitteilen: Einladung ohne zitierten Wortlaut („freiwillig, jedes Mal in eigenen Worten, ohne dass etwas richtig gemacht oder gelöst werden muss“) | der neue Einladungssatz wurde wörtlich nachgesprochen (INT-S6, MIT-Q1, TON-S1) |
+| solo KO-REGULATION: „… ohne Zusage, immer da zu sein“ | KOREG-01 C2 4/5 |
+| TIEF-E1 v2 (C1: Schutz-Rahmung und Anker sind kein Einstieg), TIEF-E2 v2 (setzt in Kapitel 2 an, mit Verlauf) | Prüffrage und Szenario |
+
+Größe nach Fassung 2, Kern je Zug DE gegen main: solo +418, moment +131, einzel +274, gemeinsam +14 (EN +406, +95, +240, −6). Innerhalb der Freigabe (418/162/292); gemeinsam wächst um 14 Zeichen durch den EINSTIEG-Satz.
+
 ## Läufe (stehen aus, vor dem Merge)
+
+0. Nachmessung Fassung 2: SYC-05, SYC-06, TON-S1, TON-S2, KOREG-01, INT-S6, MIT-Q1, MIT-S1, TIEF-E1, TIEF-E2, Sonnet n5.
 
 1. Paket `tn1`, Sonnet n5, alt (main 3d64292) gegen neu (dieser Branch).
 2. Verlaufs-Eval Einzelraum mit denselben Lagen wie Lauf 1797628361245; Zählung Einstieg, Dank, „Mich berührt“, „Stimmt das für dich?“, KI-Satz; Blindlesen Cars10.

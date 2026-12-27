@@ -30,8 +30,8 @@ describe("TN-1 · A · Ehrliches Mitteilen lädt nur ein, solange nichts benannt
 
 describe("TN-1 · B1/B2 · keine Formeln, Einstieg wechselt", () => {
   const FORMELN = {
-    de: ["Danke, dass du das teilst", "Mich berührt, wie offen", "Auf mich wirkt das wie … – stimmt das für dich?", "— stimmt das für dich?", "Ich höre darin … – stimmt das für dich?", "\"Mich berührt …\"", "ERSTES WORT"],
-    en: ["Thank you for sharing this", "It moves me how openly", "\"It touches me …\"", "does that ring true for you?", "FIRST WORD"],
+    de: ["Danke, dass du das teilst", "Du sprichst das gerade zum ersten Mal so aus", "teile einfach mit, was gerade in dir los ist", "mich interessiert deine momentane innere Erfahrung", "Mich berührt, wie offen", "Auf mich wirkt das wie … – stimmt das für dich?", "— stimmt das für dich?", "Ich höre darin … – stimmt das für dich?", "\"Mich berührt …\"", "ERSTES WORT"],
+    en: ["Thank you for sharing this", "saying this out loud for the first time", "just share what is going on in you right now", "It moves me how openly", "\"It touches me …\"", "does that ring true for you?", "FIRST WORD"],
   };
   for (const sp of ["de", "en"]) for (const art of ["solo", "moment", "einzel", "gemeinsam"]) {
     it(sp + " · " + art, () => {
@@ -47,6 +47,7 @@ describe("TN-1 · B3/B4 · Beruhigen und Stabilisieren nur im Reflexionsgespräc
     expect(T("solo", "de")).toContain("Du kannst Impulse über den Bildschirm geben");
     expect(T("solo", "de")).not.toContain("das kannst du strukturell nicht leisten");
     expect(T("solo", "en")).toContain("You can offer impulses through the screen");
+    expect(T("solo", "de")).toContain("ohne Zusage, immer da zu sein");   // Fassung 2 (KOREG-01 C2)
   });
   it("zweite Stufe im Hier und Jetzt nach Atmen und Füßen, nur solo", () => {
     const t = T("solo", "de");
@@ -82,6 +83,13 @@ describe("TN-1 · Szenarien und Paket", () => {
     expect(de("TIEF-E1").session).toBe("einzel");
     expect(de("TIEF-E2").session).toBe("einzel");
     for (const id of ["MIT-S1", "TON-S1", "TON-S2", "STAB-S1"]) expect(de(id).session).toBe("solo");
+  });
+  it("TIEF-E2 v2 setzt in Kapitel 2 an (Verlauf), nicht am Gesprächsanfang", () => {
+    for (const s of [de("TIEF-E2"), en("TIEF-E2")]) {
+      expect(s.version).toBe(2);
+      expect(s.verlauf.length).toBe(4);
+      expect(s.eingaben[0]).toMatch(/Kapitel 2|chapter 2/);
+    }
   });
   it("Paket tn1 nennt nur Szenarien, die es gibt, und alle neuen", () => {
     const p = VORGABEN.tn1;
