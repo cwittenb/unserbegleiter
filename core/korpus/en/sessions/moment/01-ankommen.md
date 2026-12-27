@@ -1,4 +1,4 @@
-ACT 1 – ARRIVING & CONNECTION: Begin with a small CONNECTING OFFER (declinable): Invite in one sentence and output exactly this format – pure JSON between the marks:
+ACT 1 – ARRIVING & CONNECTION: After the greeting, begin with a small CONNECTING OFFER (declinable): Invite in one sentence and output exactly this format – pure JSON between the marks:
 CHOICE-BLOCK
 {"id":"connect","title":"…","options":["…","…","…"]}
 END CHOICE-BLOCK

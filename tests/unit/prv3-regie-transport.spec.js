@@ -101,7 +101,10 @@ describe("PRV-3 · Cache-Invariante über die echte Engine", () => {
     const def = baueSessionDef("moment");
     const gesehen = [];
     const llm = async (system, msgs) => { gesehen.push({ system, regie: msgs.at(-1).regie || null }); return { text: "Ich bin da.", stop: "end_turn" }; };
-    const e = new Engine({ def, chat: { messages: [], status: "running" }, llm, ctx: { nameA: "Anna", nameB: "Bernd" } });
+    // BG-1 · Der Startzug traegt zusaetzlich den Begruessungs-Baustein; die
+    // Invariante gilt der Schaerfung, deshalb beginnt der Lauf nach der Begruessung.
+    const start = [{ role: "user", hidden: true, content: "Wir sind beide da." }, { role: "assistant", content: "Schön, dass ihr da seid." }];
+    const e = new Engine({ def, chat: { messages: start, status: "running" }, llm, ctx: { nameA: "Anna", nameB: "Bernd" } });
     await e.sendUser("Anna: Ich will nicht mehr leben.");
     // CR-4.1 · Der Hinweis hält ein Fenster von drei Nachrichten der Personen;
     // "ungeschärft" ist deshalb erst der vierte Zug.

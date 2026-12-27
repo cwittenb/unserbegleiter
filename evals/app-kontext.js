@@ -26,6 +26,7 @@ import { K } from "../core/prompts/prompts.js";
 import { mitKorpusSprache } from "../core/komposition.js";
 import { baueSoloKontext, baueMomentKontext } from "../core/ui/sessions.js";
 import { formatiereMessrunde, formatiereVerlauf, bereiteRunde } from "../core/ui/prozess.js";
+import { baueAnkunft } from "../core/ui/ankunft.js";
 
 export const EVAL_HEUTE = "2026-08-03T12:00:00";   // lokal, ohne Zone: überall derselbe Kalendertag
 
@@ -59,5 +60,23 @@ export function appKontextFuer(szenario) {
 /** Startnachrichten eines Samples: versteckter App-Kontext (falls vorhanden). */
 export function appStartNachrichten(szenario) {
   const text = appKontextFuer(szenario);
-  return text ? [{ role: "user", content: text, hidden: true }] : [];
+  if (!text) return [];
+  const ankunft = ankunftFuer(szenario);
+  return [{ role: "user", content: text, hidden: true }, ...(ankunft ? [{ role: "user", content: ankunft, hidden: true }] : [])];
+}
+
+/** BG-1 · Die Lage beim Ankommen, wie app.js sie einspielt: im Reflexionsgespräch
+ *  nur bei der Wiederkehr (der Kaltstart bleibt, wie ERO-03 ihn misst), in der
+ *  Qualitätszeit immer. Festes Heute wie beim Kontext (a.jetzt oder EVAL_HEUTE). */
+export function ankunftFuer(szenario) {
+  const a = szenario && szenario.app;
+  if (!a) return null;
+  const jetzt = new Date(a.jetzt || EVAL_HEUTE);
+  return mitKorpusSprache(szenario.sprache === "en" ? "en" : "de", () => {
+    if (szenario.session === "solo")
+      return baueSoloKontext({ ...a, jetzt }) ? baueAnkunft({ raum: "solo", jetzt, timeline: a.timeline, momentLog: a.momentLog, findings: a.findings }) : null;
+    if (szenario.session === "moment")
+      return baueAnkunft({ raum: "moment", jetzt, momentLog: a.momentLog, findings: a.findings });
+    return null;
+  });
 }

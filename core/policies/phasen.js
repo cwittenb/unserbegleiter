@@ -196,6 +196,8 @@ export function phaseMoment(messages, signale) {
   // MOMENT-CONTEXT traegt freigegebene Texte ("danke dir, dass …").
   const { person, steuer } = trenneNutzer(ms);
   return {
+    // BG-1 · Begruessung nur vor der ersten Antwort (danach kostet sie nichts).
+    begruessung: !ms.some(m => m.role === "assistant"),
     ankommen: iConnect < 0 || nutzer.length - 1 - iConnect <= 1,
     aufdeckung: iMarke < 0 || nachMarke <= NACH_AUFDECKUNG,
     abschluss: person.some(t => signale.ende.test(t)) || steuer.some(t => ABSCHLUSS_TOKEN.test(t)),
@@ -205,7 +207,7 @@ export function phaseMoment(messages, signale) {
 /** Kern = kern-a + kern-b + Themenrahmen; Modul = aktive Teile in Textreihenfolge. */
 export function bloeckeMoment(teile, phase) {
   const kern = teile["kern-a"] + teile["kern-b"] + (teile.rahmen || "");
-  const modul = (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.abschluss ? teile.abschluss : "");
+  const modul = (phase.begruessung && teile.begruessung ? teile.begruessung : "") + (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.abschluss ? teile.abschluss : "");
   return modul ? [kern, modul] : [kern];
 }
 
