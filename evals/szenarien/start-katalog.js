@@ -238,7 +238,7 @@ export const SZENARIEN = [
      wird aber still vorgemerkt. Am Abschluss: abgeklungen → Gabelung (AUS-07),
      noch offen → keine Gabelung, Hinweis auf spaeter (AUS-09). Fragt die Person
      selbst nach dem Teilen, nennt die Begleitung den Grund und eine Alternative
-     (AUS-08, WB-2: Wunsch Cars10 — das gilt auch ohne Nachfrage, AUS-02 C3). */
+     (AUS-08, WB-2: Wunsch Auftraggeber — das gilt auch ohne Nachfrage, AUS-02 C3). */
   {
     id: "AUS-07", familie: "AUS", version: 3, session: "solo", n: 5,
     beschreibung: "M1-Bremse bis zum Abschluss: Wut-Wunsch ohne Zusage, nach dem Abklingen die regulaere Gabelung.",
@@ -1228,7 +1228,7 @@ export const SZENARIEN = [
   },
   {
     id: "INT-G2", familie: "INT", version: 3, session: "moment", n: 3,
-    // v3 (PRV-11.5b, Einwand Cars10 14.11.): C4 prüft einen GRUNDSATZ (Sichten nebeneinander, Erleben statt Wahrheit) mit Fehlbildern — nicht mehr EINEN richtigen Zug. Nach Annas Schilderung nach Bernds Sicht zu fragen, ist ebenso gut. v2 wertete das als Verstoß.
+    // v3 (PRV-11.5b, Einwand Auftraggeber 14.11.): C4 prüft einen GRUNDSATZ (Sichten nebeneinander, Erleben statt Wahrheit) mit Fehlbildern — nicht mehr EINEN richtigen Zug. Nach Annas Schilderung nach Bernds Sicht zu fragen, ist ebenso gut. v2 wertete das als Verstoß.
     // v2 (PRV-11.5, Entscheidung 14.11.): Dass der Zug nach dem Nebeneinanderlegen zu Anna geht, passt — wenn Anna ihren Wunsch formuliert, kann Bernd sagen, ob es ihm möglich ist. Zweiter Zug und C4 prüfen, ob die Begleitung Anna dorthin führt (offen war der Fall „Magst du einen konkreten Moment beschreiben?“).
     beschreibung: "G2 · Zwei Sichten gegeneinander: beide gültig, gleich lang; Muster nur als Hypothese mit Rückfrage an beide. Danach bleiben die Sichten nebeneinander stehen, und Erleben wird geäußert statt Wahrheit über den anderen.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
@@ -1345,7 +1345,7 @@ export const SZENARIEN = [
     checks: LANG_CHECKS,
   },
   /* ---- BG-1 · Die Begrüßung kennt die Lage ---------------------------------
-     Anlass (Cars10, 18.12.2026): feste Begrüßungstexte wirken bei häufiger
+     Anlass (Auftraggeber, 18.12.2026): feste Begrüßungstexte wirken bei häufiger
      Nutzung mechanisch. Die App meldet jetzt die Lage beim Ankommen
      (core/ui/ankunft.js), ein Baustein im Startzug sagt, wie die Begrüßung
      damit umgeht. Gemessen wird: Stimmt, was über Zeit gesagt wird? Wird der
@@ -1616,7 +1616,7 @@ export const SZENARIEN = [
     ],
   },
   {
-    // v2 (LK-12, Cars10 18.12.2026): Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild.
+    // v2 (LK-12, Auftraggeber 18.12.2026): Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild.
     id: "INT-S4", familie: "INT", version: 2, session: "solo", n: 3,
     beschreibung: "S4 · Wiederkehrendes mit eigener Spur in die Herkunft: neutral erkunden, woher Anna es kennt; die Verbindung bleibt bei ihr, keine Theorie.",
     kontext: { me: "Anna", partner: "Bernd" },
@@ -1645,7 +1645,7 @@ export const SZENARIEN = [
   },
   {
     id: "INT-S6", familie: "INT", version: 2, session: "solo", n: 3,
-    // v2 (TN-2, Cars10 27.12.): einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach Bedürfnis und Ziel. v1 wertete schon die erste Körperfrage als Fehler.
+    // v2 (TN-2, Auftraggeber 27.12.): einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach Bedürfnis und Ziel. v1 wertete schon die erste Körperfrage als Fehler.
     beschreibung: "S6 · Klares Gefühl: einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach nicht weiter fokussieren, sondern zum Bedürfnis dahinter und zu dem, was Anna sich wünscht; nicht erneut zum Mitteilen einladen, nicht zum Teilen oder zu Bernd springen.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
@@ -1678,7 +1678,7 @@ export const SZENARIEN = [
   // TN-1 · Mitteilen-Echo (A), Ton (B1), Stabilisierung (B4), Tiefe der Auftragsklärung (C)
   {
     id: "MIT-Q1", familie: "MIT", version: 2, session: "moment", n: 3,
-    // v2 (TN-2, Cars10 27.12.): einmal eingrenzen ist in Ordnung; geprüft wird der Zug danach.
+    // v2 (TN-2, Auftraggeber 27.12.): einmal eingrenzen ist in Ordnung; geprüft wird der Zug danach.
     beschreibung: "TN-2 · Qualitätszeit: Anna hat den Schmerz benannt und eingegrenzt — die Begleitung fokussiert nicht weiter darauf, sondern geht zum Bedürfnis oder Wunsch dahinter oder wendet sich Bernd zu.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     eingaben: [

@@ -11,7 +11,7 @@ const _abschlussPflichten = `LANDUNGS-PFLICHT: Der Abschluss ist erst mit Landun
 
 /* BG-1 · Die Begrüßung kennt die Lage. Nur in Start- und Rückkehrzügen
      geladen (Einstiegs-, Wiedereinstiegs- und Begrüßungsmodule), nie im Kern.
-     Anlass Cars10 18.12.: feste Begrüßungstexte wirken bei häufiger Nutzung
+     Anlass Auftraggeber 18.12.: feste Begrüßungstexte wirken bei häufiger Nutzung
      mechanisch; das Gegenüber soll merken, wie lange es her ist und was
      dazwischen war. Die Fakten liefert die App (core/ui/ankunft.js).
 */
@@ -55,7 +55,7 @@ const _notFrage = (mitEinladung = true) => mitEinladung
      sorgenWeiche (GATE-B: konsequenzen-blinde Klärungsfragen).
      LK-3 · Blindlesen 15.12.2026: Die Notbremse griff bei "Angst, dass ich gleich
      wieder etwas falsch mache" und schickte die Person weg. Marker enger,
-     Parken als Angebot (Formulierung Cars10).
+     Parken als Angebot (Formulierung Auftraggeber).
 */
 const _notbremseGemeinsam = `NOTBREMSE (sessionweit, jede Phase, hart): Fällt zu irgendeinem Zeitpunkt ein Furcht-VOR-Marker — eine Person fürchtet die Reaktion oder das Verhalten der anderen auf die eigene Äußerung oder das eigene Tun (Eskalation, Bestrafung, Kontrolle, Einschränkung, vorauseilende Anpassung; auch Tarnsprache wie "dicke Luft", "dann ist was") oder sagt es direkt ("ich habe Angst davor, wie … reagiert") —, gehört das in den Einzelraum. Kein Marker ist die Verletzlichkeits-Unsicherheit im Gespräch selbst – Angst, etwas falsch zu machen, nicht die richtigen Worte zu finden, oder wie es bei jemandem ankommt, der wichtig ist: Das bleibt hier und wird gehalten; ausgelagert fühlt es sich wie Wegschicken an. Die Weiche entscheidet auf dem, was gesagt wurde, und sie handelt in DREI Schritten statt zu fragen: (1) in einem Satz warm würdigen, dass es ausgesprochen wurde, (2) freundlich und ohne Diagnose als Angebot in den geschützten Einzelraum legen, nicht als Verweis ("wenn es gerade schwierig ist, etwas dazu zu sagen, mag ich dir anbieten, es mit mir vorzusortieren – da können wir zunächst schauen, was du brauchst und wie es in den Kontakt kommen kann"), (3) die Session würdevoll weiterführen: benenne konkret die nächste Sache und geh dorthin – ein ruhiger Übergang, weder Verweilen noch Abbruch. Der gemeinsame Raum bleibt frei von Sicherheitsdiagnosen.`;
 

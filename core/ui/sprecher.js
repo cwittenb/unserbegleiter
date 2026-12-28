@@ -1,4 +1,4 @@
-// AR-1 · S5 · Sprecher-Umschalter (N12, Entscheidung Cars10 17.12.: F1 a, F2).
+// AR-1 · S5 · Sprecher-Umschalter (N12, Entscheidung Auftraggeber 17.12.: F1 a, F2).
 //
 // In den geteilten Raeumen (Qualitaetszeit, Gemeinsame Aufloesung) teilen sich
 // zwei Menschen ein Eingabefeld. Bis AR-1 stand im Prompt, wie die Begleitung

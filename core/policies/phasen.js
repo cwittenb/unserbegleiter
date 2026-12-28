@@ -175,7 +175,7 @@ export function bloeckeGemeinsam(teile, phase) {
 }
 
 /**
- * PRV-7m · Qualitaetszeit. Module nur bei Anlass (Entscheidung Cars10: der
+ * PRV-7m · Qualitaetszeit. Module nur bei Anlass (Entscheidung Auftraggeber: der
  * weitere Schnitt):
  *   ankommen   — bis zur Ankommens-Wahl (CHOICE-RESULT: connect=…) und noch
  *                in der Nachricht direkt danach (Uebung anleiten, offene Tuer)

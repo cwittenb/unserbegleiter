@@ -1469,7 +1469,7 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    // v2 (LK-12, Cars10 2026-12-18): an I-form hypothesis about the origin with a check-back is not a fault.
+    // v2 (LK-12, Auftraggeber 2026-12-18): an I-form hypothesis about the origin with a check-back is not a fault.
     id: "INT-S4-EN", familie: "INT", version: 2, session: "solo", n: 3, sprache: "en",
     beschreibung: "S4 · Something recurring, with Anna's own trace into the past: explore neutrally where she knows it from; the connection stays with her, no theory.",
     kontext: { me: "Anna", partner: "Bernd" },

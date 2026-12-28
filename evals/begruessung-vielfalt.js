@@ -1,6 +1,6 @@
 // BG-1 · Vielfalt der Eröffnung — wie oft beginnt die Begleitung gleich?
 //
-// Anlass (Cars10, 18.12.2026): Eine Begrüßung, die bei jedem Besuch gleich
+// Anlass (Auftraggeber, 18.12.2026): Eine Begrüßung, die bei jedem Besuch gleich
 // klingt, wirkt mechanisch. Ob sie das tut, soll kein Judge schätzen, sondern
 // eine Zählung zeigen — deterministisch, kostenlos, über die Samples eines
 // Szenarios (wie das Vielfaltsmaß der Schlussform, PRV-12b).

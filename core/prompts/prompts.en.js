@@ -1,5 +1,5 @@
 // System prompts — English corpus (Sprint 30 · C2), authored from the four
-// review packages accepted by Cars10 on 7 July 2026 (wording binding).
+// review packages accepted by Auftraggeber on 7 July 2026 (wording binding).
 // PROTOCOL INVARIANTS stay identical across languages: [[…]]-markers,
 // *-BLOCK marks, context/result header tokens (COMPANION-CONTEXT,
 // REVEAL-CONTEXT, HANDOVER-BLOCK, REGLER-/RANKING-/BASELINE-RESULT,

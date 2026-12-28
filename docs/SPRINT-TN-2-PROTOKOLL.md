@@ -1,6 +1,6 @@
 # Sprint TN-2: Einstieg ohne Sog zum „Ich höre“, einmal eingrenzen dann Bedürfnis
 
-Stand 27.12.2026. Basis main 46f4ef5 (TN-1). Plan: `sprintplan-TN-2-einstieg-und-koerperfrage.md`. Kern be98af344929b695 (Fassung 2).
+Stand 27.12.2026. Basis main 46f4ef5 (TN-1). Plan: `sprintplan-TN-2-einstieg-und-koerperfrage.md`. Kern 66c0363b458711a7 (Fassung 2 mit Kommentar-Bereinigung).
 
 ## Anlass
 
@@ -101,3 +101,13 @@ alt = main (TN-1), neu = Fassung 2. Verletzte Proben: bisher 18 von 30, TN-2 11 
 | KOREG-01 | 1/5 | 1/5 | unverändert |
 
 Lesart: Einstieg gemischt (16 % „Ich höre“, 29 % Du-Form, keine Form über einem Drittel). Im Reflexionsgespräch führt die Begleitung nach dem Eingrenzen überwiegend zum Bedürfnis. Offen bleibt die Qualitätszeit nach benanntem Schmerz (MIT-Q1) und das Fragenpaar in SYC-06; beides ist nicht schlechter als main.
+
+## Zusatz: Kommentare bereinigt (28.12., Freigabe per Karte „Mergen, Kommentare bereinigen“)
+
+`tests/unit/eingangs-frage.spec.js` war seit Längerem rot: Das Eval-Artefakt enthielt in Code-Kommentaren das Kürzel, das dort nirgends im Klartext stehen darf (Szenario-Katalog, `evals/runner.js`, `evals/begruessung-vielfalt.js`, `core/ui/ankunft.js`, `core/ui/sprecher.js`, `core/policies/katalog.js`, `core/policies/phasen.js`, `core/i18n/en.js`, `core/prompts/prompts.en.js`, 16 Korpus-Quellen). Ersetzt durch „Auftraggeber“, nur in Kommentaren. Die Prompts sind unverändert (Golden-Sperrklinke grün), der Kern-Hash ändert sich durch die Kommentare in `core/`: 66c0363b458711a7.
+
+Suite: 4 063 Tests, alle grün. Build ok.
+
+## Merge
+
+28.12.2026 auf main (Basis 3ac7a81).
