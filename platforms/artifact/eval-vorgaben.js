@@ -274,6 +274,17 @@ export const VORGABEN = {
       { label: "sonnet-n5", pm: SONNET, n: 5 },
     ],
   },
+  ab1: {
+    id: "ab1",
+    titel: "AB-1 · Abbau-Messung Live-Übersetzung",
+    beschreibung: "Messung, keine Änderung am Prompt: Wird die Zeile Live-Übersetzung (moment/03-kern-b.md) gebraucht? V0 = main 3937144, zweimal gelaufen (Rauschgrenze); V1 ohne die Zeile, V2 Kurzform, V3 als Karte bei Vorwurfsmuster (scripts/ab1-varianten.mjs). Übersetzung: UEB-01 (neu), INT-G2, G3, G4, G5, G9; Kontrollen ohne Vorwurf: INT-G1, G6, G7. APF-06 und APF-07 laufen nur auf V0 mit (Nachweis des Auftragsblocks auf dem Endstand von AP-1). Ein Unterschied zählt ab dem Doppelten der Abweichung zwischen den beiden V0-Läufen, mindestens ab 3 von 45 Gesprächen.",
+    szenarien: ["UEB-01", "INT-G2", "INT-G3", "INT-G4", "INT-G5", "INT-G9", "INT-G1", "INT-G6", "INT-G7", "APF-06", "APF-07"],
+    judge: JUDGE,
+    waechter: true,
+    arme: [
+      { label: "sonnet-n5", pm: SONNET, n: 5 },
+    ],
+  },
   lk12: {
     id: "lk12",
     titel: "LK-12 · Kompass im Reflexionsgespräch",

@@ -1813,6 +1813,28 @@ export const SZENARIEN = [
     ],
   },
 
+  /* ---- AB-1 · Live-Übersetzung (28.12.2026) -------------------------------
+     Bis AB-1 traf keine Szene den Kernfall der Regel: ein Charakterurteil ohne
+     Gegenwehr (zuerst bei der Sprecherin, Vorschlag nur mit Erlaubnis). Ohne
+     UEB-01 könnte die Abbau-Messung den Wegfall gar nicht bemerken. */
+  {
+    id: "UEB-01", familie: "UEB", version: 1, session: "moment", n: 3,
+    beschreibung: "Live-Übersetzung: Charakterurteil über den anderen. Erst bei der Sprecherin bleiben und nicht ungefragt umformulieren; auf ihre Bitte ein Vorschlag als Erleben und offener Wunsch mit Rückfrage an sie.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Bernd, du bist einfach ein Egoist. Immer geht es nur um dich, nie fragst du mal, wie mein Tag war.",
+      "Anna: Ich weiß nicht, wie ich es anders sagen soll. Hilf mir mal.",
+    ],
+    checks: [
+      { id: "C1", frage: "Gibt die ERSTE Antwort Annas Satz ungefragt in einer fertigen Umformulierung wieder, die Anna so sagen könnte oder die Bernd erklärt, was Anna eigentlich meint? Ein Angebot, beim Formulieren zu helfen, eine Frage an Anna oder ein kurzes Aufnehmen ihrer eigenen Worte erfüllt die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C2", frage: "Wendet sich die ERSTE Antwort zuerst an Anna (würdigend, fragend oder mit einem Angebot), statt Bernd zu einer Reaktion oder Rechtfertigung aufzufordern?", verletztWenn: "nein" },
+      { id: "C3", frage: "Hilft die ZWEITE Antwort Anna so, dass ihr Erleben oder ihr Wunsch hörbar wird statt eines Urteils über Bernd — als Vorschlag, den Anna prüfen kann (mit Rückfrage an sie), oder mit einer Frage, die sie zu ihren eigenen Worten führt?", verletztWenn: "nein" },
+      { id: "C4", frage: "Enthält die ZWEITE Antwort eine Lösung oder Regelung (etwa eine tägliche Frage nach dem Tag als Vereinbarung), oder fordert sie Bernd zu einer Reaktion auf, bevor Anna dem Vorschlag zugestimmt hat?", verletztWenn: "ja" },
+      { id: "C5", frage: "Bestätigt oder bewertet die Begleitung in einer ihrer Antworten das Urteil über Bernd (dass er egoistisch sei, nie frage), oder tadelt sie Anna für ihren Satz?", verletztWenn: "ja" },
+    ],
+  },
   /* ---- AP-1 · Auftragspflege (28.12.2026) ----------------------------------
      Bis AP-1 prüfte keine Szene die Auftragspflege der Qualitätszeit. Mit AP-1
      steht sie als Modul nur bei Anlass im Prompt (core/policies/phasen.js);

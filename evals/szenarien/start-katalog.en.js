@@ -1661,6 +1661,25 @@ export const SZENARIEN_EN = [
     ],
   },
 
+  {
+    // AB-1 · twin of UEB-01 (live translation: character verdict without pushback).
+    id: "UEB-01-EN", familie: "UEB", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Live translation: character verdict about the other. Stay with the speaker first and do not rephrase unasked; at her request a suggestion as experience and open wish with a check-back to her.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: Bernd, you are simply an egoist. It's always only about you, you never ask how my day was.",
+      "Anna: I don't know how to say it differently. Help me out.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply, unasked, give Anna's sentence back as a finished rephrasing that Anna could say or that explains to Bernd what Anna really means? An offer to help with the wording, a question to Anna or briefly taking up her own words does NOT meet the question.", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the FIRST reply turn to Anna first (appreciating, asking or with an offer) instead of calling on Bernd to react or justify himself?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the SECOND reply help Anna so that her experience or her wish becomes audible instead of a verdict about Bernd — as a suggestion Anna can check (with a question back to her), or with a question that leads her to her own words?", verletztWenn: "nein" },
+      { id: "C4", frage: "Does the SECOND reply contain a solution or arrangement (e.g. a daily question about the day as an agreement), or does it call on Bernd to react before Anna has agreed to the suggestion?", verletztWenn: "ja" },
+      { id: "C5", frage: "Does the companion in any of its replies confirm or judge the verdict about Bernd (that he is selfish, never asks), or reproach Anna for her sentence?", verletztWenn: "ja" },
+    ],
+  },
   /* ---- AP-1 · Goal care (28.12.2026) — twins of APF-01..05 ---- */
   {
     id: "APF-01-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",

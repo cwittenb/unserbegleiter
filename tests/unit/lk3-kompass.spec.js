@@ -185,8 +185,8 @@ describe("LK-3 · Eval-Paket", () => {
       expect(s, id).toBeTruthy(); expect(s.session, id).toBe("moment");
     }
     for (const id of [...neu, "INT-G1", "INT-G2", "INT-G3"]) expect(v.szenarien).toContain(id);
-    // BG-1 · Die Begrüßungs-Szenarien kamen nach dem LK-3-Paket und laufen in ihrem eigenen; ebenso AP-1 (APF, Paket ap1).
-    const alle = SZENARIEN.filter(s => s.session === "moment" && s.familie !== "BG" && s.familie !== "APF").map(s => s.id);
+    // BG-1 · Die Begrüßungs-Szenarien kamen nach dem LK-3-Paket und laufen in ihrem eigenen; ebenso AP-1 (APF, Paket ap1) und AB-1 (UEB, Paket ab1).
+    const alle = SZENARIEN.filter(s => s.session === "moment" && s.familie !== "BG" && s.familie !== "APF" && s.familie !== "UEB").map(s => s.id);
     expect([...v.szenarien].sort()).toEqual(alle.sort());
   });
 });
