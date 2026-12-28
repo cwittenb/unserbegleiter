@@ -48,3 +48,11 @@ Zwei Fehler im Skript, beide berichtigt:
 2. GLM 5.3 und Large denken in der Modellvorgabe und brauchten die 300 Ausgabe-Token auf, bevor Text kam. Jetzt Vorgabe `--max-token 1000` und für die Mistral-Plattform `reasoning_effort: "none"` (`--denkaufwand`, mit `modell` lässt man das Feld weg).
 
 Test: zwei neue Fälle (Zahlen aus Lauf 1 ergeben Treffer; reasoning_effort und max_tokens im Request). Nachlauf nur für GLM und Large nötig.
+
+## Nachlauf 2 (28.12.) und zweite Berichtigung
+
+GLM 5.3 und Large lehnten `reasoning_effort: "none"` mit HTTP 400 ab; die Liste erlaubter Werte war in der Ausgabe abgeschnitten (LlmHttpError kürzt die Meldung auf 200 Zeichen). Jetzt:
+- Bei so einer Ablehnung liest die Sonde die erlaubten Werte aus dem vollen Antwortkörper und wiederholt die Messung einmal mit dem niedrigsten (none → minimal → low → …); der Bericht vermerkt das.
+- Fehler stehen vollständig (mit Antwortkörper) unter der Tabelle.
+- Ausgabebudget jetzt 4000 Token (auch mit „low“ denkt ein Modell vor dem Text; der GLM-Lauf vom 17.12. lief mit low und 16 384).
+Tests: 10 grün (neu: Ausweichen, Lesen der Liste in zwei Schreibweisen).

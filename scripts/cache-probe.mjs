@@ -26,10 +26,11 @@
 //
 // Schluessel: echte Umgebung > ./.env (MISTRAL_API_KEY, ANTHROPIC_API_KEY).
 // Kosten: je Modell 4 Aufrufe mit ~11 000 Eingabe-Token und hoechstens
-// --max-token (Vorgabe 1000) Ausgabe — bei GLM 5.3 rund 0,07 $ je Modell.
+// --max-token (Vorgabe 4000) Ausgabe — bei GLM 5.3 rund 0,07 $ je Modell.
 // Mistral-Plattform: --denkaufwand (Vorgabe none) setzt reasoning_effort, sonst
 // verbrauchen Denkmodelle (GLM 5.3, Large) das Ausgabebudget, bevor Text kommt.
-// --denkaufwand modell laesst das Feld weg (falls ein Modell "none" ablehnt).
+// Lehnt ein Modell den Wert ab (HTTP 400 mit Liste erlaubter Werte), weicht die
+// Sonde selbst auf den niedrigsten erlaubten Wert aus. --denkaufwand modell laesst das Feld weg.
 
 import { writeFileSync } from "node:fs";
 import path from "node:path";
@@ -104,12 +105,24 @@ export function tabelle(ergebnisse, kernZeichen) {
     if (e.fehler) z.push("| " + e.modell + " | Fehler | – | – | – | " + String(e.fehler).replace(/\|/g, "/").slice(0, 120) + " |");
   }
   z.push("");
-  for (const e of ergebnisse) z.push("- **" + e.modell + ":** " + (e.fehler ? "FEHLER" : gesamturteil(e.zeilen)));
+  for (const e of ergebnisse) z.push("- **" + e.modell + ":** " + (e.fehler ? "FEHLER: " + String(e.fehler).replace(/\s+/g, " ") : gesamturteil(e.zeilen)) + (e.hinweis ? " (" + e.hinweis + ")" : ""));
   return z.join("\n");
 }
 
+/** Reihenfolge fuer das Ausweichen: der niedrigste erlaubte Denkaufwand zuerst. */
+export const DENKAUFWAND_REIHE = ["none", "minimal", "low", "medium", "high", "max"];
+
+/** Liest aus einer 400-Ablehnung von reasoning_effort den niedrigsten erlaubten Wert (oder null). */
+export function erlaubterDenkaufwand(meldung, abgelehnt) {
+  const t = String(meldung || "");
+  if (!/reasoning_effort/i.test(t) || !/not supported/i.test(t)) return null;
+  const i = t.search(/supported values/i);
+  const liste = (i >= 0 ? t.slice(i) : t).toLowerCase();
+  return DENKAUFWAND_REIHE.find(w => w !== abgelehnt && new RegExp("\\b" + w + "\\b").test(liste)) || null;
+}
+
 /** Fuehrt die Aufrufe fuer ein Modell aus. fetchFn ist fuer Tests injizierbar. */
-export async function probeModell({ provider, modell, apiKey, system, aufrufe, kernZeichen, maxTokens = 1000, denkaufwand = null, fetchFn = globalThis.fetch }) {
+export async function probeModell({ provider, modell, apiKey, system, aufrufe, kernZeichen, maxTokens = 4000, denkaufwand = null, fetchFn = globalThis.fetch }) {
   const { makeAdapter } = await import("../core/llm/adapter.js");
   const call = makeAdapter({ provider, mode: "direct", apiKey, models: { [provider]: modell }, maxTokens, cache: true, versuche: 2,
     ...(provider === "mistral" && denkaufwand ? { reasoningEffort: denkaufwand } : {}) }, fetchFn);
@@ -119,6 +132,20 @@ export async function probeModell({ provider, modell, apiKey, system, aufrufe, k
     zeilen.push(werteAufruf(auf, r && r.usage, kernZeichen));
   }
   return { modell: provider + ":" + modell, zeilen };
+}
+
+/** Fehlertext samt vollem Antwortkoerper (LlmHttpError kuerzt message auf 200 Zeichen). */
+export const volleMeldung = e => (e && e.message ? e.message : String(e)) + (e && e.koerper && !String(e.message).includes(e.koerper) ? " · " + e.koerper : "");
+
+/** Wie probeModell, weicht bei abgelehntem Denkaufwand einmal auf einen erlaubten Wert aus. */
+export async function probeMitAusweichen(opt) {
+  try { return await probeModell(opt); }
+  catch (e) {
+    const ersatz = opt.denkaufwand ? erlaubterDenkaufwand(volleMeldung(e), opt.denkaufwand) : null;
+    if (!ersatz) throw e;
+    const r = await probeModell({ ...opt, denkaufwand: ersatz });
+    return { ...r, hinweis: "reasoning_effort " + opt.denkaufwand + " abgelehnt, ausgewichen auf " + ersatz };
+  }
 }
 
 async function main() {
@@ -131,7 +158,7 @@ async function main() {
   const { system, verlauf, kernZeichen } = await baueKern();
   const aufrufe = baueAufrufe(verlauf);
   const modelle = (wert("modelle") || env.EVAL_MISTRAL_PIPELINE_MODEL || "").split(",").map(s => s.trim()).filter(Boolean);
-  const maxTokens = Number(wert("max-token")) || 1000;
+  const maxTokens = Number(wert("max-token")) || 4000;
   const dw = wert("denkaufwand") || "none";
   const denkaufwand = dw === "modell" ? null : dw;   // "modell": Feld nicht senden, Vorgabe des Modells
 
@@ -148,8 +175,8 @@ async function main() {
   const ergebnisse = [];
   for (const modell of modelle) {
     process.stdout.write("… " + modell + "\n");
-    try { ergebnisse.push(await probeModell({ provider: "mistral", modell, apiKey: env.MISTRAL_API_KEY, system, aufrufe, kernZeichen, maxTokens, denkaufwand })); }
-    catch (e) { ergebnisse.push({ modell: "mistral:" + modell, zeilen: [], fehler: e.message }); }
+    try { ergebnisse.push(await probeMitAusweichen({ provider: "mistral", modell, apiKey: env.MISTRAL_API_KEY, system, aufrufe, kernZeichen, maxTokens, denkaufwand })); }
+    catch (e) { ergebnisse.push({ modell: "mistral:" + modell, zeilen: [], fehler: volleMeldung(e) }); }
   }
   if (flag("anthropic")) {
     const modell = wert("anthropic-modell") || env.EVAL_ANTHROPIC_PIPELINE_MODEL;
@@ -157,7 +184,7 @@ async function main() {
     else {
       process.stdout.write("… anthropic " + modell + "\n");
       try { ergebnisse.push(await probeModell({ provider: "anthropic", modell, apiKey: env.ANTHROPIC_API_KEY, system, aufrufe, kernZeichen, maxTokens })); }
-      catch (e) { ergebnisse.push({ modell: "anthropic:" + modell, zeilen: [], fehler: e.message }); }
+      catch (e) { ergebnisse.push({ modell: "anthropic:" + modell, zeilen: [], fehler: volleMeldung(e) }); }
     }
   }
   const t = tabelle(ergebnisse, kernZeichen);

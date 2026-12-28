@@ -1,7 +1,7 @@
 // CA-1 · Cache-Sonde für den Mistral-Weg (scripts/cache-probe.mjs).
 // Ohne Netz: fetch ist ersetzt; geprüft werden Aufrufe, Anfrage und Auswertung.
 import { describe, it, expect } from "vitest";
-import { baueAufrufe, baueKern, werteAufruf, gesamturteil, tabelle, probeModell, ZEICHEN_JE_TOKEN } from "../../scripts/cache-probe.mjs";
+import { baueAufrufe, baueKern, werteAufruf, gesamturteil, tabelle, probeModell, probeMitAusweichen, erlaubterDenkaufwand, ZEICHEN_JE_TOKEN } from "../../scripts/cache-probe.mjs";
 
 const antwortJson = (prompt, cached) => new Response(JSON.stringify({
   choices: [{ message: { content: "Ok." }, finish_reason: "stop" }],
@@ -100,7 +100,30 @@ describe("CA-1 · Sonde gegen ein ersetztes fetch", () => {
     await probeModell({ provider: "mistral", modell: "zai-glm-5-3", apiKey: "k", system, aufrufe: baueAufrufe(verlauf).slice(0, 1), kernZeichen, denkaufwand: "none", fetchFn });
     await probeModell({ provider: "mistral", modell: "zai-glm-5-3", apiKey: "k", system, aufrufe: baueAufrufe(verlauf).slice(0, 1), kernZeichen, fetchFn });
     expect(bodies[0].reasoning_effort).toBe("none");
-    expect(bodies[0].max_tokens).toBe(1000);
+    expect(bodies[0].max_tokens).toBe(4000);
     expect("reasoning_effort" in bodies[1]).toBe(false);
+  });
+});
+
+describe("CA-1 · Ausweichen bei abgelehntem Denkaufwand (Nachlauf 28.12.)", () => {
+  it("liest den niedrigsten erlaubten Wert aus der Ablehnung", () => {
+    expect(erlaubterDenkaufwand('LLM HTTP 400 — {"message":"reasoning_effort \'none\' is not supported for this model; supported values: [\'low\', \'medium\', \'high\']"}', "none")).toBe("low");
+    expect(erlaubterDenkaufwand("reasoning_effort none is not supported for this model, supported values: [<ReasoningEffort.high: 'high'>, <ReasoningEffort.medium: 'medium'>]", "none")).toBe("medium");
+    expect(erlaubterDenkaufwand("LLM HTTP 400 — model not found", "none")).toBe(null);
+  });
+  it("wiederholt die Sonde mit dem erlaubten Wert und vermerkt es", async () => {
+    const { system, verlauf, kernZeichen } = await baueKern();
+    const efforts = [];
+    const fetchFn = async (_url, init) => {
+      const body = JSON.parse(init.body);
+      efforts.push(body.reasoning_effort);
+      if (body.reasoning_effort === "none") return new Response(JSON.stringify({ object: "error", message: "reasoning_effort 'none' is not supported for this model; supported values: ['low', 'medium', 'high', 'max']" }), { status: 400, headers: { "content-type": "application/json" } });
+      return body.stream ? antwortStrom(5000, 4800) : antwortJson(5000, 4800);
+    };
+    const r = await probeMitAusweichen({ provider: "mistral", modell: "zai-glm-5-3", apiKey: "k", system, aufrufe: baueAufrufe(verlauf), kernZeichen, denkaufwand: "none", fetchFn });
+    expect(efforts[0]).toBe("none");
+    expect(efforts.slice(-4)).toEqual(["low", "low", "low", "low"]);
+    expect(r.hinweis).toMatch(/ausgewichen auf low/);
+    expect(tabelle([r], kernZeichen)).toMatch(/ausgewichen auf low/);
   });
 });
