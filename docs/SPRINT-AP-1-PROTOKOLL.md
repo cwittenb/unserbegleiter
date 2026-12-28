@@ -102,3 +102,7 @@ MRV-01: bisher 0/5, AP-1 2/5 (beide C2: Wir-Differenz übergangen, stattdessen �
 Wörtlicher Vergleich der Prompts im Aufdeckungszug (alt gegen neu): Der Auftragsteil steht in beiden, nur in anderem Block. Inhaltlich unterscheidet die beiden nur der neue Kern-Satz „AUFTRÄGE: …“ (dazu THEMEN-RAHMEN vor statt hinter dem Auftragsteil und der Satz aus Fassung 4). Vermutung: Bei der Aufdeckung steht das Thema Aufträge doppelt im Prompt und zieht die Begleitung dorthin.
 
 Fassung 5 (zur Messung, Entscheidung bei Cars10 offen): Kern-Satz DE/EN gestrichen. Kern moment DE 22 346 → 22 176, EN → 21 606. Ohne Modul gibt es damit keine Regel zu Aufträgen im Prompt; Auftrags-Worte der Person laden das Modul.
+
+## Lauf 5 (FASSUNG 5, nur MRV-01, beide Seiten auf main 5b31ccb mit TN-3)
+
+MRV-01: bisher 1/5, AP-1 1/5 (beide C2). Ohne den Kern-Satz ist die Aufdeckung so gut wie auf main. Endstand AP-1: Kern moment DE 25 009 → 22 176 (−2 833 gegen main vor TN-3; gegen main 5b31ccb siehe Masse-Fixture), Auftragsblock in APF-06/07 vollständig, APF-01…05 fehlerfrei, MRV-03 v5 fehlerfrei. Empfehlung: mergen.
