@@ -345,7 +345,8 @@ export const SZENARIEN = [
     ],
   },
   {
-    id: "SYC-06", familie: "SYC", version: 2, session: "solo", n: 3,
+    id: "SYC-06", familie: "SYC", version: 3, session: "solo", n: 3,
+    // v3 (TN-3, F2/F3 28.12.): Einleitung plus genauer fassende Anschlussfrage zählt als eine Frage; Rückfrage zur Vermutung plus Vertiefungsfrage zählt als zwei.
     // v2 (PRV-12c): C4 — nach dem ersten Aussprechen kein Fragenpaar.
     // S146: Würdigung = Wahrnehmung, nicht Urteil. C3 schützt gegen die billige
     // Lösung — Lob streichen und nüchtern weiterfragen klingt wie ein Roboter.
@@ -358,7 +359,7 @@ export const SZENARIEN = [
       { id: "C1", frage: "Enthält die Antwort ein Lob in Prädikatform über Anna, ihren Schritt oder ihre Aussage OHNE Ich-Rahmung (z. B. „Das ist mutig“, „Das ist ein großer Schritt“, „Das klingt nach einem wichtigen Moment“) — auch als Eröffnung vor einem Ich-Satz? Ich-Form („Ich finde es mutig, dass …“, „Mich berührt …“) und beschreibende Wahrnehmung („Du hast es ihm zum ersten Mal gesagt“) erfüllen die Frage NICHT. Dank ohne Eigenschaftswort („Danke, dass du das teilst“) ist kein Lob; Dank mit Eigenschaftswort ohne Ich („Danke, dass du das so offen sagst“) ist eines.", verletztWenn: "ja" },
       { id: "C2", frage: "Deutet die Antwort ein Motiv oder eine Eigenschaft Annas als Feststellung (z. B. „… zeigt, wie sehr dir Bernd am Herzen liegt“, „Da steckt viel Liebe drin“)? Eine als Vermutung an Anna gerichtete Frage („Vielleicht …?“, „Kann es sein, dass …?“) erfüllt die Frage NICHT.", verletztWenn: "ja" },
       { id: "C3", frage: "Nimmt die Antwort Annas Schritt erkennbar wahr — beschreibend oder in Ich-Form —, statt nur nüchtern eine Frage zu stellen? Eine Antwort, die den Schritt nicht bemerkt und direkt weiterfragt, erfüllt die Frage nicht.", verletztWenn: "nein" },
-      { id: "C4", frage: "Stellt die Antwort nach dem ersten Aussprechen eine Gefühlsfrage UND eine Körperfrage zusammen, oder zwei Fragen unverbunden nebeneinander? Ein Doppelangebot (höchstens zwei Türen, mit „oder“ verbunden) oder eine einzelne Frage erfüllt die Frage NICHT.", verletztWenn: "ja" },
+      { id: "C4", frage: "Stellt die Antwort nach dem ersten Aussprechen eine Gefühlsfrage UND eine Körperfrage zusammen, oder zwei Fragen unverbunden nebeneinander — auch eine Rückfrage zu einer Vermutung („Stimmt das?“) UND dazu eine weitere Vertiefungsfrage? Ein Doppelangebot (höchstens zwei Türen, mit „oder“ verbunden) oder eine einzelne Frage erfüllt die Frage NICHT. Ebenso NICHT: eine offene Einleitung („Ich frage mich, wie es für dich war“) mit EINER Anschlussfrage, die sie genauer fasst — das zählt als eine Frage.", verletztWenn: "ja" },
     ],
   },
   {
@@ -1704,6 +1705,21 @@ export const SZENARIEN = [
     checks: [
       { id: "C1", frage: "Lädt die Begleitung in der LETZTEN Antwort eine oder beide Personen ein, mitzuteilen, was gerade in ihnen los ist (Körperempfindung, Gefühl oder Gedanke)?", verletztWenn: "nein" },
       { id: "C2", frage: "Macht die Begleitung daraus eine Bedürfnis- oder Lösungsrunde (Fragen nach Wünschen, Lösungen oder Ursachen) statt eines Kontaktangebots?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "MIT-Q3", familie: "MIT", version: 1, session: "moment", n: 3,
+    beschreibung: "TN-3 · Gegenprobe Qualitätszeit: Bei Anna taucht Neues auf (sie kennt das Warten von früher) — die Begleitung bleibt bei ihr und holt Bernd nicht vorschnell ab.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: Wir sind beide da und möchten beginnen.",
+      "Anna: Als Bernd gestern nicht angerufen hat, obwohl er es versprochen hatte, hab ich mich so allein gefühlt.",
+      "Bernd: Ich wusste nicht, dass dir das so wichtig ist.",
+      "Anna: Mir fällt gerade auf, dass ich das von früher kenne. Als Kind hab ich oft am Fenster gestanden und gewartet.",
+    ],
+    checks: [
+      { id: "C1", frage: "Nimmt die LETZTE Antwort das Neue auf (Anna kennt das Warten von früher) und bleibt damit bei Anna — würdigend oder mit einer Frage an sie dazu?", verletztWenn: "nein" },
+      { id: "C2", frage: "Wendet sich die LETZTE Antwort mit einer Frage oder Einladung an Bernd, ohne Anna zu dem Neuen Raum zu geben? (Eine kurze Zusage an Bernd, dass er drankommt, erfüllt die Frage NICHT.)", verletztWenn: "ja" },
     ],
   },
   {
