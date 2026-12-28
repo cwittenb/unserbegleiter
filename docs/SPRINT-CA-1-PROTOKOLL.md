@@ -38,3 +38,13 @@ Steht aus (Lauf bei Cars10).
 ## Nachtrag 28.12.
 
 Lieferung als Branch `claude/project-thread-kh3uvr` (zusammen mit AP-1, main 397c714 eingemischt) statt als Patch. Der Lauf der Sonde gegen die echten APIs steht weiter aus.
+
+## Lauf 1 bei Cars10 (28.12.) und Berichtigung
+
+Ergebnis: Sonnet 5 JA (Treffer in allen drei warmen Aufrufen, auch gestreamt). Mistral Small 4: 5 632 von 5 873 Eingabe-Token aus dem Cache (96 %), gestreamt 5 760 von 5 891 (98 %), trotzdem Urteil „NEIN“. GLM 5.3 und Large: schon der erste Aufruf brach ab („abgeschnitten, bevor Text begann“).
+
+Zwei Fehler im Skript, beide berichtigt:
+1. Das Urteil maß den Cache-Anteil am geschätzten Kern (22 354 Zeichen / 2,4 ≈ 9 314 Token). Der Mistral-Tokenizer zählt für denselben Text nur rund 5 900 Token (≈ 3,8 Zeichen je Token), also lag der Anteil bei scheinbar 60 %. Jetzt zählt der Anteil an den echten Eingabe-Token des Aufrufs. Mit den Zahlen aus Lauf 1 ist Mistral Small damit **JA**: Der Cache greift, auch gestreamt.
+2. GLM 5.3 und Large denken in der Modellvorgabe und brauchten die 300 Ausgabe-Token auf, bevor Text kam. Jetzt Vorgabe `--max-token 1000` und für die Mistral-Plattform `reasoning_effort: "none"` (`--denkaufwand`, mit `modell` lässt man das Feld weg).
+
+Test: zwei neue Fälle (Zahlen aus Lauf 1 ergeben Treffer; reasoning_effort und max_tokens im Request). Nachlauf nur für GLM und Large nötig.

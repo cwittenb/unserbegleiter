@@ -37,13 +37,22 @@ describe("CA-1 · Aufrufe und Kern", () => {
 
 describe("CA-1 · Auswertung", () => {
   const kern = Math.round(10000 * ZEICHEN_JE_TOKEN);   // 10 000 Token
-  it("Treffer ab 90 % des Kerns, teilweise darunter, kein Treffer bei 0", () => {
+  it("Treffer ab 90 % der Eingabe, teilweise darunter, kein Treffer bei 0", () => {
     const auf = { name: "gleich", cacheErwartet: true, stream: false };
     expect(werteAufruf(auf, { in: 500, cacheRead: 9500 }, kern).urteil).toBe("Treffer");
     expect(werteAufruf(auf, { in: 6000, cacheRead: 4000 }, kern).urteil).toBe("teilweise");
     expect(werteAufruf(auf, { in: 10000, cacheRead: 0 }, kern).urteil).toBe("kein Treffer");
     expect(werteAufruf(auf, { in: 10000, cacheRead: null }, kern).urteil).toBe("keine Angabe");
     expect(werteAufruf(auf, { in: 500, cacheRead: 9500 }, kern).eingabe).toBe(10000);
+  });
+
+  it("misst an den echten Eingabe-Token, nicht am geschätzten Kern (Lauf 28.12., Mistral Small)", () => {
+    const auf = { name: "gleich", cacheErwartet: true, stream: false };
+    // 22 354 Zeichen Kern ≈ 9 314 Token geschätzt, Mistral zählt aber nur 5 873 Eingabe-Token.
+    const z = werteAufruf(auf, { in: 5873 - 5632, cacheRead: 5632 }, 22354);
+    expect(z.eingabe).toBe(5873);
+    expect(Math.round(z.anteil * 100)).toBe(96);
+    expect(z.urteil).toBe("Treffer");
   });
 
   it("kalter Aufruf: 0 ist in Ordnung, Treffer heißt nur „schon warm“", () => {
@@ -82,5 +91,16 @@ describe("CA-1 · Sonde gegen ein ersetztes fetch", () => {
     expect(r.zeilen.map(z => z.urteil)).toEqual(["kalt (ok)", "Treffer", "Treffer", "Treffer"]);
     expect(gesamturteil(r.zeilen)).toMatch(/^JA/);
     expect(tabelle([r], kernZeichen)).toMatch(/mistral:zai-glm-5-3 \| gestreamt/);
+  });
+
+  it("schickt reasoning_effort nur mit Denkaufwand und genug Ausgabebudget", async () => {
+    const { system, verlauf, kernZeichen } = await baueKern();
+    const bodies = [];
+    const fetchFn = async (_url, init) => { const body = JSON.parse(init.body); bodies.push(body); return body.stream ? antwortStrom(5000, 4800) : antwortJson(5000, 4800); };
+    await probeModell({ provider: "mistral", modell: "zai-glm-5-3", apiKey: "k", system, aufrufe: baueAufrufe(verlauf).slice(0, 1), kernZeichen, denkaufwand: "none", fetchFn });
+    await probeModell({ provider: "mistral", modell: "zai-glm-5-3", apiKey: "k", system, aufrufe: baueAufrufe(verlauf).slice(0, 1), kernZeichen, fetchFn });
+    expect(bodies[0].reasoning_effort).toBe("none");
+    expect(bodies[0].max_tokens).toBe(1000);
+    expect("reasoning_effort" in bodies[1]).toBe(false);
   });
 });

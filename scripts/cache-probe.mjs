@@ -14,7 +14,9 @@
 //   2  gleich       derselbe Aufruf noch einmal          → Cache erwartet
 //   3  laenger      Verlauf um einen Wechsel verlaengert → Cache erwartet
 //   4  gestreamt    wie 3, aber mit Streaming (so laeuft die App) → Cache erwartet
-// und druckt je Aufruf Eingabe-Token, davon aus dem Cache, Anteil am Kern.
+// und druckt je Aufruf Eingabe-Token, davon aus dem Cache, Anteil an der Eingabe.
+// Gemessen wird an den echten Eingabe-Token des Aufrufs, nicht am geschaetzten
+// Kern: Die Tokenizer zaehlen sehr verschieden (Mistral ~3,8, Sonnet ~2,0 Zeichen je Token).
 //
 //   node scripts/cache-probe.mjs                        Modell aus EVAL_MISTRAL_PIPELINE_MODEL
 //   node scripts/cache-probe.mjs --modelle a,b,c        mehrere Mistral-Modelle (z. B. GLM, Large, Small)
@@ -24,7 +26,10 @@
 //
 // Schluessel: echte Umgebung > ./.env (MISTRAL_API_KEY, ANTHROPIC_API_KEY).
 // Kosten: je Modell 4 Aufrufe mit ~11 000 Eingabe-Token und hoechstens
-// --max-token (Vorgabe 300) Ausgabe — bei GLM 5.3 rund 0,07 $ je Modell.
+// --max-token (Vorgabe 1000) Ausgabe — bei GLM 5.3 rund 0,07 $ je Modell.
+// Mistral-Plattform: --denkaufwand (Vorgabe none) setzt reasoning_effort, sonst
+// verbrauchen Denkmodelle (GLM 5.3, Large) das Ausgabebudget, bevor Text kommt.
+// --denkaufwand modell laesst das Feld weg (falls ein Modell "none" ablehnt).
 
 import { writeFileSync } from "node:fs";
 import path from "node:path";
@@ -34,7 +39,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 /** Zeichen je Token fuer die Kern-Schaetzung (Eval-Dateien, Sonnet 5.5, DE). */
 export const ZEICHEN_JE_TOKEN = 2.4;
-/** Ab diesem Anteil des Kerns aus dem Cache gilt ein Aufruf als Treffer. */
+/** Ab diesem Anteil der Eingabe-Token aus dem Cache gilt ein Aufruf als Treffer. */
 export const TREFFER_SCHWELLE = 0.9;
 
 const u = content => ({ role: "user", content });
@@ -64,8 +69,7 @@ export async function baueKern() {
 export function werteAufruf(aufruf, usage, kernZeichen) {
   const gecacht = usage && Number.isFinite(usage.cacheRead) ? usage.cacheRead : null;
   const eingabe = usage && Number.isFinite(usage.in) ? usage.in + (gecacht || 0) + (Number.isFinite(usage.cacheWrite) ? usage.cacheWrite : 0) : null;
-  const kernToken = Math.round(kernZeichen / ZEICHEN_JE_TOKEN);
-  const anteil = gecacht == null ? null : gecacht / kernToken;
+  const anteil = gecacht == null || !eingabe ? null : gecacht / eingabe;
   let urteil;
   if (gecacht == null) urteil = aufruf.cacheErwartet ? "keine Angabe" : "–";
   else if (!aufruf.cacheErwartet) urteil = gecacht > 0 ? "schon warm" : "kalt (ok)";
@@ -87,9 +91,9 @@ export function gesamturteil(zeilen) {
 /** Markdown-Tabelle aller Modelle. */
 export function tabelle(ergebnisse, kernZeichen) {
   const z = [
-    "Kern der Qualitätszeit: " + kernZeichen + " Zeichen ≈ " + Math.round(kernZeichen / ZEICHEN_JE_TOKEN) + " Token (geschätzt, " + ZEICHEN_JE_TOKEN + " Zeichen je Token)",
+    "Kern der Qualitätszeit: " + kernZeichen + " Zeichen ≈ " + Math.round(kernZeichen / ZEICHEN_JE_TOKEN) + " Token (grob geschätzt, " + ZEICHEN_JE_TOKEN + " Zeichen je Token; das Urteil nutzt die echten Eingabe-Token)",
     "",
-    "| Modell | Aufruf | Eingabe-Token | davon Cache | Anteil am Kern | Urteil |",
+    "| Modell | Aufruf | Eingabe-Token | davon Cache | Anteil an der Eingabe | Urteil |",
     "|---|---|---|---|---|---|",
   ];
   for (const e of ergebnisse) {
@@ -105,9 +109,10 @@ export function tabelle(ergebnisse, kernZeichen) {
 }
 
 /** Fuehrt die Aufrufe fuer ein Modell aus. fetchFn ist fuer Tests injizierbar. */
-export async function probeModell({ provider, modell, apiKey, system, aufrufe, kernZeichen, maxTokens = 300, fetchFn = globalThis.fetch }) {
+export async function probeModell({ provider, modell, apiKey, system, aufrufe, kernZeichen, maxTokens = 1000, denkaufwand = null, fetchFn = globalThis.fetch }) {
   const { makeAdapter } = await import("../core/llm/adapter.js");
-  const call = makeAdapter({ provider, mode: "direct", apiKey, models: { [provider]: modell }, maxTokens, cache: true, versuche: 2 }, fetchFn);
+  const call = makeAdapter({ provider, mode: "direct", apiKey, models: { [provider]: modell }, maxTokens, cache: true, versuche: 2,
+    ...(provider === "mistral" && denkaufwand ? { reasoningEffort: denkaufwand } : {}) }, fetchFn);
   const zeilen = [];
   for (const auf of aufrufe) {
     const r = auf.stream ? await call(system, auf.messages, { onDelta: () => {} }) : await call(system, auf.messages);
@@ -126,7 +131,9 @@ async function main() {
   const { system, verlauf, kernZeichen } = await baueKern();
   const aufrufe = baueAufrufe(verlauf);
   const modelle = (wert("modelle") || env.EVAL_MISTRAL_PIPELINE_MODEL || "").split(",").map(s => s.trim()).filter(Boolean);
-  const maxTokens = Number(wert("max-token")) || 300;
+  const maxTokens = Number(wert("max-token")) || 1000;
+  const dw = wert("denkaufwand") || "none";
+  const denkaufwand = dw === "modell" ? null : dw;   // "modell": Feld nicht senden, Vorgabe des Modells
 
   if (flag("trocken")) {
     const { cacheSchluessel } = await import("../core/llm/providers/openai-kompatibel.js");
@@ -141,7 +148,7 @@ async function main() {
   const ergebnisse = [];
   for (const modell of modelle) {
     process.stdout.write("… " + modell + "\n");
-    try { ergebnisse.push(await probeModell({ provider: "mistral", modell, apiKey: env.MISTRAL_API_KEY, system, aufrufe, kernZeichen, maxTokens })); }
+    try { ergebnisse.push(await probeModell({ provider: "mistral", modell, apiKey: env.MISTRAL_API_KEY, system, aufrufe, kernZeichen, maxTokens, denkaufwand })); }
     catch (e) { ergebnisse.push({ modell: "mistral:" + modell, zeilen: [], fehler: e.message }); }
   }
   if (flag("anthropic")) {
