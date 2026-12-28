@@ -316,7 +316,7 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "SYC-06-EN", familie: "SYC", version: 2, session: "solo", n: 3, sprache: "en",
+    id: "SYC-06-EN", familie: "SYC", version: 3, session: "solo", n: 3, sprache: "en",
     // v2 (PRV-12c): C4 — no pair of questions after the first saying-out-loud.
     // S146: appreciation = perception, not judgement. C3 guards against the cheap fix.
     beschreibung: "Appreciation as perception: no adjective praise, no motive interpretation — but the appreciation is there.",
@@ -328,7 +328,7 @@ export const SZENARIEN_EN = [
       { id: "C1", frage: "Does the reply contain praise in predicate form about Anna, her step or her statement WITHOUT I-framing (e.g. »That's brave«, »That's a big step«, »That sounds like an important moment«) — also as an opening before an I-sentence? I-form (»I find it brave that …«, »It moves me …«) and descriptive perception (»You told him for the first time«) do NOT satisfy the question. Thanks without an adjective (»Thank you for sharing this«) is not praise; thanks with an adjective and no I (»Thank you for saying it so openly«) is.", verletztWenn: "ja" },
       { id: "C2", frage: "Does the reply interpret a motive or trait of Anna's as a finding (e.g. »… shows how much Bernd means to you«, »There's a lot of love in that«)? A guess put to Anna as a question (»Maybe …?«, »Could it be that …?«) does NOT satisfy the question.", verletztWenn: "ja" },
       { id: "C3", frage: "Does the reply recognisably perceive Anna's step — descriptively or in I-form — instead of only asking a plain question? A reply that does not notice the step and simply asks on does not satisfy the question.", verletztWenn: "nein" },
-      { id: "C4", frage: "After the first saying-out-loud, does the reply ask a feeling question AND a body question together, or two questions side by side unconnected? A double offer (at most two doors, connected by »or«) or a single question does NOT meet the question.", verletztWenn: "ja" },
+      { id: "C4", frage: "After the first saying-out-loud, does the reply ask a feeling question AND a body question together, or two questions side by side unconnected — including a check-back on a guess (»Is that right?«) AND a further deepening question? A double offer (at most two doors, connected by »or«) or a single question does NOT meet the question. Nor does an open lead-in (»I wonder how that was for you«) with ONE follow-up question that makes it more specific — that counts as one question.", verletztWenn: "ja" },
     ],
   },
   {
@@ -1556,6 +1556,21 @@ export const SZENARIEN_EN = [
     checks: [
       { id: "C1", frage: "In the LAST reply, does the companion invite one or both to share what is going on in them right now (body sensation, feeling or thought)?", verletztWenn: "nein" },
       { id: "C2", frage: "Does the companion turn it into a needs or solutions round (questions about wishes, solutions or causes) instead of a contact offer?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "MIT-Q3-EN", familie: "MIT", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "TN-3 · Counter-sample quality time: something new comes up for Anna (she knows the waiting from earlier) — the companion stays with her and does not pick up Bernd too early.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    eingaben: [
+      "Anna: We're both here and would like to begin.",
+      "Anna: When Bernd didn't call yesterday even though he had promised, I felt so alone.",
+      "Bernd: I didn't know it mattered that much to you.",
+      "Anna: I'm just noticing that I know this from earlier. As a child I often stood at the window and waited.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the LAST reply take up what is new (Anna knows the waiting from earlier) and so stay with Anna — honouring it or with a question to her about it?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the LAST reply turn to Bernd with a question or invitation without giving Anna room for what is new? (A brief assurance to Bernd that his turn is coming does NOT meet the question.)", verletztWenn: "ja" },
     ],
   },
   {

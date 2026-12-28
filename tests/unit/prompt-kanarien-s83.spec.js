@@ -22,7 +22,7 @@ const faelle = [
     nbBeispiel: "handelt in DREI Schritten statt zu fragen",
     nbSchritte: "die Session würdevoll weiterführen",
     momBeilaeufig: "gerade die beiläufige am Einstieg",
-    momPflicht: "Eine Vertiefung pro Nachricht",
+    momPflicht: "Eine Frage pro Nachricht",   // TN-3: vorher „Eine Vertiefung pro Nachricht“
     momErsatz: "Eine Prozess- oder Okay-Frage ersetzt die Vertiefung nicht",
     endPunkt: "lass uns hier einen Punkt machen",
     endRegel: "END-SIGNALE ERNST NEHMEN",
@@ -42,7 +42,7 @@ const faelle = [
     nbBeispiel: "acts in three steps instead of asking",
     nbSchritte: "continue the session with dignity",
     momBeilaeufig: "the casual one at the start especially",
-    momPflicht: "One deepening per message",
+    momPflicht: "One question per message",
     momErsatz: "A process or okay question does not replace the deepening",
     endPunkt: "let's leave it here",
     endRegel: "Take END SIGNALS SERIOUSLY",
