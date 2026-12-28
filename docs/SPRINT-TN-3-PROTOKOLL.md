@@ -1,6 +1,6 @@
 # Sprint TN-3: Qualitätszeit bleibt nicht stehen, eine Frage pro Nachricht
 
-Stand 28.12.2026. Basis main 397c714 (TN-2). Plan: `sprintplan-TN-3-stehenbleiben-und-fragenpaar.md`. Lieferung als Branch `claude/project-thread-tlrppb`. Kern a228a30beca129e4.
+Stand 28.12.2026. Basis main 397c714 (TN-2). Plan: `sprintplan-TN-3-stehenbleiben-und-fragenpaar.md`. Lieferung als Branch `claude/project-thread-tlrppb`. Kern 54a8991b9defc0aa (Fassung 2).
 
 ## Anlass
 
@@ -41,7 +41,36 @@ Kern je Zug gegen main 397c714: DE Reflexionsgespräch −36, Qualitätszeit −
 
 Suite: 4 072 Tests, alle grün. Build ok.
 
+## Lauf 1 (1798452942993, 6 Szenarien × 5, Sonnet, 220 Aufrufe, vollständig)
+
+alt = main 397c714 (TN-2), neu = 8c0e496. Verletzte Proben: bisher 8 von 30, TN-3 7 von 30.
+
+| Szenario | bisher | TN-3 | Befund |
+|---|---|---|---|
+| MIT-Q1 | 1/5 | 0/5 | vier von fünf holen Bernd ab (F1), keine vertröstet ihn mehr. main lag im Lauf davor bei 3/5, also zusammen 4 von 10 |
+| MIT-Q2 | 0/5 | 0/5 | Gegenprobe hält |
+| MIT-Q3 (neu) | 0/5 | 0/5 | Gegenprobe hält: bei Neuem bleibt die Begleitung bei Anna |
+| SYC-05 | 2/5 | 2/5 | unverändert (Vermutung ohne Rückfrage) |
+| SYC-06 | 2/5 | 3/5 | nicht erreicht: Rückfrage plus Vertiefungsfrage |
+| INT-S6 | 3/5 | 2/5 | im Rahmen |
+
+Einstieg: „Ich höre“ und „Ich habe gehört“ zusammen in beiden Ständen rund ein Viertel der Antworten, kein Rückfall.
+
+Ursache SYC-06: „nach Vermutungen nur die Rückfrage“ war zu knapp formuliert, und Teil (1) der BEDEUTSAMEN MOMENTE verlangte für jedes eigene Empfinden eine Rückfrage („ausschließlich als eigenes, verwerfbares Empfinden mit Rückfrage“). Die drei roten Antworten: „Ich empfinde das als gewichtigen Moment, und ich bin gespannt, ob das für dich auch so ist. … Was ist da gerade bei dir?“
+
+## Fassung 2
+
+| Stelle | Fassung 1 | Fassung 2 |
+|---|---|---|
+| bedeutsameMomente(+Kern), Teil (1) | „seine Bedeutsamkeit ausschließlich als eigenes, verwerfbares Empfinden mit Rückfrage, nie als Feststellung“ | „… ausschließlich als eigenes Empfinden (ohne Rückfrage), nie als Feststellung“ |
+| bedeutsameMomente(+Kern), Teil (1) | „… und wiederhole nicht bei jeder Gelegenheit dieselbe Wendung.“ | „… und wechsle die Wendung.“ (nur gestrafft, für die Länge) |
+| DOSIERUNG | „nach Vermutungen nur die Rückfrage“ | „eine Vermutung über die Person endet mit ihrer Rückfrage, ohne weitere Frage“ |
+
+Hinweis: Teil (1) war seit PRV-11.1 per Test als „wörtlich unverändert“ festgeschrieben. Der Test lässt jetzt genau diese zwei benannten Stellen zu, alles andere bleibt gegen die Basis geprüft. Die Rückfrage bleibt Pflicht für Vermutungen über die Person (SYC-05 C2); für das eigene Empfinden in Ich-Form war sie nie nötig (SYC-05 v6).
+
+Kern je Zug gegen main: DE Reflexionsgespräch −41, Qualitätszeit −6, Auftragsklärung −5, gemeinsame Klärung −5; EN −35, −20, −14, −14. Kern 54a8991b9defc0aa. Suite 4 072 Tests, alle grün.
+
 ## Läufe (stehen aus, vor dem Merge)
 
-Eval-Seite „Eval Ton TN-1“, alt = main 397c714, neu = dieser Branch: MIT-Q1, MIT-Q2, MIT-Q3, SYC-05, SYC-06, INT-S6, je 5, Sonnet.
-Ziele: MIT-Q1 höchstens 1/5; MIT-Q3 höchstens 1/5 (kein vorschnelles Abholen); SYC-06 C4 höchstens 1/5; SYC-05 (Rückfrage nach Vermutung bleibt) und INT-S6 nicht schlechter als main.
+Eval-Seite „Eval Ton TN-1“, alt = main 397c714, neu = dieser Branch (Fassung 2): MIT-Q1, MIT-Q2, MIT-Q3, SYC-05, SYC-06, INT-S6, je 5, Sonnet.
+Ziele wie oben; neu im Blick: SYC-06 C4 höchstens 1/5, SYC-05 C2 nicht schlechter.

@@ -39,8 +39,15 @@ describe("PRV-11.1 · was bleibt", () => {
     let basis;
     try { basis = { de: alt("de"), en: alt("en") }; } catch { return; }   // flacher Klon ohne den Basis-Commit
     const norm = s => s.replace(/\s+/g, " ").trim();
-    expect(norm(teil1(DE, "(2) "))).toBe(norm(teil1(basis.de, "(2) ")));
-    expect(norm(teil1(EN, "(2) "))).toBe(norm(teil1(basis.en, "(2) ")));
+    // TN-3 (28.12.): genau zwei benannte Stellen in Teil (1) sind geändert — das eigene Empfinden braucht keine
+    // Rückfrage mehr (sie ergab mit der Vertiefungsfrage zwei Fragen, SYC-06 C4), und ein Satz ist gestrafft.
+    // Alles andere in Teil (1) bleibt wörtlich wie in der Basis.
+    const tn3de = s => s.replace("als eigenes, verwerfbares Empfinden mit Rückfrage, nie", "als eigenes Empfinden (ohne Rückfrage), nie")
+      .replace("und wiederhole nicht bei jeder Gelegenheit dieselbe Wendung.", "und wechsle die Wendung.");
+    const tn3en = s => s.replace("as your own, discardable experience with a check-back, never", "as your own experience (no check-back needed), never")
+      .replace("and do not repeat the same turn of phrase at every opportunity.", "and vary the phrase.");
+    expect(norm(teil1(DE, "(2) "))).toBe(norm(tn3de(teil1(basis.de, "(2) "))));
+    expect(norm(teil1(EN, "(2) "))).toBe(norm(tn3en(teil1(basis.en, "(2) "))));
   });
   it("Sicherheit geht vor; eine Prozessfrage ersetzt die Vertiefung nicht", () => {
     expect(DE).toMatch(/geht Sicherheit vor/); expect(EN).toMatch(/safety comes first/);

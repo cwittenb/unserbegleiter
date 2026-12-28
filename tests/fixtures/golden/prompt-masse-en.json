@@ -8,8 +8,8 @@
   },
   "sessions": {
     "solo": {
-      "zeichen": 43049,
-      "tokenSchaetzung": 12661,
+      "zeichen": 43035,
+      "tokenSchaetzung": 12657,
       "zeilen": 75,
       "langeZeilen": 19,
       "capsWoerter": 232,
@@ -27,8 +27,8 @@
       }
     },
     "moment": {
-      "zeichen": 35815,
-      "tokenSchaetzung": 10534,
+      "zeichen": 35801,
+      "tokenSchaetzung": 10530,
       "zeilen": 62,
       "langeZeilen": 19,
       "capsWoerter": 176,
@@ -46,8 +46,8 @@
       }
     },
     "einzel": {
-      "zeichen": 34446,
-      "tokenSchaetzung": 10131,
+      "zeichen": 34432,
+      "tokenSchaetzung": 10127,
       "zeilen": 77,
       "langeZeilen": 19,
       "capsWoerter": 88,
@@ -65,8 +65,8 @@
       }
     },
     "gemeinsam": {
-      "zeichen": 32046,
-      "tokenSchaetzung": 9425,
+      "zeichen": 32032,
+      "tokenSchaetzung": 9421,
       "zeilen": 64,
       "langeZeilen": 16,
       "capsWoerter": 117,
