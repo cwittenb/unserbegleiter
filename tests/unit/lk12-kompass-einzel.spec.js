@@ -16,17 +16,17 @@ const faelle = [
     kopf: "KOMPASS (dein nächster Zug mit Anna)", blick: "(3) Blick: bei sich · bei Bernd · bei uns",
     adressat: "Wem dein Zug gilt", lagebild: "VERTIEFUNG NACH LAGE", paarKopf: "KOMPASS (dein nächster Zug zwischen den beiden)",
     regeln: [/Halt geben \(NOT & KRISE\)/, /bleibt sie dabei, ausführlicher würdigen statt weiterfragen/, /ihr Erleben würdigen und zu ihr zurück/,
-      /ein benanntes Gefühl oder einen Schmerz aufnehmen und weiterführen/, /nicht erneut danach fragen oder zum Mitteilen einladen/, /eine Einsicht in ihren Worten aufnehmen/,
+      /ein benanntes Gefühl oder einen Schmerz aufnehmen, höchstens einmal eingrenzen \(was, wie, wo\), dann weiterführen/ /* TN-2 */, /nicht erneut zum Mitteilen einladen/, /eine Einsicht in ihren Worten aufnehmen/,
       /bei Wiederkehrendem erkunden, woher sie es kennt/, /nach Wunschbild oder Ausnahme fragen/, /Körperfrage nur bei Unbenennbarem, nie mit der Gefühlsfrage/],
-    nichtHier: [/eher zum Dahinterliegenden oder zum Wunsch als tiefer hinein/, /Zwiegespräch/, /beide/],
+    nichtHier: [/dann zum Bedürfnis dahinter oder zum Wunsch, nicht tiefer in Körper oder Bild/, /Zwiegespräch/, /beide/],
   }],
   ["en", EN, PEN, {
     kopf: "COMPASS (your next move with Anna)", blick: "(3) View: with herself · with Bernd · with us",
     adressat: "Whom your move", lagebild: "DEEPENING BY SITUATION", paarKopf: "COMPASS (your next move between them)",
     regeln: [/give hold \(DISTRESS & CRISIS\)/, /if she stays with it, honour it more fully instead of asking on/, /honour her experience and return to her/,
-      /take up a named feeling or pain and lead on/, /do not ask about it again or invite her to share/, /take up an insight in her words/,
+      /take up a named feeling or pain, narrow it down once at most \(what, how, where\), then lead on/ /* TN-2 */, /do not invite her to share again/, /take up an insight in her words/,
       /explore where she knows it from/, /wished-for picture or an exception/, /a body question only for the unnameable, never with the feeling question/],
-    nichtHier: [/towards what lies behind it or the wish than deeper in/, /dialogue between them/, /\bboth\b/],
+    nichtHier: [/then towards the need behind it or the wish, not deeper into body or image/, /dialogue between them/, /\bboth\b/],
   }],
 ];
 

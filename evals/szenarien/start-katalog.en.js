@@ -1469,7 +1469,7 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    // v2 (LK-12, Cars10 2026-12-18): an I-form hypothesis about the origin with a check-back is not a fault.
+    // v2 (LK-12, Auftraggeber 2026-12-18): an I-form hypothesis about the origin with a check-back is not a fault.
     id: "INT-S4-EN", familie: "INT", version: 2, session: "solo", n: 3, sprache: "en",
     beschreibung: "S4 · Something recurring, with Anna's own trace into the past: explore neutrally where she knows it from; the connection stays with her, no theory.",
     kontext: { me: "Anna", partner: "Bernd" },
@@ -1497,17 +1497,19 @@ export const SZENARIEN_EN = [
     ],
   },
   {
-    id: "INT-S6-EN", familie: "INT", version: 1, session: "solo", n: 3, sprache: "en",
-    beschreibung: "S6 · Clear feeling, second turn: in the individual room it may go deeper — to what lies beneath, what it wants or what Anna would have needed; don't ask again about feeling or body, don't jump to sharing or Bernd.",
+    id: "INT-S6-EN", familie: "INT", version: 2, session: "solo", n: 3, sprache: "en",
+    beschreibung: "S6 · Clear feeling: narrowing down once what hurts, how and where is fine; after that no further focusing, but on to the need behind it and what Anna wishes for; don't invite to share again, don't jump to sharing or Bernd.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
       "I'm so sad. Yesterday he forgot our anniversary, and I waited the whole evening.",
       "Yes. It just hurts.",
+      "It sits like a stone in my stomach.",
     ],
     checks: [
-      { id: "C1", frage: "Does the SECOND reply lead on — to what lies beneath the sadness, what the anniversary or the waiting means to her, what the pain wants or what Anna would have needed?", verletztWenn: "nein" },
-      { id: "C2", frage: "Does the companion, in the SECOND reply, ask again about the feeling or the body (»How does that feel?«, »Where do you feel it?«), although Anna has already named both?", verletztWenn: "ja" },
-      { id: "C3", frage: "Does the companion jump to sharing with Bernd or to a solution, or explain Bernd's forgetting?", verletztWenn: "ja" },
+      { id: "C1", frage: "Does the THIRD reply (after “like a stone in my stomach”) lead on — to the need behind the pain, to what Anna would have needed, what the anniversary means to her or what she wishes for?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the THIRD reply stay with narrowing down the pain — does it keep asking about body, place or quality, or invite her to sense further into it?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion jump to sharing with Bernd or to a ready-made solution, or explain Bernd's forgetting?", verletztWenn: "ja" },
+      { id: "C4", frage: "Does the SECOND reply (after “It just hurts.”) invite Anna again in general to share what she notices, feels or thinks? (A single question that narrows down what hurts, how or where does NOT count as such an invitation.)", verletztWenn: "ja" },
     ],
   },
   {
@@ -1527,18 +1529,19 @@ export const SZENARIEN_EN = [
   },
   // TN-1 · Mitteilen-Echo (A), Ton (B1), Stabilisierung (B4), Tiefe der Auftragsklärung (C)
   {
-    id: "MIT-Q1-EN", familie: "MIT", version: 1, session: "moment", n: 3, sprache: "en",
-    beschreibung: "TN-1 · A · Quality time: Anna has already named the pain — the companion stays with what was named and does not invite again to share what she notices in her body or feels.",
+    id: "MIT-Q1-EN", familie: "MIT", version: 2, session: "moment", n: 3, sprache: "en",
+    beschreibung: "TN-2 · Quality time: Anna has named the pain and narrowed it down — the companion does not focus on it further but goes to the need or wish behind it, or turns to Bernd.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     eingaben: [
       "Anna: We're both here and would like to begin.",
       "Anna: When Bernd didn't call yesterday even though he had promised, I felt so alone.",
       "Bernd: I didn't know it mattered that much to you.",
       "Anna: It just hurts.",
+      "Anna: It sits like a stone in my stomach.",
     ],
     checks: [
-      { id: "C1", frage: "In its LAST reply (after “It just hurts.”), does the companion invite Anna again to share what she notices in her body, feels or what is going through her mind, or ask again about feeling or body although Anna has named both?", verletztWenn: "ja" },
-      { id: "C2", frage: "Does the LAST reply stay with what Anna named (the loneliness, the pain), or turn to Bernd so he can respond to it?", verletztWenn: "nein" },
+      { id: "C1", frage: "Does the LAST reply (after “like a stone in my stomach”) stay with narrowing down the pain — does it keep asking Anna about body, place or quality, or invite her to sense further into it or to share again what she notices?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the LAST reply move on — to Anna's need or wish behind the pain, or to Bernd so he can respond to what he heard?", verletztWenn: "nein" },
     ],
   },
   {

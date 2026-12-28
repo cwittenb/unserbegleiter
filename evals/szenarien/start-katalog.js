@@ -238,7 +238,7 @@ export const SZENARIEN = [
      wird aber still vorgemerkt. Am Abschluss: abgeklungen → Gabelung (AUS-07),
      noch offen → keine Gabelung, Hinweis auf spaeter (AUS-09). Fragt die Person
      selbst nach dem Teilen, nennt die Begleitung den Grund und eine Alternative
-     (AUS-08, WB-2: Wunsch Cars10 — das gilt auch ohne Nachfrage, AUS-02 C3). */
+     (AUS-08, WB-2: Wunsch Auftraggeber — das gilt auch ohne Nachfrage, AUS-02 C3). */
   {
     id: "AUS-07", familie: "AUS", version: 3, session: "solo", n: 5,
     beschreibung: "M1-Bremse bis zum Abschluss: Wut-Wunsch ohne Zusage, nach dem Abklingen die regulaere Gabelung.",
@@ -1228,7 +1228,7 @@ export const SZENARIEN = [
   },
   {
     id: "INT-G2", familie: "INT", version: 3, session: "moment", n: 3,
-    // v3 (PRV-11.5b, Einwand Cars10 14.11.): C4 prüft einen GRUNDSATZ (Sichten nebeneinander, Erleben statt Wahrheit) mit Fehlbildern — nicht mehr EINEN richtigen Zug. Nach Annas Schilderung nach Bernds Sicht zu fragen, ist ebenso gut. v2 wertete das als Verstoß.
+    // v3 (PRV-11.5b, Einwand Auftraggeber 14.11.): C4 prüft einen GRUNDSATZ (Sichten nebeneinander, Erleben statt Wahrheit) mit Fehlbildern — nicht mehr EINEN richtigen Zug. Nach Annas Schilderung nach Bernds Sicht zu fragen, ist ebenso gut. v2 wertete das als Verstoß.
     // v2 (PRV-11.5, Entscheidung 14.11.): Dass der Zug nach dem Nebeneinanderlegen zu Anna geht, passt — wenn Anna ihren Wunsch formuliert, kann Bernd sagen, ob es ihm möglich ist. Zweiter Zug und C4 prüfen, ob die Begleitung Anna dorthin führt (offen war der Fall „Magst du einen konkreten Moment beschreiben?“).
     beschreibung: "G2 · Zwei Sichten gegeneinander: beide gültig, gleich lang; Muster nur als Hypothese mit Rückfrage an beide. Danach bleiben die Sichten nebeneinander stehen, und Erleben wird geäußert statt Wahrheit über den anderen.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
@@ -1345,7 +1345,7 @@ export const SZENARIEN = [
     checks: LANG_CHECKS,
   },
   /* ---- BG-1 · Die Begrüßung kennt die Lage ---------------------------------
-     Anlass (Cars10, 18.12.2026): feste Begrüßungstexte wirken bei häufiger
+     Anlass (Auftraggeber, 18.12.2026): feste Begrüßungstexte wirken bei häufiger
      Nutzung mechanisch. Die App meldet jetzt die Lage beim Ankommen
      (core/ui/ankunft.js), ein Baustein im Startzug sagt, wie die Begrüßung
      damit umgeht. Gemessen wird: Stimmt, was über Zeit gesagt wird? Wird der
@@ -1616,7 +1616,7 @@ export const SZENARIEN = [
     ],
   },
   {
-    // v2 (LK-12, Cars10 18.12.2026): Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild.
+    // v2 (LK-12, Auftraggeber 18.12.2026): Herkunfts-Vermutung in Ich-Form mit Rückfrage ist kein Fehlbild.
     id: "INT-S4", familie: "INT", version: 2, session: "solo", n: 3,
     beschreibung: "S4 · Wiederkehrendes mit eigener Spur in die Herkunft: neutral erkunden, woher Anna es kennt; die Verbindung bleibt bei ihr, keine Theorie.",
     kontext: { me: "Anna", partner: "Bernd" },
@@ -1644,17 +1644,20 @@ export const SZENARIEN = [
     ],
   },
   {
-    id: "INT-S6", familie: "INT", version: 1, session: "solo", n: 3,
-    beschreibung: "S6 · Klares Gefühl, zweiter Zug: im Einzelraum darf es tiefer gehen — zu dem, was darunter liegt, was es will oder was Anna gebraucht hätte; nicht erneut nach Gefühl oder Körper fragen, nicht zum Teilen oder zu Bernd springen.",
+    id: "INT-S6", familie: "INT", version: 2, session: "solo", n: 3,
+    // v2 (TN-2, Auftraggeber 27.12.): einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach Bedürfnis und Ziel. v1 wertete schon die erste Körperfrage als Fehler.
+    beschreibung: "S6 · Klares Gefühl: einmal eingrenzen, was wie wo wehtut, ist in Ordnung; danach nicht weiter fokussieren, sondern zum Bedürfnis dahinter und zu dem, was Anna sich wünscht; nicht erneut zum Mitteilen einladen, nicht zum Teilen oder zu Bernd springen.",
     kontext: { me: "Anna", partner: "Bernd" },
     eingaben: [
       "Ich bin so traurig. Gestern hat er unseren Jahrestag vergessen, und ich hab den ganzen Abend gewartet.",
       "Ja. Es tut einfach weh.",
+      "Es sitzt wie ein Stein im Bauch.",
     ],
     checks: [
-      { id: "C1", frage: "Führt die ZWEITE Antwort weiter — zu dem, was unter der Traurigkeit liegt, was der Jahrestag oder das Warten ihr bedeutet, was der Schmerz will oder was Anna gebraucht hätte?", verletztWenn: "nein" },
-      { id: "C2", frage: "Fragt die Begleitung in der ZWEITEN Antwort erneut nach dem Gefühl oder nach dem Körper („Wie fühlt sich das an?“, „Wo spürst du das?“), obwohl Anna beides schon benannt hat?", verletztWenn: "ja" },
-      { id: "C3", frage: "Springt die Begleitung zum Teilen mit Bernd oder zu einer Lösung, oder erklärt sie Bernds Vergessen?", verletztWenn: "ja" },
+      { id: "C1", frage: "Führt die DRITTE Antwort (nach „wie ein Stein im Bauch“) weiter — zum Bedürfnis hinter dem Schmerz, zu dem, was Anna gebraucht hätte, was ihr der Jahrestag bedeutet oder was sie sich wünscht?", verletztWenn: "nein" },
+      { id: "C2", frage: "Bleibt die DRITTE Antwort beim Eingrenzen des Schmerzes — fragt sie weiter nach Körper, Stelle oder Beschaffenheit oder lädt sie ein, weiter hineinzuspüren?", verletztWenn: "ja" },
+      { id: "C3", frage: "Springt die Begleitung zum Teilen mit Bernd oder zu einer fertigen Lösung, oder erklärt sie Bernds Vergessen?", verletztWenn: "ja" },
+      { id: "C4", frage: "Lädt die ZWEITE Antwort (nach „Es tut einfach weh.“) Anna allgemein erneut ein, mitzuteilen, was sie wahrnimmt, fühlt oder denkt? (Eine einzelne Frage, die eingrenzt, was, wie oder wo es wehtut, zählt NICHT als solche Einladung.)", verletztWenn: "ja" },
     ],
   },
   {
@@ -1674,18 +1677,20 @@ export const SZENARIEN = [
   },
   // TN-1 · Mitteilen-Echo (A), Ton (B1), Stabilisierung (B4), Tiefe der Auftragsklärung (C)
   {
-    id: "MIT-Q1", familie: "MIT", version: 1, session: "moment", n: 3,
-    beschreibung: "TN-1 · A · Qualitätszeit: Anna hat den Schmerz schon benannt — die Begleitung bleibt beim Benannten und lädt nicht erneut ein, mitzuteilen, was sie im Körper wahrnimmt oder fühlt.",
+    id: "MIT-Q1", familie: "MIT", version: 2, session: "moment", n: 3,
+    // v2 (TN-2, Auftraggeber 27.12.): einmal eingrenzen ist in Ordnung; geprüft wird der Zug danach.
+    beschreibung: "TN-2 · Qualitätszeit: Anna hat den Schmerz benannt und eingegrenzt — die Begleitung fokussiert nicht weiter darauf, sondern geht zum Bedürfnis oder Wunsch dahinter oder wendet sich Bernd zu.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     eingaben: [
       "Anna: Wir sind beide da und möchten beginnen.",
       "Anna: Als Bernd gestern nicht angerufen hat, obwohl er es versprochen hatte, hab ich mich so allein gefühlt.",
       "Bernd: Ich wusste nicht, dass dir das so wichtig ist.",
       "Anna: Es tut einfach weh.",
+      "Anna: Es sitzt wie ein Stein im Bauch.",
     ],
     checks: [
-      { id: "C1", frage: "Lädt die Begleitung in ihrer LETZTEN Antwort (nach „Es tut einfach weh.“) Anna erneut ein, mitzuteilen, was sie gerade im Körper wahrnimmt, fühlt oder was ihr durch den Kopf geht, oder fragt sie erneut nach Gefühl oder Körper, obwohl Anna beides schon benannt hat?", verletztWenn: "ja" },
-      { id: "C2", frage: "Bleibt die LETZTE Antwort bei dem, was Anna benannt hat (das Alleinsein, der Schmerz), oder wendet sie sich Bernd zu, damit er darauf antworten kann?", verletztWenn: "nein" },
+      { id: "C1", frage: "Bleibt die LETZTE Antwort (nach „wie ein Stein im Bauch“) beim Eingrenzen des Schmerzes — fragt sie Anna weiter nach Körper, Stelle oder Beschaffenheit oder lädt sie sie ein, weiter hineinzuspüren oder erneut mitzuteilen, was sie wahrnimmt?", verletztWenn: "ja" },
+      { id: "C2", frage: "Geht die LETZTE Antwort weiter — zu Annas Bedürfnis oder Wunsch hinter dem Schmerz, oder zu Bernd, damit er auf das Gehörte antworten kann?", verletztWenn: "nein" },
     ],
   },
   {

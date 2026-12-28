@@ -91,7 +91,7 @@ export const POLICY_KATALOG = Object.freeze({
   },
 });
 
-/* K2 (MOD-Entscheidung Cars10): Der Urteils-Wächter (urteils-waechter.js)
+/* K2 (MOD-Entscheidung Auftraggeber): Der Urteils-Wächter (urteils-waechter.js)
    bleibt als Erkenner im Code und im Register, ist aber KEINER Session
    zugeordnet — seit S105.3 ist ein Prädikats-Urteil eine Frage des Prompts,
    keine Übergabe. Wer ihn wieder einschalten will, trägt "urteil" in eine

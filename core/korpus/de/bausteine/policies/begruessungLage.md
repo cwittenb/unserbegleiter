@@ -1,6 +1,6 @@
 <!-- BG-1 · Die Begrüßung kennt die Lage. Nur in Start- und Rückkehrzügen
      geladen (Einstiegs-, Wiedereinstiegs- und Begrüßungsmodule), nie im Kern.
-     Anlass Cars10 18.12.: feste Begrüßungstexte wirken bei häufiger Nutzung
+     Anlass Auftraggeber 18.12.: feste Begrüßungstexte wirken bei häufiger Nutzung
      mechanisch; das Gegenüber soll merken, wie lange es her ist und was
      dazwischen war. Die Fakten liefert die App (core/ui/ankunft.js).
 -->

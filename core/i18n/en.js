@@ -1,4 +1,4 @@
-// English dictionary (UI chrome only). Terminology approved by Cars10 (July 2026):
+// English dictionary (UI chrome only). Terminology approved by Auftraggeber (July 2026):
 // Couples Companion · My Private Space / Our Shared Space · Glimpse · Focus ·
 // Shelf · Reveal Round · "Your words, ready to share" · Notice, don't report.
 // The companion corpus (prompts, steering texts, Kernwetten content) stays
