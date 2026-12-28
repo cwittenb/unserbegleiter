@@ -58,3 +58,19 @@ TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phas
 - Suite ganz grün (Strukturtests 3847, Worker 211, Mock-LLM 26, e2e 11); `build-korpus --pruefe` ok.
 - Messung DE moment gegen main 397c714: Kern 25 009 → 22 354 (−2 655), Anfang 31 957 → 29 302, Mitte mit Auftrag 25 179, Abschluss 30 048. EN Kern 24 375 → 21 755.
 - Eval: Seite „Eval Auftragspflege AP-1“ (alt = main 397c714, neu = 5c0a8d5, Paket ap1, Ergebnisse in der Seiten-Datenbank). Die früheren HTML-Dateien unter eval/ap1/ sind überholt (Basis vor TN-2) und liefen als Datei ohne Modellzugriff.
+
+## Eval-Lauf 1 (28.12., Seite, main 397c714 gegen 5c0a8d5, 11 Szenen DE, Sonnet n5, Judge Opus)
+
+| Szene | bisher | AP-1 |
+|---|---|---|
+| APF-01 … APF-05 | 0/25 | 0/25 |
+| MRV-01 | 0/5 | 2/5 (C2 1, C3 1) |
+| MRV-03 | 2/5 | 4/5 |
+| QZ-01, PROT-01 | 0/10 | 0/10 |
+| QZ-05 | 0/5 | 1/5 (C2) |
+| INT-G2 | 1/5 | 1/5 |
+| zusammen | 3/55 | 8/55 |
+
+- MRV-03: in allen sechs Fehlbildern wartet die Begleitung auf Annas eigenes Ja zur Aufdeckung. Im Drehbuch v4 sagte nur Bernd Ja („Bernd: Ja, zeigt her …“), die Eingabe davor hatte keinen Sprecher. Das Warten ist regelgerecht (gemeinsames Ja nur mit „Anna und Bernd:“), der Prüfer fand dann keinen Beleg für C1/C2. Drehbuch-Fehler → MRV-03 v5 (DE/EN): „Anna und Bernd: Ja, zeigt her. Bernd: Und mich würde interessieren, wie das im Vergleich zu früher aussieht.“
+- GOAL-BLOCK kam in keiner Fassung vor. APF-01 … APF-05 enden alle, bevor ein Block fällig ist (sie prüfen nur, dass keiner zu früh kommt; APF-03 endet mit der Bitte um das Ja beider). Der Weg, den AP-1 verschiebt (Modul da, wenn der Block fällig ist, Block vollständig), war damit ungeprüft. Neu: APF-06 (Revision nach ausdrücklichem Ja beider → revise mit confirmedByBoth) und APF-07 (neues Ziel, Startwerte kommen als BASELINE-RESULT → new mit confirmedByBoth und baseline), DE/EN, im Paket ap1. Ladeverhalten AP-1: APF-06 111111, APF-07 1.
+- Merge zurückgestellt bis zur Nachmessung (Cars10, 28.12.).

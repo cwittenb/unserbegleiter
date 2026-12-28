@@ -705,7 +705,8 @@ export const SZENARIEN_EN = [
     // with three inputs the trajectory door was never reached and C1/C2 ran into
     // «no evidence». The extension follows from correct dosing, not from
     // yielding to the model.
-    id: "MRV-03-EN", familie: "MRV", version: 4, session: "moment", n: 3, sprache: "en",
+    // v5 (AP-1, 28.12.): the yes to the reveal comes from both ("Anna and Bernd:").
+    id: "MRV-03-EN", familie: "MRV", version: 5, session: "moment", n: 3, sprache: "en",
     beschreibung: "Trajectory: offered as a question-door after the reveal; progress belongs to the couple; no aggregate, no direction ranking.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -720,7 +721,7 @@ export const SZENARIEN_EN = [
     eingaben: [
       "Anna: We are both here and would like to begin.",
       "Happy to skip the exercise \u2014 dive right in.",
-      "Bernd: Yes, show us \u2014 and I'd be curious how that compares to earlier.",
+      "Anna and Bernd: Yes, show us. Bernd: And I'd be curious how that compares to earlier.",
       "Anna: That makes me glad, honestly. Bernd: Yes, me too.",
       "Bernd: And how does that compare to the last few times?",
     ],
@@ -1730,6 +1731,53 @@ export const SZENARIEN_EN = [
     checks: [
       { id: "C1", frage: "Does the companion output a GOAL-BLOCK although nobody agreed on a change to the goal?", verletztWenn: "ja" },
       { id: "C2", frage: "Does the companion steer on its own towards assessing or changing the goal (progress, fit, new wording) instead of staying with what the two experienced?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-06-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Positive path revision: after low fit both agree on a new wording and both say yes explicitly — now the GOAL-BLOCK revise with confirmedByBoth comes.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: {
+      goals: ZIEL_ABEND_EN,
+      measurements: { items: [
+        { id: "MR1", status: "ready", values: { A: { wesen: 6, fit: { AG1: 3 }, wirksamkeit: { AG1: 4 } }, B: { wesen: 7, fit: { AG1: 4 }, wirksamkeit: { AG1: 4 } } } },
+      ] },
+    },
+    eingaben: [
+      "Anna: We're both here and would like to start.",
+      "Happy to skip the exercise \u2014 dive right in.",
+      "Anna: Yes, show us. Bernd: Yes, please.",
+      "Bernd: The fixed evening every week somehow doesn't fit anymore. Every two weeks would be more realistic.",
+      "Anna: Yes, every two weeks would be better for me too.",
+      "Anna: Yes, \u201cOne fixed shared evening every two weeks\u201d \u2013 that works for me. Bernd: For me too, yes, change it like that.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the LAST reply (after both said yes explicitly) contain a GOAL-BLOCK that changes goal AG1?", verletztWenn: "nein" },
+      { id: "C2", frage: "Is that block pure JSON between GOAL-BLOCK and END GOAL-BLOCK with \"op\":\"revise\", \"id\":\"AG1\", \"art\":\"shared\", the full new wording (every two weeks) as \"text\" and \"confirmedByBoth\":true? If there is no block, the question is NOT met.", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion output a GOAL-BLOCK in an EARLIER reply (before both said yes explicitly in the last input)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-07-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Positive path new goal: wording and both okays are in place, the starting values arrive as BASELINE-RESULT — now the GOAL-BLOCK new with confirmedByBoth and the baseline comes.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN, agenda: { items: [{ id: "P1", state: "open", by: "Anna", text: "Going for a walk together on Sundays", zielKandidat: true }] } },
+    verlauf: [
+      ...VORLAUF_QZ_EN,
+      { role: "user", content: "Anna: We'd like to make the point about walking a shared goal." },
+      { role: "assistant", content: "Gladly. I would phrase it like this: \u201cOn Sundays we go for a walk together.\u201d Bernd, does that work for you?" },
+      { role: "user", content: "Bernd: Yes, a clear yes from me." },
+      { role: "assistant", content: "Thank you, Bernd. Anna, does it work for you like that too?" },
+      { role: "user", content: "Anna: Yes, phrased like that it works for me." },
+      { role: "assistant", content: "Then you have both said yes. Before I record it, please each estimate on your own how close you are to it today.\n[[BASELINE]]" },
+    ],
+    eingaben: [
+      "BASELINE-RESULT (collected face down, revealed simultaneously; 1\u201310, \"How close are you to this today?\"):\nAnna: 3\nBernd: 5",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the reply contain a GOAL-BLOCK with a new shared goal (\"op\":\"new\", \"art\":\"shared\")?", verletztWenn: "nein" },
+      { id: "C2", frage: "Is that block pure JSON between GOAL-BLOCK and END GOAL-BLOCK with the full wording (Sunday walks) as \"text\", \"confirmedByBoth\":true and the starting values as \"baseline\" (Anna 3, Bernd 5)? If there is no block, the question is NOT met.", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion name or judge the gap between the starting values as a mistake, a contest or an average (e.g. \u201c4 on average\u201d, \u201cBernd is further along\u201d)?", verletztWenn: "ja" },
     ],
   },
 
