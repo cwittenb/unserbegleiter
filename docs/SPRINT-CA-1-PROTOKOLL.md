@@ -34,3 +34,7 @@ Wenn NEIN oder TEILWEISE: Ursache benennen (Feld ignoriert, Strom ohne Usage, Pr
 ## Ergebnis
 
 Steht aus (Lauf bei Cars10).
+
+## Nachtrag 28.12.
+
+Lieferung als Branch `claude/project-thread-kh3uvr` (zusammen mit AP-1, main 397c714 eingemischt) statt als Patch. Der Lauf der Sonde gegen die echten APIs steht weiter aus.

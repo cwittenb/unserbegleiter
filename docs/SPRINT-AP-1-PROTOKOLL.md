@@ -51,3 +51,10 @@ Zwei Eval-Seiten mit fester Vorgabe `ap1` (je ein Knopf, Sonnet n = 5, Judge wie
 ## Reihenfolge
 
 TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phasen); wer als Zweites merged, schreibt Golden und Sperrklinken neu.
+
+## Nachtrag 28.12.: Branch statt Patch, auf main mit TN-2
+
+- Lieferung jetzt als Branch `claude/project-thread-kh3uvr` (Wunsch Cars10: keine Patches mehr). main 397c714 (TN-2) ist eingemischt (5c0a8d5); Konflikte nur in den Golden- und Masse-Fixtures, neu geschrieben.
+- Suite ganz grün (Strukturtests 3847, Worker 211, Mock-LLM 26, e2e 11); `build-korpus --pruefe` ok.
+- Messung DE moment gegen main 397c714: Kern 25 009 → 22 354 (−2 655), Anfang 31 957 → 29 302, Mitte mit Auftrag 25 179, Abschluss 30 048. EN Kern 24 375 → 21 755.
+- Eval: Seite „Eval Auftragspflege AP-1“ (alt = main 397c714, neu = 5c0a8d5, Paket ap1, Ergebnisse in der Seiten-Datenbank). Die früheren HTML-Dateien unter eval/ap1/ sind überholt (Basis vor TN-2) und liefen als Datei ohne Modellzugriff.
