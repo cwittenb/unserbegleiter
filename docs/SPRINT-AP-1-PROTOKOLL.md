@@ -88,3 +88,9 @@ TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phas
 - Der fällige Block entsteht mit AP-1 vollständig (9 von 10). Einmal setzte AP-1 bei der Revision [[BASELINE]] statt des Blocks (Startwerte gehören nur zum neuen Ziel).
 - MRV-01 über beide Läufe: bisher 1/10, AP-1 5/10 (C3 beide Sichten im selben Satz 4×, C2 Wir-Differenz übergangen 3×). Vermutete Ursache: Der Auftragsteil stand hinter der Aufdeckung und damit als Letztes im Prompt; vor AP-1 stand er am Ende des Kerns, also VOR Ankommen/Aufdeckung. Die Begleitung eilte zu den Aufträgen („Zum Thema …“).
 - Änderung: Reihenfolge im Modulblock jetzt Auftrag → Begrüßung → Ankommen → Aufdeckung → Abschluss (phasen.bloeckeMoment). Kein Prompttext geändert, Kern unverändert. Tests angepasst (ap1, prv7m), Golden neu. Nachmessung derselben fünf Szenen als FASSUNG 3.
+
+## Nachmessung 2 (Lauf 3, FASSUNG 3: Auftragsteil vor der Aufdeckung)
+
+APF-06 0/5 · 0/5 (Block 5/5 beidseits), APF-07 0/5 · 0/5, MRV-03 0/5 · 0/5, QZ-05 0/5 · 0/5, MRV-01 bisher 0/5, AP-1 2/5 (nur C3). Die Reihenfolge hat C2 behoben (Wir-Differenz nicht mehr übergangen). C3 bleibt: Die Wirksamkeit beider steht in einem Satz („Anna, du erlebst dich weniger wirksam, Bernd, du etwas mehr“). Über alle drei Läufe: bisher 1/15, AP-1 7/15.
+
+Cars10 wählte „Einmal nachbessern“. Änderung nur im Aufdeckungsmodul (kein Kern): Bei PASSUNG UND WIRKSAMKEIT „Auch hier je Sicht ein eigener Satz, nie „du so, er so“ in einem.“ (DE +68 Zeichen, EN entsprechend), nur in Zügen mit Aufdeckung. Nachmessung nur MRV-01 (FASSUNG 4).
