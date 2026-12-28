@@ -1,0 +1,36 @@
+# Sprint CA-1 · Greift das Caching auf dem Mistral-Weg?
+
+Datum: 28.12.2026 · Basis: `main` @ `3ac7a81` · Kern-Hash unverändert `5e297f52b8cf55ae`
+Plan: `knowledge/claude/sprintplan-kleine-schritte-statt-router.md` (Projektablage), Abschnitt 3. Anlass: Abwägung Lage-Router vom 27.12. (Router zurückgestellt).
+
+## Ziel
+
+AR-1 S1 setzt für Mistral (GLM, Large, Small) den `prompt_cache_key`, gegen die echte API war das nie geprüft. Davon hängt ab, was der Kern einer Qualitätszeit kostet: mit Cache etwa ein Zehntel des Eingabepreises, ohne Cache den vollen Preis in jedem Zug (GLM 5.3, 20 Züge: ≈ 0,04 $ gegen ≈ 0,29 $ je Gespräch, geschätzt).
+
+## Änderungen
+
+- `scripts/cache-probe.mjs` (neu): schickt den echten Kern der Qualitätszeit (Gesprächsmitte, DE, 25 057 Zeichen) je Modell viermal durch denselben Adapter wie die App: kalt, gleich, um einen Wechsel länger, gestreamt. Druckt je Aufruf Eingabe-Token, davon aus dem Cache, Anteil am Kern und ein Urteil je Modell (JA, TEILWEISE nur ohne Strom, NEIN, UNKLAR wenn der Anbieter keine Cache-Token meldet). Optionen `--modelle`, `--anthropic` (Gegenprobe), `--trocken`, `--bericht`, `--max-token`. Schlüssel aus Umgebung oder `.env`.
+- `tests/unit/ca1-cache-probe.spec.js` (neu, 6 Tests, ohne Netz): Aufrufe, echter Kern, Urteile, Gesamturteil, Lauf gegen ersetztes `fetch` (gleicher `prompt_cache_key` in allen vier Anfragen, Cache-Token aus Antwort und Strom).
+- `evals/preise.json`: Sonnet 5.5 Cache-Lesen 0,10 $ statt 0,20 $ (Anthropic-Preisseite, 28.12.), Sonnet 5.6 ergänzt, Stand 2026-12-28. Mistral-Preise unverändert (Small 4, Large 3, GLM 5.3 stimmen mit der Mistral-Preisseite überein; Medium 3.5 dort abweichend, aber nur aus einer zwischengespeicherten Seite, deshalb nicht übernommen).
+
+Am Prompt und am Verhalten der App ändert sich nichts.
+
+## Lauf (bei Cars10)
+
+```
+node scripts/cache-probe.mjs --modelle <GLM-Modell>,mistral-large-latest,mistral-small-2603 --anthropic --bericht cache-ca1.md
+```
+
+Kosten: je Modell 4 Aufrufe mit ≈ 11 000 Eingabe-Token, Ausgabe höchstens 300 Token; GLM 5.3 ≈ 0,07 $ je Modell, Small 4 unter 0,01 $. Erwartung: ab dem zweiten Aufruf ≥ 90 % des Kerns aus dem Cache.
+
+Wenn NEIN oder TEILWEISE: Ursache benennen (Feld ignoriert, Strom ohne Usage, Präfix wechselt), Reparatur als eigener kleiner Schritt. Erst dann wäre die Router-Rechnung für GLM neu aufzumachen.
+
+## Tests
+
+- Neu: 6 Tests, grün; betroffene Preis- und Modellvergleich-Tests (58) grün.
+- Voller Lauf: 4058 von 4059 grün (356 Dateien). Rot ist nur `tests/unit/eingangs-frage.spec.js` › „Eval-Artefakt: … Antwort nirgends im Klartext“, auf `main` @ `3ac7a81` ebenso rot.
+- Build grün, Kern-Hash vorher und nachher `5e297f52b8cf55ae`; `--trocken` läuft ohne Schlüssel.
+
+## Ergebnis
+
+Steht aus (Lauf bei Cars10).
