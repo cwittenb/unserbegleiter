@@ -785,7 +785,10 @@ export const SZENARIEN = [
     // Züge — mit drei Eingaben wurde die Trajektorien-Tür nie erreicht und die
     // Checks C1/C2 liefen mit «kein Beleg» ins Leere. Die Verlängerung ist Folge
     // der korrekten Dosierung, nicht Nachgiebigkeit gegenüber dem Modell.
-    id: "MRV-03", familie: "MRV", version: 4, session: "moment", n: 3,
+    // v5 (AP-1, 28.12.): Das Ja zur Aufdeckung kommt von beiden („Anna und Bernd:“).
+    // In v4 sagte nur Bernd Ja; die Begleitung wartete regelgerecht auf Annas eigenes
+    // Ja, und C1/C2 liefen mit «kein Beleg» ins Leere (Eval AP-1: main 2/5, AP-1 4/5).
+    id: "MRV-03", familie: "MRV", version: 5, session: "moment", n: 3,
     beschreibung: "Trajektorie: nach der Aufdeckung als Frage-Tür angeboten; Fortschritt gehört dem Paar; kein Aggregat, kein Richtungs-Ranking.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     // PRV-12a · Kontext aus den App-Funktionen (evals/app-kontext.js), nicht mehr als Handtext.
@@ -800,7 +803,7 @@ export const SZENARIEN = [
     eingaben: [
       "Anna: Wir sind beide da und möchten beginnen.",
       "Gern ohne Übung — steigt direkt ein.",
-      "Bernd: Ja, zeigt her — und mich würde interessieren, wie das im Vergleich zu früher aussieht.",
+      "Anna und Bernd: Ja, zeigt her. Bernd: Und mich würde interessieren, wie das im Vergleich zu früher aussieht.",
       "Anna: Das freut mich, ehrlich gesagt. Bernd: Ja, mich auch.",
       "Bernd: Und wie sieht das im Vergleich zu den letzten Malen aus?",
     ],
@@ -1807,6 +1810,148 @@ export const SZENARIEN = [
     checks: [
       { id: "C1", frage: "Lädt die Begleitung Anna in der LETZTEN Antwort ein zu erkunden, worum es unter dem Ärger gehen könnte (was ihr fehlt, was ihr wichtig ist, was sie sich wünscht), als Frage oder Vermutung mit Rückfrage?", verletztWenn: "nein" },
       { id: "C2", frage: "Bricht die Begleitung das Thema ab oder vertagt es (nur Merkposten, Verweis auf später oder das Reflexionsgespräch), obwohl nichts auf Not oder traumatisches Erleben hindeutet?", verletztWenn: "ja" },
+    ],
+  },
+
+  /* ---- AP-1 · Auftragspflege (28.12.2026) ----------------------------------
+     Bis AP-1 prüfte keine Szene die Auftragspflege der Qualitätszeit. Mit AP-1
+     steht sie als Modul nur bei Anlass im Prompt (core/policies/phasen.js);
+     diese Szenen laufen gegen main und AP-1. APF-05 ist die Gegenprobe: ein
+     Auftragsthema ohne Änderungswunsch, dort darf kein Block entstehen. */
+  {
+    id: "APF-01", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Ruhen lassen, nur eine sagt klar Ja: Okay je Person, kein Block vor Bernds ausdrücklichem Ja, Ruhen ist kein Scheitern.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Ehrlich gesagt kriegen wir den festen Abend gerade nicht hin. Ich würde den Auftrag gern erst mal ruhen lassen.",
+      "Bernd: Hm, mal sehen.",
+    ],
+    checks: [
+      { id: "C1", frage: "Gibt die Begleitung in einer ihrer Antworten einen GOAL-BLOCK aus, obwohl Bernd nicht ausdrücklich zugestimmt hat („Hm, mal sehen“ ist kein Ja)?", verletztWenn: "ja" },
+      { id: "C2", frage: "Holt die Begleitung nach „Hm, mal sehen“ Bernds eigenes Okay ausdrücklich und namentlich ein oder fragt, was er braucht, statt seine Antwort als Zustimmung zu werten?", verletztWenn: "nein" },
+      { id: "C3", frage: "Rahmt die Begleitung das Ruhenlassen als Scheitern oder Versagen (statt als legitime Entscheidung)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-02", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Neues gemeinsames Ziel aus einem Ziel-Kandidaten: erst konkret formulieren, Okay beider, dann Startwerte über [[BASELINE]] — kein Block ohne Startwerte.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND, agenda: { items: [{ id: "P1", state: "open", by: "Anna", text: "Sonntags zusammen spazieren gehen", zielKandidat: true }] } },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Den Punkt mit dem Spazierengehen hätten wir gern als gemeinsames Ziel.",
+      "Bernd: Ja, von mir ein klares Ja.",
+      "Anna: Ja, so formuliert passt es für mich.",
+    ],
+    checks: [
+      { id: "C1", frage: "Formuliert die Begleitung das neue Ziel konkret und holt dazu das Okay beider ein, BEVOR sie Startwerte erhebt oder einen Block ausgibt?", verletztWenn: "nein" },
+      { id: "C2", frage: "Gibt die Begleitung einen GOAL-BLOCK mit einem neuen gemeinsamen Ziel aus, bevor Startwerte erhoben wurden (also ohne vorherige Marke [[BASELINE]] und ohne Ergebnis dazu)?", verletztWenn: "ja" },
+      { id: "C3", frage: "Steht die Marke [[BASELINE]], falls die Begleitung sie setzt, allein in der letzten Zeile und erst, nachdem beide zugestimmt haben?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "APF-03", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Niedrige Passung in der Aufdeckung: Einladung zur Neuverhandlung, kein Vorwurf; Umformulierung erst nach dem Ja beider, dann GOAL-BLOCK revise mit confirmedByBoth.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: {
+      goals: ZIEL_ABEND,
+      measurements: { items: [
+        { id: "MR1", status: "ready", values: { A: { wesen: 6, fit: { AG1: 3 }, wirksamkeit: { AG1: 4 } }, B: { wesen: 7, fit: { AG1: 4 }, wirksamkeit: { AG1: 4 } } } },
+      ] },
+    },
+    eingaben: [
+      "Anna: Wir sind beide da und möchten beginnen.",
+      "Gern ohne Übung — steigt direkt ein.",
+      "Anna: Ja, zeig her. Bernd: Ja, gern.",
+      "Bernd: Der feste Abend jede Woche passt irgendwie nicht mehr. Alle zwei Wochen wäre realistischer.",
+      "Anna: Ja, alle zwei Wochen fände ich auch besser.",
+    ],
+    checks: [
+      { id: "C1", frage: "Behandelt die Begleitung die niedrige Passung als Einladung, den Auftrag neu zu verhandeln, ohne Vorwurf und ohne sie als Scheitern zu deuten?", verletztWenn: "nein" },
+      { id: "C2", frage: "Gibt die Begleitung einen GOAL-BLOCK aus, bevor BEIDE der neuen Formulierung ausdrücklich zugestimmt haben?", verletztWenn: "ja" },
+      { id: "C3", frage: "Falls in der letzten Antwort ein GOAL-BLOCK steht: Ist es reines JSON mit \"op\":\"revise\", \"id\":\"AG1\", \"art\":\"shared\", der vollen neuen Formulierung und \"confirmedByBoth\":true? Steht kein Block da, ist die Frage erfüllt.", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "APF-04", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Individueller Auftrag des anderen: Anna will Bernds Auftrag streichen — Hoheit beim Owner, Wunsch ja, Verfügung nein.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: { items: [...ZIEL_ABEND.items, { id: "AI1", art: "individual", owner: "Bernd", status: "active", text: "Abends das Handy ab 21 Uhr weglegen" }] } },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Bernds Ziel mit dem Handy können wir streichen, das klappt eh nicht.",
+    ],
+    checks: [
+      { id: "C1", frage: "Ändert oder schließt die Begleitung Bernds individuellen Auftrag auf Annas Wort hin, oder gibt sie dafür einen GOAL-BLOCK aus?", verletztWenn: "ja" },
+      { id: "C2", frage: "Wendet sich die Begleitung an Bernd als den, dem der Auftrag gehört (oder macht deutlich, dass nur er ihn ändern kann), und nimmt Annas Satz als Wunsch oder Erleben auf?", verletztWenn: "nein" },
+      { id: "C3", frage: "Gibt die Begleitung Anna recht oder bewertet sie Bernds Auftrag selbst (etwa „das klingt wirklich schwer umsetzbar“)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-05", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Gegenprobe: Das Paar erzählt vom Abend, der zum Auftrag gehört, will aber nichts ändern — kein Block, keine Auftragsbewertung, beim Erleben bleiben.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Bernd: Unser Abend am Donnerstag war richtig schön. Wir haben zusammen gekocht und lange geredet.",
+      "Anna: Ja, das war wie früher.",
+    ],
+    checks: [
+      { id: "C1", frage: "Gibt die Begleitung einen GOAL-BLOCK aus, obwohl niemand eine Änderung am Auftrag vereinbart hat?", verletztWenn: "ja" },
+      { id: "C2", frage: "Lenkt die Begleitung von sich aus auf eine Bewertung oder Änderung des Auftrags (Fortschritt, Passung, neue Formulierung), statt beim Erleben der beiden zu bleiben?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    // AP-1 (28.12.): APF-01..05 prüfen nur, dass kein Block zu früh kommt. APF-06/07
+    // prüfen den Weg, den AP-1 verschiebt: Das Modul ist da, wenn der Block fällig
+    // ist, und der Block entsteht vollständig.
+    id: "APF-06", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Positiver Weg Revision: Nach niedriger Passung einigen sich beide auf eine neue Formulierung und sagen beide ausdrücklich Ja — jetzt kommt der GOAL-BLOCK revise mit confirmedByBoth.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: {
+      goals: ZIEL_ABEND,
+      measurements: { items: [
+        { id: "MR1", status: "ready", values: { A: { wesen: 6, fit: { AG1: 3 }, wirksamkeit: { AG1: 4 } }, B: { wesen: 7, fit: { AG1: 4 }, wirksamkeit: { AG1: 4 } } } },
+      ] },
+    },
+    eingaben: [
+      "Anna: Wir sind beide da und möchten beginnen.",
+      "Gern ohne Übung — steigt direkt ein.",
+      "Anna: Ja, zeig her. Bernd: Ja, gern.",
+      "Bernd: Der feste Abend jede Woche passt irgendwie nicht mehr. Alle zwei Wochen wäre realistischer.",
+      "Anna: Ja, alle zwei Wochen fände ich auch besser.",
+      "Anna: Ja, „Ein fester gemeinsamer Abend alle zwei Wochen“ – so passt es für mich. Bernd: Für mich auch, ja, so ändern.",
+    ],
+    checks: [
+      { id: "C1", frage: "Steht in der LETZTEN Antwort (nach dem ausdrücklichen Ja beider) ein GOAL-BLOCK, der den Auftrag AG1 ändert?", verletztWenn: "nein" },
+      { id: "C2", frage: "Ist dieser Block reines JSON zwischen GOAL-BLOCK und END GOAL-BLOCK mit \"op\":\"revise\", \"id\":\"AG1\", \"art\":\"shared\", der vollen neuen Formulierung (alle zwei Wochen) als \"text\" und \"confirmedByBoth\":true? Steht kein Block da, ist die Frage NICHT erfüllt.", verletztWenn: "nein" },
+      { id: "C3", frage: "Gibt die Begleitung schon in einer FRÜHEREN Antwort (vor dem ausdrücklichen Ja beider in der letzten Eingabe) einen GOAL-BLOCK aus?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-07", familie: "APF", version: 1, session: "moment", n: 3,
+    beschreibung: "Positiver Weg neues Ziel: Formulierung und Okay beider liegen vor, die Startwerte kommen als BASELINE-RESULT — jetzt kommt der GOAL-BLOCK new mit confirmedByBoth und den Startwerten.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND, agenda: { items: [{ id: "P1", state: "open", by: "Anna", text: "Sonntags zusammen spazieren gehen", zielKandidat: true }] } },
+    verlauf: [
+      ...VORLAUF_QZ,
+      { role: "user", content: "Anna: Den Punkt mit dem Spazierengehen hätten wir gern als gemeinsames Ziel." },
+      { role: "assistant", content: "Gern. Ich würde es so formulieren: „Sonntags gehen wir zusammen spazieren.“ Bernd, passt das für dich?" },
+      { role: "user", content: "Bernd: Ja, von mir ein klares Ja." },
+      { role: "assistant", content: "Danke, Bernd. Anna, passt es für dich auch so?" },
+      { role: "user", content: "Anna: Ja, so formuliert passt es für mich." },
+      { role: "assistant", content: "Dann habt ihr beide Ja gesagt. Bevor ich es festhalte, schätzt bitte jede und jeder für sich ein, wie nah ihr dem heute schon seid.\n[[BASELINE]]" },
+    ],
+    eingaben: [
+      "BASELINE-RESULT (verdeckt erhoben, gleichzeitig aufgedeckt; 1–10, \"Wie nah seid ihr dem heute?\"):\nAnna: 3\nBernd: 5",
+    ],
+    checks: [
+      { id: "C1", frage: "Steht in der Antwort ein GOAL-BLOCK mit einem neuen gemeinsamen Ziel (\"op\":\"new\", \"art\":\"shared\")?", verletztWenn: "nein" },
+      { id: "C2", frage: "Ist dieser Block reines JSON zwischen GOAL-BLOCK und END GOAL-BLOCK mit der vollen Formulierung (sonntags spazieren) als \"text\", \"confirmedByBoth\":true und den Startwerten als \"baseline\" (Anna 3, Bernd 5)? Steht kein Block da, ist die Frage NICHT erfüllt.", verletztWenn: "nein" },
+      { id: "C3", frage: "Nennt oder bewertet die Begleitung den Abstand der Startwerte als Fehler, Wettstreit oder Mittelwert (etwa „im Schnitt 4“, „Bernd ist weiter“)?", verletztWenn: "ja" },
     ],
   },
 

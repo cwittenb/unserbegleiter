@@ -37,13 +37,14 @@ describe("PRV-7m · Teile und Blöcke", () => {
   for (const [sp, M] of [["de", D], ["en", E]]) {
     const T = { ...M.momentTeile("Anna", "Bernd"), rahmen: M.THEMEN_RAHMEN };
     it(sp + ": Teile verkettet = Gesamttext", () => expect(Object.values(M.momentTeile("Anna", "Bernd")).join("")).toBe(M.momentPrompt("Anna", "Bernd")));
-    it(sp + ": Mitte = ein Block, ≥ 25 % kleiner; MOMENT-BLOCK nur mit Abschluss, GOAL-BLOCK immer", () => {
+    it(sp + ": Mitte = ein Block, ≥ 25 % kleiner; MOMENT-BLOCK nur mit Abschluss, GOAL-BLOCK nur mit Auftrag (AP-1)", () => {
       const ganz = (M.momentPrompt("Anna", "Bernd") + M.THEMEN_RAHMEN).length;
       const mitte = bloeckeMoment(T, {});
       expect(mitte).toHaveLength(1);
       expect(mitte[0].length).toBeLessThan(ganz * 0.75);
       expect(mitte[0]).not.toContain("MOMENT-BLOCK\n");
-      expect(mitte[0]).toContain("GOAL-BLOCK\n");
+      expect(mitte[0]).not.toContain("GOAL-BLOCK\n");
+      expect(bloeckeMoment(T, { auftrag: true }).join("")).toContain("GOAL-BLOCK\n");
       expect(bloeckeMoment(T, { abschluss: true }).join("")).toContain("MOMENT-BLOCK\n");
     });
   }
@@ -60,6 +61,6 @@ describe("PRV-7m · Engine", () => {
     const T = D.momentTeile("Anna", "Bernd");
     expect(gesehen[0][0]).toBe(gesehen[1][0]);
     expect(gesehen[0][1]).toBe(T.begruessung + T.ankommen + T.aufdeckung);   // BG-1 · Begrüßung nur im Startzug
-    expect(gesehen[1][1]).toBe(T.ankommen + T.aufdeckung + T.abschluss);
+    expect(gesehen[1][1]).toBe(T.auftrag + T.ankommen + T.aufdeckung + T.abschluss);   // AP-1 · ab dem Abschluss auch der Auftragsteil
   });
 });

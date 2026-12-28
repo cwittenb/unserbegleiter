@@ -8,7 +8,7 @@
   },
   "kern": {
     "solo": 18690,
-    "moment": 24364,
+    "moment": 21606,
     "gemeinsam": 17149,
     "einzel": 12941
   },
@@ -127,20 +127,26 @@
     },
     "moment": {
       "anfang": {
-        "kern": 24364,
-        "modul": 6649,
+        "kern": 21606,
+        "modul": 6728,
         "karten": 0,
-        "gesamt": 31013
+        "gesamt": 28334
       },
       "mitte": {
-        "kern": 24364,
+        "kern": 21606,
         "modul": 0,
+        "karten": 0,
+        "gesamt": 21606
+      },
+      "mitteAuftrag": {
+        "kern": 21606,
+        "modul": 2758,
         "karten": 0,
         "gesamt": 24364
       },
       "abschluss": {
-        "kern": 24364,
-        "modul": 4797,
+        "kern": 21606,
+        "modul": 7555,
         "karten": 0,
         "gesamt": 29161
       }

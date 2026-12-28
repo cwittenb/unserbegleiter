@@ -184,8 +184,34 @@ export function bloeckeGemeinsam(teile, phase) {
  *                Differenz, Passung/Wirksamkeit, Trajektorie)
  *   abschluss  — ab [CLOSE MOMENT …] oder einem End-Signal (klebt: Schritt 2
  *                folgt auf eine Antwort ohne Signalwort)
+ *   auftrag    — AP-1 · Auftragspflege mit GOAL-BLOCK (Entscheidung Cars10
+ *                28.12.2026, F1): die ganze Sitzung, wenn die App eine
+ *                Prozessreflexion zur Aufdeckung (auch nachgereicht) oder einen
+ *                Ziel-Kandidaten einspielt; ab dem Abschluss; ab [[BASELINE]] /
+ *                BASELINE-RESULT; ab einem Auftrags-Wort der Person, dann
+ *                klebend, bis danach ein GOAL-BLOCK kam oder AUFTRAG_FENSTER
+ *                Nachrichten der Person ohne neuen Treffer vergangen sind.
+ *                Bewusst NICHT an `aufdeckung` gekoppelt: Die ist ohne
+ *                ausstehende Runde wegen der Nachhol-Einladung die ganze
+ *                Sitzung aktiv — dann waere nichts gespart.
  */
 export const NACH_AUFDECKUNG = 3;
+export const AUFTRAG_FENSTER = 6;
+
+/** AP-1 · Braucht dieser Zug das Auftragsmodul? (Begruendung oben.) */
+export function auftragAktiv(ms, signale, abschluss) {
+  if (abschluss) return true;
+  if (signale.auftragsKontext && ms.some(m => signale.auftragsKontext.test(inhalt(m)))) return true;
+  if (!signale.auftrag) return true;   // Korpus ohne Signal: wie vor AP-1, immer dabei
+  let aktiv = false, ohne = 0;
+  for (const m of ms) {
+    if (m.role === "assistant") { if (aktiv && /GOAL-BLOCK/.test(inhalt(m))) aktiv = false; continue; }
+    if (m.role !== "user" || !trenneNutzer([m]).person.length) continue;
+    if (signale.auftrag.test(inhalt(m))) { aktiv = true; ohne = 0; }
+    else if (aktiv && ++ohne > AUFTRAG_FENSTER) aktiv = false;
+  }
+  return aktiv;
+}
 export function phaseMoment(messages, signale) {
   const ms = (messages || []).filter(Boolean);
   const nutzer = ms.filter(m => m.role === "user").map(inhalt);
@@ -195,19 +221,24 @@ export function phaseMoment(messages, signale) {
   // PRV-12a · End-Signale nur aus Worten der Person; der versteckte
   // MOMENT-CONTEXT traegt freigegebene Texte ("danke dir, dass …").
   const { person, steuer } = trenneNutzer(ms);
+  const abschluss = person.some(t => signale.ende.test(t)) || steuer.some(t => ABSCHLUSS_TOKEN.test(t));
   return {
     // BG-1 · Begruessung nur vor der ersten Antwort (danach kostet sie nichts).
     begruessung: !ms.some(m => m.role === "assistant"),
     ankommen: iConnect < 0 || nutzer.length - 1 - iConnect <= 1,
     aufdeckung: iMarke < 0 || nachMarke <= NACH_AUFDECKUNG,
-    abschluss: person.some(t => signale.ende.test(t)) || steuer.some(t => ABSCHLUSS_TOKEN.test(t)),
+    abschluss,
+    auftrag: auftragAktiv(ms, signale, abschluss),
   };
 }
 
 /** Kern = kern-a + kern-b + Themenrahmen; Modul = aktive Teile in Textreihenfolge. */
 export function bloeckeMoment(teile, phase) {
   const kern = teile["kern-a"] + teile["kern-b"] + (teile.rahmen || "");
-  const modul = (phase.begruessung && teile.begruessung ? teile.begruessung : "") + (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.abschluss ? teile.abschluss : "");
+  /* AP-1 · Der Auftragsteil steht VOR den Phasenmodulen: Vor AP-1 stand er am Ende des
+     Kerns, also vor Ankommen/Aufdeckung. Hinter der Aufdeckung zog er sie in Lauf 1 und 2
+     zu den Aufträgen (MRV-01: Wir-Differenz übergangen, Sichten im selben Satz). */
+  const modul = (phase.auftrag && teile.auftrag ? teile.auftrag : "") + (phase.begruessung && teile.begruessung ? teile.begruessung : "") + (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.abschluss ? teile.abschluss : "");
   return modul ? [kern, modul] : [kern];
 }
 

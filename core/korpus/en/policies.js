@@ -110,5 +110,5 @@ export const waechter = {
 ` },
   wortKlaerung: { signal: SIGNALE.gewaltWort, text: `[APP CARD for this turn: The person has used a word near attack, threat, or violence themselves. First clarify openly what is meant ("Would you like to say in what way, or through what, you feel attacked?") – before going deeper; do not offer interpretive directions yourself. If you do name directions, then both with equal weight and without embellishment – do not elaborate one direction while the other stays bare, and do not mark one with "rather".]
 ` },
-  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende },
+  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende, auftrag: SIGNALE.auftrag, auftragsKontext: SIGNALE.auftragsKontext },
 };

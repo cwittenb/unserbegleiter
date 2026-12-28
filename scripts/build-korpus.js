@@ -338,8 +338,8 @@ export function baueSchichtQuelle(sprache, schicht, reg = ladeBausteine(sprache)
          "  schiedsrichter: { signal: SIGNALE.urteilsbitte, text: " + t("schiedsrichter") + " },\n" +
          "  versehen: { signal: SIGNALE.versehen, text: " + t("versehen") + " },\n" +
          "  wortKlaerung: { signal: SIGNALE.gewaltWort, text: " + t("wortKlaerung") + " },\n" +
-         /* PRV-7 · Anlaesse der Phasenmodule im Reflexionsgespraech (core/policies/phasen.js). */
-         "  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende },\n};\n";
+         /* PRV-7 · Anlaesse der Phasenmodule im Reflexionsgespraech (core/policies/phasen.js); AP-1 · Auftragsmodul der Qualitaetszeit. */
+         "  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende, auftrag: SIGNALE.auftrag, auftragsKontext: SIGNALE.auftragsKontext },\n};\n";
     /* Die Karten-Texte binden Wissen-Bausteine ein; ihre Importe entstehen erst
        hier, nach dem Kopf — also nachtragen. */
     const spaet = [...importe].filter(z => !q.includes(z)).sort();
