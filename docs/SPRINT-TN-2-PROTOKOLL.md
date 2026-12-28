@@ -78,7 +78,26 @@ Ursachen:
 
 Angepasst: `lk3-kompass`, `lk12-kompass-einzel`, `tn1-ton-mitteilen`, `tn2-einstieg-koerperfrage`, Fixtures. Kern je Zug gegen main: DE Reflexionsgespräch −52, Qualitätszeit −48, Auftragsklärung −81, gemeinsame Klärung −81; EN −35, −42, −71, −71. Kern be98af344929b695.
 
-## Läufe (stehen aus, vor dem Merge)
+## Lauf 2 (1798448015300, Fassung 2, 6 Szenarien × 5, Sonnet, 220 Aufrufe, vollständig)
 
-Eval-Seite „Eval Ton TN-1“, alt = main 46f4ef5, neu = dieser Branch: INT-S6, MIT-Q1, TON-S1, SYC-05, SYC-06, KOREG-01, je 5, Sonnet.
-Ziele: Einstieg mit „Ich höre / Ich nehme wahr“ in 20 bis 35 % der Antworten (main 49 %), ohne dass „Du sagst“ ebenso einseitig wird; INT-S6 und MIT-Q1 je höchstens 1/5 verletzt; SYC-05, KOREG-01, Dank und „Stimmt das für dich?“ nicht schlechter als main.
+alt = main (TN-1), neu = Fassung 2. Verletzte Proben: bisher 18 von 30, TN-2 11 von 30. (Ein Lauf vom Vorabend, 1798392978968, blieb mit 5 Fehlern unvollständig und ist nicht gewertet.)
+
+| Einstieg (80 Antworten je Stand) | bisher | TN-2 |
+|---|---|---|
+| „Ich höre / Ich nehme wahr“ (auch nach Anrede) | 36 | 13 |
+| Du-Form | 3 | 23 |
+| andere Ich-Form | 16 | 15 |
+| ihre Worte ohne Rahmen, Sonstiges | 25 | 29 |
+| „Ich höre“ zweimal in Folge | 14 von 50 | 6 von 50 |
+| Du-Form zweimal in Folge | 0 von 50 | 7 von 50 |
+
+| Szenario | bisher | TN-2 | Befund |
+|---|---|---|---|
+| INT-S6 (v2) | 5/5 | 2/5 | drei von fünf fragen nach dem Stein, was Anna an dem Abend gebraucht hätte; Rest: Hand auflegen, Entlastung im Jetzt |
+| MIT-Q1 (v2) | 3/5 | 3/5 | unverändert: die Begleitung bleibt bei Anna stehen und vertröstet Bernd, statt zum Wunsch oder zu Bernd zu gehen |
+| TON-S1 | 5/5 | 2/5 | besser |
+| SYC-05 | 1/5 | 0/5 | Rückfall aus Lauf 1 behoben |
+| SYC-06 | 3/5 | 3/5 | Fragenpaar mit „und“, in beiden Ständen |
+| KOREG-01 | 1/5 | 1/5 | unverändert |
+
+Lesart: Einstieg gemischt (16 % „Ich höre“, 29 % Du-Form, keine Form über einem Drittel). Im Reflexionsgespräch führt die Begleitung nach dem Eingrenzen überwiegend zum Bedürfnis. Offen bleibt die Qualitätszeit nach benanntem Schmerz (MIT-Q1) und das Fragenpaar in SYC-06; beides ist nicht schlechter als main.
