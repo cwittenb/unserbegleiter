@@ -105,3 +105,7 @@ DOSIERUNG: „eine Vermutung nur mit ihrer Rückfrage als einziger Frage, sonst 
 - SYC-05 und INT-S6: auf dem Niveau von main.
 
 Offen bleibt: das Paar „damals und heute“ in einer Frage, und im Reflexionsgespräch gelegentlich „Hand auf den Bauch“ nach dem Bild vom Stein.
+
+## Merge
+
+28.12.2026 auf main (Basis 397c714), Freigabe per Karte „Jetzt mergen“.
