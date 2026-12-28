@@ -90,6 +90,18 @@ Lesart: „Eine Frage pro Nachricht“ greift. Die Nebenwirkung: Bei Vermutung p
 
 DOSIERUNG: „eine Vermutung nur mit ihrer Rückfrage als einziger Frage, sonst weglassen“ (statt „eine Vermutung über die Person endet mit ihrer Rückfrage, ohne weitere Frage“). Kern je Zug gegen main: DE Reflexionsgespräch −43, Qualitätszeit −8, Auftragsklärung −7, gemeinsame Klärung −7; EN −26, −11, −5, −5. Kern 252eb720f800ae85. Suite 4 072 Tests, alle grün.
 
-## Läufe (stehen aus, vor dem Merge)
+## Lauf 3 (1798458870201, Fassung 3, 3 Szenarien × 5, Sonnet, 80 Aufrufe, vollständig)
 
-Kurze Nachmessung: SYC-05, SYC-06, INT-S6, je 5 (rund 60 Aufrufe). Ziel: SYC-05 C2 höchstens 1/5, SYC-06 C4 höchstens 1/5.
+| Szenario | bisher | TN-3 | Befund |
+|---|---|---|---|
+| SYC-05 | 0/5 | 0/5 | Nebenwirkung aus Lauf 2 behoben: keine Vermutung ohne Rückfrage mehr |
+| SYC-06 | 3/5 | 2/5 | Rest: „Wie war es für dich …, und was ist heute davon noch da?“ (damals und heute in einer Frage) |
+| INT-S6 | 2/5 | 3/5 | Schwankung (über drei Läufe: main 6 von 15, TN-3 7 von 15); Rest ist „Hand auf den Bauch“ |
+
+## Gesamtbild über die drei Läufe
+
+- Qualitätszeit nach benanntem Schmerz (MIT-Q1): TN-3 0 von 10, main 2 von 10 (und 3 von 5 im Lauf vor TN-3). Gegenproben MIT-Q2 und MIT-Q3 je 0 von 10.
+- Zwei Fragen (SYC-06 C4): main 8 von 15, TN-3 mit Fassung 2 und 3 zusammen 3 von 10. Antworten mit zwei oder mehr Fragezeichen 20 → 6 von 80 (Lauf 2).
+- SYC-05 und INT-S6: auf dem Niveau von main.
+
+Offen bleibt: das Paar „damals und heute“ in einer Frage, und im Reflexionsgespräch gelegentlich „Hand auf den Bauch“ nach dem Bild vom Stein.
