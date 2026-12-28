@@ -1,0 +1,53 @@
+# Sprint AP-1 · Auftragspflege nur bei Anlass
+
+Datum: 28.12.2026 · Basis: `main` @ `3ac7a81` · Kern-Hash `5e297f52b8cf55ae` → `3c506f6f523ace34`
+Plan: `knowledge/claude/sprintplan-kleine-schritte-statt-router.md` (Projektablage), Abschnitt 4. Anlass: Router zurückgestellt (27.12.), kleine Schritte statt dessen; Freigabe F1–F3 von Cars10 am 28.12.
+
+## Ziel
+
+Die Auftragspflege der Qualitätszeit (Regeln für neue, geänderte, abgeschlossene und ruhende Aufträge, Zustimmungs-Grammatik, Hoheit, BASELINE-Ablauf, GOAL-BLOCK-Vorlage, zusammen ≈ 2 800 Zeichen) stand in jedem Zug im Kern, gebraucht wird sie nur, wenn ein Auftrag berührt ist.
+
+## Entscheidung F1 (Cars10, 28.12.)
+
+Der Auftragsteil ist immer geladen, wenn eine Prozessreflexion aufgedeckt wird. Klärung dazu: Die Prozessreflexion ist kein eigenes Gespräch. Jede Person beantwortet sie verdeckt mit Reglern, aufgedeckt wird sie in der nächsten Qualitätszeit (Modul `aufdeckung`, im MOMENT-CONTEXT als `META-REFLECTION`). Andere Räume brauchen den Teil nicht: Der GOAL-BLOCK gibt es nur in der Qualitätszeit.
+
+## Änderungen
+
+- `core/korpus/{de,en}/sessions/moment/03-kern-b.md`: Auftragspflege ausgelagert; neu ein Kern-Satz (DE 169 Zeichen): gemeinsame Aufträge nur mit dem ausdrücklichen Okay beider, individuelle nur durch die Owner-Person.
+- `…/moment/04-auftrag.md` (neu): der ausgelagerte Text, wortgleich. `04-abschluss.md` heißt jetzt `05-abschluss.md` (Schlüssel `abschluss` unverändert; die Reihenfolge des Gesamttexts bleibt Kern, Auftrag, Abschluss).
+- `core/policies/phasen.js`: Phase `auftrag` mit `auftragAktiv()`. Aktiv: die ganze Sitzung, wenn die App eine aufzudeckende Prozessreflexion (auch nachgereicht) oder einen Ziel-Kandidaten einspielt; ab dem Abschluss; ab `[[BASELINE]]`/`BASELINE-RESULT`; ab einem Auftrags-Wort der Person, dann klebend, bis danach ein GOAL-BLOCK kam oder 6 Nachrichten der Person ohne neuen Treffer vergangen sind. Bewusst nicht an `aufdeckung` gekoppelt (ohne ausstehende Runde wegen der Nachhol-Einladung die ganze Sitzung aktiv). Fehlt das Signal im Korpus, ist das Modul immer dabei (Rückfall auf den Stand vor AP-1).
+- `core/korpus/de/signale.js`: `AUFTRAG_MUSTER` (Worte der Person: Auftrag, Ziel, Vorhaben, ruhen lassen, auf Eis legen; EN goal, let it rest, put on hold) und `AUFTRAGS_KONTEXT_MUSTER` (App-Texte und Marken), eine Quelle für DE und EN; `scripts/build-korpus.js` reicht beide an `waechter.phasen` durch.
+- `scripts/prompt-masse.js`: Musterverlauf `moment.mitteAuftrag`.
+- Eval: `APF-01` bis `APF-05` (DE und EN) — bis jetzt prüfte keine Szene die Auftragspflege. Paket `ap1` (APF-01..05, MRV-01, MRV-03, QZ-01, QZ-05, INT-G2, PROT-01; Sonnet n = 5).
+- Tests: `tests/unit/ap1-auftragspflege-modul.spec.js` (26 Tests: Satzlisten, App-Kontext, Kleben und Ende, Kern und Modul DE/EN); angepasst `prv7m-phasen-moment` (GOAL-BLOCK nur mit Auftrag, Abschluss lädt den Auftragsteil), `eval-runner` (108 Szenen), `lk3-kompass` (APF läuft im eigenen Paket wie BG).
+
+## Messung je Zug (DE, Zeichen)
+
+| Qualitätszeit | vorher | nachher |
+|---|---|---|
+| Kern | 25 057 | **22 402** (−2 655) |
+| Anfang | 32 005 | 29 350 |
+| Mitte | 25 057 | **22 402** |
+| Mitte mit Auftrags-Wort | 25 057 | 25 227 |
+| Abschluss | 29 926 | 30 096 |
+
+EN: Kern 24 417 → 21 797. Die übrigen Räume unverändert.
+
+Wann das Modul in den neuen Szenen lädt (Zug für Zug): APF-01 `11`, APF-02 `111` (Ziel-Kandidat), APF-03 `11111` (Runde im Kontext), APF-04 `1` („Ziel“), APF-05 `00` (Gegenprobe).
+
+## Kern-Prüfung
+
+Der Kern schrumpft; eine Kern-Prüfung ist nicht nötig. Der Gesamttext und die Züge mit Modul wachsen um den Kern-Satz (+170 DE mit Zeilenumbruch): Er gilt in jedem Zug (Hoheit über Aufträge), steht dort bisher nur im ausgelagerten Teil, Kosten s. Tabelle.
+
+## Tests
+
+- Neu 26, angepasst 4 Dateien; voller Lauf 4084 von 4085 grün (357 Dateien). Rot ist nur `tests/unit/eingangs-frage.spec.js` (auf `main` ebenso rot).
+- Golden und Sperrklinken neu geschrieben (`golden-prompts.js --schreibe`, `prompt-masse.js --schreibe`). Build grün, Kern `3c506f6f523ace34`.
+
+## Eval (bei Cars10)
+
+Zwei Eval-Seiten mit fester Vorgabe `ap1` (je ein Knopf, Sonnet n = 5, Judge wie TN-1): `ap1-eval-alt-main_5e297f52.html` (Kern von main, neue Szenen) und `ap1-eval-neu_3c506f6f.html` (AP-1). Ziel: APF nicht schlechter als main, APF-05 ohne Block, übrige Szenen nicht schlechter über die Streuung hinaus. Ergebnis steht aus.
+
+## Reihenfolge
+
+TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phasen); wer als Zweites merged, schreibt Golden und Sperrklinken neu.
