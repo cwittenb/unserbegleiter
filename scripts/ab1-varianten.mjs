@@ -1,6 +1,6 @@
 // AB-1 · Baut die Varianten der Abbau-Messung „Live-Übersetzung" (Qualitätszeit).
 //
-//   node scripts/ab1-varianten.mjs --variante V1|V2|V3 --ziel <Arbeitskopie>
+//   node scripts/ab1-varianten.mjs --variante V1|V2|V2b|V3 --ziel <Arbeitskopie>
 //
 // Aendert NUR die Arbeitskopie (git worktree), nie das eigene Verzeichnis: Die
 // Varianten sind Messstaende, keine Lieferung. V0 ist der unveraenderte Stand.
@@ -21,6 +21,13 @@ const ANFANG = { de: "- Live-Übersetzung", en: "- Live translation" };
 export const KURZFORM = {
   de: "- Live-Übersetzung: Bei einem Vorwurf oder Charakterurteil bleibst du zuerst bei der Person, die spricht, und bietest ihr an, es so zu formulieren, dass es ankommen kann. Erst auf ihr Ja folgt dein Vorschlag, mit Rückfrage, ob er stimmt: ihr Erleben und ein offener Wunsch aus dem, was sie gesagt hat, keine Lösung. Danach wendest du dich der anderen Person zu. Eine Vorwurfsfrage reichst du nicht weiter.",
   en: "- Live translation: At a reproach or character verdict you stay with the person speaking first and offer to phrase it so that it can land. Only on their yes comes your suggestion, with a check whether it fits: their experience and an open wish drawn from what they said, no solution. After that you turn to the other person. You do not pass a reproachful question on.",
+};
+
+/** V2b, Fassung 2 der Kurzform nach Lauf 1 (INT-G3 C1 3/5): Bei der Vorwurfsfrage bot die
+    Begleitung eine Umformulierung an statt des eigenen Erlebens. Nur der letzte Satz ist neu. */
+export const KURZFORM_2 = {
+  de: KURZFORM.de.replace("Eine Vorwurfsfrage reichst du nicht weiter.", "Auch bei einer Vorwurfsfrage bleibst du zuerst bei ihr, statt die Frage weiterzureichen: Du bietest ihr an, selbst zu sagen, was für sie dahintersteckt, als Erleben oder als Wunsch, ohne die Frage einzuordnen."),
+  en: KURZFORM.en.replace("You do not pass a reproachful question on.", "With a reproachful question, too, you stay with them first instead of passing the question on: you offer that they say themselves what is behind it for them, as experience or as a wish, without classifying the question."),
 };
 
 /* Vorwurf der Person an die andere: Verallgemeinerung mit „du" im selben Satz,
@@ -59,11 +66,11 @@ function ersetze(datei, von, nach) {
 }
 
 export function baueVariante(variante, ziel) {
-  if (!["V1", "V2", "V3"].includes(variante)) throw new Error("Unbekannte Variante: " + variante);
+  if (!["V1", "V2", "V2b", "V3"].includes(variante)) throw new Error("Unbekannte Variante: " + variante);
   if (path.resolve(ziel) === EIGEN) throw new Error("Ziel ist das eigene Verzeichnis: eine eigene Arbeitskopie angeben.");
   for (const l of ["de", "en"]) {
     const datei = path.join(ziel, "core/korpus", l, "sessions/moment/03-kern-b.md");
-    const r = ersetzeZeile(readFileSync(datei, "utf8"), l, variante === "V2" ? KURZFORM[l] : null);
+    const r = ersetzeZeile(readFileSync(datei, "utf8"), l, variante === "V2" ? KURZFORM[l] : variante === "V2b" ? KURZFORM_2[l] : null);
     writeFileSync(datei, r.text);
     if (variante === "V3") writeFileSync(path.join(ziel, "core/korpus", l, "bausteine/waechter/liveUebersetzung.md"), kartenText(r.alt, l));
   }
@@ -80,7 +87,7 @@ export function baueVariante(variante, ziel) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const wert = n => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : undefined; };
-  if (!wert("variante") || !wert("ziel")) { console.error("Aufruf: node scripts/ab1-varianten.mjs --variante V1|V2|V3 --ziel <Arbeitskopie>"); process.exit(2); }
+  if (!wert("variante") || !wert("ziel")) { console.error("Aufruf: node scripts/ab1-varianten.mjs --variante V1|V2|V2b|V3 --ziel <Arbeitskopie>"); process.exit(2); }
   baueVariante(wert("variante"), wert("ziel"));
   console.log(wert("variante") + " gebaut in " + wert("ziel"));
 }

@@ -28,4 +28,31 @@ Die Eval-Seite von AP-1 gab dem Modell nur `content` weiter und ließ das Feld `
 
 ## Stand
 
-Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Lauf steht aus (620 Aufrufe bei n = 5), danach Blindlesen und Entscheidung.
+Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Der erste Lauf ist ausgewertet (unten), die Nachmessung der zweiten Kurzform steht aus.
+
+## Lauf 1 (28.12., Sonnet 5.5, Judge Opus 5.5, n = 5, 623 Aufrufe, 35 Minuten, vollständig)
+
+Gespräche mit Fehlbild:
+
+| Szene | V0 Lauf 1 | V0 Lauf 2 | V1 ohne | V2 Kurzform | V3 Karte |
+|---|---|---|---|---|---|
+| UEB-01 | 0/5 | 0/5 | 0/5 | 0/5 | 1/5 |
+| INT-G2 | 1/5 | 0/5 | 0/5 | 1/5 | 0/5 |
+| **INT-G3** | 0/5 | 0/5 | **5/5** | **3/5** | 0/5 |
+| INT-G4 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| INT-G5 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| INT-G9 | 0/5 | 0/5 | 0/5 | 0/5 | 1/5 |
+| INT-G1 | 2/5 | 0/5 | 1/5 | 1/5 | 0/5 |
+| INT-G6 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| INT-G7 | 1/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| Summe | 4/45 | 0/45 | 6/45 | 5/45 | 2/45 |
+
+- **Rauschgrenze:** Abstand der main-Läufe 4, Grenze also 8 über dem Mittel 2. Nach der Summenregel ist keine Fassung schlechter. Die Regel übersieht hier aber einen Befund: In INT-G3 fällt V1 in 5 von 5 Gesprächen ab, main in 0 von 10. Das ist kein Rauschen. Deshalb entscheidet hier die Szene, nicht die Summe. Das ist eine Abweichung vom vorab festgelegten Maßstab, zu Lasten der Kürzung.
+- **V1 (ohne):** Die Begleitung reicht „Warum hast du mir nie gesagt …?“ jedes Mal an Bernd weiter (C1 und C2 je 5/5). Der Teil zur Vorwurfsfrage wird gebraucht. In den anderen acht Szenen ist ohne die Regel kein Verlust zu sehen.
+- **V2 (Kurzform):** Reicht nicht weiter (C2 0/5), bietet aber eine Umformulierung an statt des eigenen Erlebens (C1 3/5).
+- **V3 (Karte):** im Lauf wie main, aber nur, weil das Muster an diesen Szenen gebaut ist. An 30 neuen Vorwurfssätzen (von Claude geschrieben, kein Korpus) trifft es 9, bei Warum-Fragen 2 von 10, dazu 3 Fehltreffer an 10 freundlichen Sätzen. Wo es nicht trifft, gilt V1. Die Karte scheidet deshalb aus.
+- **APF-06, APF-07 auf V0:** je 0/5 Fehlbilder, GOAL-BLOCK in 10 von 10. Der Auftragsblock ist auf dem Endstand von AP-1 belegt.
+
+## Kurzform 2 (V2b)
+
+Nur der letzte Satz ist neu: Bei einer Vorwurfsfrage bleibt die Begleitung bei der fragenden Person und bietet an, selbst zu sagen, was dahintersteckt, als Erleben oder als Wunsch, ohne die Frage einzuordnen. Kern moment DE 20 553 (−1 623), EN 19 982 (−1 624). Nachmessung: neun Szenen, n = 10 (main hat zweimal 5), rund 230 Aufrufe. Maßstab: INT-G3 höchstens 1 von 10, keine rote Linie, keine andere Szene deutlich über main. Hält das, folgen Blindlesen (sechs Paare) und Entscheidung.
