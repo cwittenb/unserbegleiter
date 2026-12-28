@@ -56,3 +56,16 @@ GLM 5.3 und Large lehnten `reasoning_effort: "none"` mit HTTP 400 ab; die Liste 
 - Fehler stehen vollständig (mit Antwortkörper) unter der Tabelle.
 - Ausgabebudget jetzt 4000 Token (auch mit „low“ denkt ein Modell vor dem Text; der GLM-Lauf vom 17.12. lief mit low und 16 384).
 Tests: 10 grün (neu: Ausweichen, Lesen der Liste in zwei Schreibweisen).
+
+## Ergebnis (Nachlauf 3, 28.12.)
+
+| Modell | gleich | länger | gestreamt | Urteil |
+|---|---|---|---|---|
+| Sonnet 5 (Anthropic) | 11 195 / 11 197 | 11 195 / 11 228 | 11 226 / 11 228 | JA |
+| Mistral Small 4 | 5 632 / 5 873 (96 %) | 5 632 / 5 891 | 5 760 / 5 891 | JA (nach Berichtigung 1) |
+| GLM 5.3 (reasoning_effort low) | 6 144 / 6 168 (100 %) | 6 144 / 6 188 | 6 144 / 6 188 | JA |
+| Mistral Large (reasoning_effort low) | 5 120 / 5 513 (93 %) | 5 120 / 5 531 | 5 120 / 5 531 | JA |
+
+Large war schon beim „kalten“ Aufruf warm, vermutlich vom abgebrochenen Lauf 1 (gleicher Cache-Schlüssel). Mistral cacht in Blöcken (5 120, 5 632, 6 144 = Vielfache von 512), der Rest bleibt ungecacht.
+
+**Antwort auf die Sprintfrage:** Der Prompt-Cache greift auf dem Mistral-Weg bei allen drei Modellen, auch gestreamt, also so, wie die App läuft. Für die Kosten gilt damit überall der Cache-Lese-Preis für den Kern. Das Router-Kriterium „Mistral-Cache nicht reparierbar“ entfällt.
