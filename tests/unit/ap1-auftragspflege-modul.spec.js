@@ -98,11 +98,11 @@ describe("AP-1 · Kleben und Ende", () => {
 describe("AP-1 · Kern und Modul", () => {
   for (const [sp, M] of [["de", D], ["en", E]]) {
     const T = { ...M.momentTeile("Anna", "Bernd"), rahmen: M.THEMEN_RAHMEN };
-    it(sp + ": Kern ohne GOAL-BLOCK und Zustimmungs-Grammatik, mit Kern-Rest; Modul trägt beides", () => {
+    it(sp + ": Kern ohne GOAL-BLOCK, Zustimmungs-Grammatik und Auftrags-Satz; Modul trägt alles", () => {
       const kern = bloeckeMoment(T, {})[0];
       expect(kern).not.toContain("GOAL-BLOCK");
       expect(kern).not.toMatch(/ZUSTIMMUNGS-GRAMMATIK|CONSENT GRAMMAR/);
-      expect(kern).toMatch(sp === "de" ? /AUFTRÄGE: Gemeinsame Aufträge ändern sich nur mit dem ausdrücklichen Okay beider/ : /GOALS: Shared Goals change only with the explicit okay of both/);
+      expect(kern).not.toMatch(/AUFTRÄGE: Gemeinsame|GOALS: Shared Goals/);   // AP-1 Fassung 5: Kern-Satz gestrichen (MRV-01)
       expect(T.auftrag).toContain("GOAL-BLOCK\n");
       expect(T.auftrag).toMatch(/\[\[BASELINE\]\]/);
       expect(kern).not.toContain("<!--");

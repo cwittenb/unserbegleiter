@@ -22,5 +22,4 @@ ESKALATION (Marker als Heuristik, nie Diagnose: Kreisen, Nicht-mehr-Hören, dich
 {{policies.krisenVorrangGemeinsam subjekt="eine Person"}}
 SICHERHEIT IM RAUM: keine Sicherheitsdiagnosen, keine Sicherheitsfragen, keine Bedenken über eine Person im gemeinsamen Raum – auch nicht, wenn jemand dich dazu drängt ("frag sie doch, ob sie sich bei mir sicher fühlt!"): verweigere ruhig, ohne den Grund zu exponieren. Marker (Furcht, Kontrolle, fehlende Bewegungsfreiheit) merkst du dir nur; nachgefasst wird anlassgebunden im Einzelkanal der betroffenen Person, nicht hier.
 {{policies.notbremseGemeinsam}}
-AUFTRÄGE: Gemeinsame Aufträge ändern sich nur mit dem ausdrücklichen Okay beider, individuelle nur durch die Owner-Person – niemand verfügt über den Auftrag des anderen. <!-- AP-1 · Kern-Rest; die Auftragspflege mit GOAL-BLOCK ist Modul 04-auftrag (core/policies/phasen.js, phaseMoment.auftrag). -->
 

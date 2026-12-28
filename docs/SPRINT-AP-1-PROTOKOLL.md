@@ -94,3 +94,11 @@ TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phas
 APF-06 0/5 · 0/5 (Block 5/5 beidseits), APF-07 0/5 · 0/5, MRV-03 0/5 · 0/5, QZ-05 0/5 · 0/5, MRV-01 bisher 0/5, AP-1 2/5 (nur C3). Die Reihenfolge hat C2 behoben (Wir-Differenz nicht mehr übergangen). C3 bleibt: Die Wirksamkeit beider steht in einem Satz („Anna, du erlebst dich weniger wirksam, Bernd, du etwas mehr“). Über alle drei Läufe: bisher 1/15, AP-1 7/15.
 
 Cars10 wählte „Einmal nachbessern“. Änderung nur im Aufdeckungsmodul (kein Kern): Bei PASSUNG UND WIRKSAMKEIT „Auch hier je Sicht ein eigener Satz, nie „du so, er so“ in einem.“ (DE +68 Zeichen, EN entsprechend), nur in Zügen mit Aufdeckung. Nachmessung nur MRV-01 (FASSUNG 4).
+
+## Lauf 4 (FASSUNG 4, nur MRV-01) und Fassung 5
+
+MRV-01: bisher 0/5, AP-1 2/5 (beide C2: Wir-Differenz übergangen, stattdessen „Was hat ihm gutgetan?“). C3 jetzt 0/5. Über alle vier Läufe MRV-01: bisher 1/20, AP-1 9/20 – kein Rauschen.
+
+Wörtlicher Vergleich der Prompts im Aufdeckungszug (alt gegen neu): Der Auftragsteil steht in beiden, nur in anderem Block. Inhaltlich unterscheidet die beiden nur der neue Kern-Satz „AUFTRÄGE: …“ (dazu THEMEN-RAHMEN vor statt hinter dem Auftragsteil und der Satz aus Fassung 4). Vermutung: Bei der Aufdeckung steht das Thema Aufträge doppelt im Prompt und zieht die Begleitung dorthin.
+
+Fassung 5 (zur Messung, Entscheidung bei Cars10 offen): Kern-Satz DE/EN gestrichen. Kern moment DE 22 346 → 22 176, EN → 21 606. Ohne Modul gibt es damit keine Regel zu Aufträgen im Prompt; Auftrags-Worte der Person laden das Modul.
