@@ -17,14 +17,14 @@ const T = (art, sprache) => baueSystemText(art, KTX, { sprache });
 describe("TN-1 · A · Ehrliches Mitteilen lädt nur ein, solange nichts benannt ist", () => {
   it("DE/EN: Bedingung steht drin, alte Aufzählung ist weg", () => {
     expect(BDE.ehrlichesMitteilen).toContain("Einladen, solange noch nichts Inneres benannt ist");
-    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: geh vom Benannten weiter");
+    expect(BDE.ehrlichesMitteilen).toContain("ist das Mitteilen geschehen: nicht erneut einladen."   /* TN-2 */);
     expect(BDE.ehrlichesMitteilen).not.toContain("was du gerade im Körper wahrnimmst, was du fühlst");
     expect(BEN.ehrlichesMitteilen).toContain("Invite as long as nothing inner has been named yet");
     expect(BEN.ehrlichesMitteilen).not.toContain("what you notice in your body right now, what you feel");
   });
   it("gilt in Reflexionsgespräch und Qualitätszeit (beide Sprachen)", () => {
     for (const sp of ["de", "en"]) for (const art of ["solo", "moment"])
-      expect(T(art, sp), art + sp).toContain(sp === "de" ? "geh vom Benannten weiter" : "go on from what was named");
+      expect(T(art, sp), art + sp).toContain(sp === "de" ? "ist das Mitteilen geschehen: nicht erneut einladen" : "the sharing has happened: do not invite again");
   });
 });
 
@@ -93,10 +93,10 @@ describe("TN-1 · Szenarien und Paket", () => {
   });
   it("Fassung 3: Wahrnehmungssätze im Ich bleiben erlaubt, Vermutung ja, Tatsache nein", () => {
     for (const art of ["solo", "moment", "einzel", "gemeinsam"]) {
-      expect(T(art, "de"), art).toContain("in Ich-Form (wahrnehmen, hören, berührt sein)");
+      expect(T(art, "de"), art).toContain("oder sag deine Resonanz in Ich-Form – alle drei gleich gut,");   // TN-2: Ich-Form bleibt, ohne die Verben
       expect(T(art, "de"), art).toContain("Eine korrigierbare Vermutung ist in Ordnung; als Tatsache setzt du nichts, was die Person nicht selbst gesagt hat.");
       expect(T(art, "en"), art).toContain("A guess the person can correct is fine");
-      expect(T(art, "de"), art).toContain("nie zweimal in Folge derselbe");   // Fassung 4
+      expect(T(art, "de"), art).not.toContain("nie zweimal in Folge derselbe");   // TN-2: wirkungslos, gestrichen
     }
     expect(de("TON-S1").version).toBe(2);
     expect(de("TON-S1").checks[2].frage).toMatch(/korrigierbare Vermutung/);

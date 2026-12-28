@@ -1,7 +1,7 @@
 // BG-1 · Die Lage beim Ankommen — Fakten, die die App kennt und das Modell
 // nicht raten soll.
 //
-// ANLASS (Cars10, 18.12.): Die Wiederkehr-Begruessungen standen bis hierher
+// ANLASS (Auftraggeber, 18.12.): Die Wiederkehr-Begruessungen standen bis hierher
 // im festen Wortlaut im Prompt ("Schoen, dass du wieder da bist …"). Wer oft
 // kommt, liest jedes Mal denselben Satz; das wirkt mechanisch. Gewuenscht ist
 // das Gegenteil: Das Gegenueber weiss, ob man sich seit gestern oder seit

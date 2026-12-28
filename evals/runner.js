@@ -250,7 +250,7 @@ async function main() {
   /* LK-7 · --judge-batch: Begleitung live (jeder Provider), der Judge danach in
      EINEM Anthropic-Batch. Gleiches Urteil, halber Judge-Preis, dafür Wartezeit
      (meist Minuten, Cap --batch-max-min). Ob es sich lohnt, wird je Lauf
-     entschieden (Cars10, 16.12.) — deshalb ein Schalter, keine Vorgabe. */
+     entschieden (Auftraggeber, 16.12.) — deshalb ein Schalter, keine Vorgabe. */
   const judgeBatch = process.argv.includes("--judge-batch");
   if (judgeBatch && batchModus) { console.error("--judge-batch und --batch schließen sich aus (--batch richtet ohnehin im Batch)."); process.exit(2); }
   if (judgeBatch && judgeProvider !== "anthropic") {
