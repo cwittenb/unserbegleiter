@@ -35,9 +35,9 @@ describe("TN-2 · B · einmal eingrenzen, dann Bedürfnis", () => {
     // Fassung 2: die Regel steht im Kompass (wo der Zug gewählt wird), nicht im Baustein ehrlichesMitteilen
     expect(T("solo", "de")).toContain("höchstens einmal eingrenzen (was, wie, wo), dann weiterführen (was sie gebraucht hätte, was sie sich wünscht, oder zum Anlass) statt tiefer in Körper oder Bild");
     expect(T("solo", "de")).not.toContain("was es will");
-    expect(T("moment", "de")).toContain("höchstens einmal eingrenzen (was, wie, wo), dann zum Bedürfnis dahinter oder zum Wunsch, nicht tiefer in Körper oder Bild.");
+    expect(T("moment", "de")).toContain("höchstens einmal eingrenzen (was, wie, wo), dann die andere abholen, falls sie dazu noch nichts gesagt hat, sonst nach Bedürfnis oder Wunsch fragen – nicht tiefer in Körper oder Bild.");   // TN-3
     expect(T("solo", "en")).toContain("narrow it down once at most (what, how, where), then lead on");
-    expect(T("moment", "en")).toContain("narrow it down once at most (what, how, where), then towards the need behind it or the wish");
+    expect(T("moment", "en")).toContain("narrow it down once at most (what, how, where), then pick up the other if they have not yet replied, otherwise ask about need or wish");   // TN-3
     for (const art of ["solo", "moment"]) expect(T(art, "de"), art).not.toContain("Einmal eingrenzen, was wie wo wehtut");
   });
   it("INT-S6 und MIT-Q1 v2: geprüft wird der Zug nach dem Eingrenzen (DE/EN)", () => {

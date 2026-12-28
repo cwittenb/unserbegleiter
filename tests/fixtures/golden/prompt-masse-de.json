@@ -8,8 +8,8 @@
   },
   "sessions": {
     "solo": {
-      "zeichen": 44216,
-      "tokenSchaetzung": 13005,
+      "zeichen": 44180,
+      "tokenSchaetzung": 12994,
       "zeilen": 75,
       "langeZeilen": 20,
       "capsWoerter": 203,
@@ -27,7 +27,7 @@
       }
     },
     "moment": {
-      "zeichen": 36826,
+      "zeichen": 36825,
       "tokenSchaetzung": 10831,
       "zeilen": 62,
       "langeZeilen": 18,

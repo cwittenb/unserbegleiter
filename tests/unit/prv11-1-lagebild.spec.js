@@ -68,8 +68,8 @@ describe("PRV-11.1 · das Lagebild", () => {
     expect(EN).toMatch(/After two replies in a row that end with feeling or body, the third chooses another door/);
   });
   it("Doppelangebot (E8) zählt als eine Vertiefung", () => {
-    expect(DE).toMatch(/zwei Türen derselben Ebene, mit „oder“ verbunden, zählen als eine/);
-    expect(EN).toMatch(/two doors on the same level, joined by "or", count as one/);
+    expect(DE).toMatch(/zwei „oder“-Türen zählen als eine/   /* TN-3: gestrafft, dazu „Eine Frage pro Nachricht“ */);
+    expect(EN).toMatch(/two "or" doors are one/);
   });
 });
 

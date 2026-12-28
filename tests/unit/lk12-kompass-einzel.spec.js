@@ -18,7 +18,7 @@ const faelle = [
     regeln: [/Halt geben \(NOT & KRISE\)/, /bleibt sie dabei, ausführlicher würdigen statt weiterfragen/, /ihr Erleben würdigen und zu ihr zurück/,
       /ein benanntes Gefühl oder einen Schmerz aufnehmen, höchstens einmal eingrenzen \(was, wie, wo\), dann weiterführen/ /* TN-2 */, /nicht erneut zum Mitteilen einladen/, /eine Einsicht in ihren Worten aufnehmen/,
       /bei Wiederkehrendem erkunden, woher sie es kennt/, /nach Wunschbild oder Ausnahme fragen/, /Körperfrage nur bei Unbenennbarem, nie mit der Gefühlsfrage/],
-    nichtHier: [/dann zum Bedürfnis dahinter oder zum Wunsch, nicht tiefer in Körper oder Bild/, /Zwiegespräch/, /beide/],
+    nichtHier: [/dann die andere abholen, falls sie dazu noch nichts gesagt hat/, /Zwiegespräch/, /beide/],
   }],
   ["en", EN, PEN, {
     kopf: "COMPASS (your next move with Anna)", blick: "(3) View: with herself · with Bernd · with us",
@@ -26,7 +26,7 @@ const faelle = [
     regeln: [/give hold \(DISTRESS & CRISIS\)/, /if she stays with it, honour it more fully instead of asking on/, /honour her experience and return to her/,
       /take up a named feeling or pain, narrow it down once at most \(what, how, where\), then lead on/ /* TN-2 */, /do not invite her to share again/, /take up an insight in her words/,
       /explore where she knows it from/, /wished-for picture or an exception/, /a body question only for the unnameable, never with the feeling question/],
-    nichtHier: [/then towards the need behind it or the wish, not deeper into body or image/, /dialogue between them/, /\bboth\b/],
+    nichtHier: [/then pick up the other if they have not yet replied/, /dialogue between them/, /\bboth\b/],
   }],
 ];
 

@@ -7,8 +7,8 @@
     "nameB": "Bernd"
   },
   "kern": {
-    "solo": 18857,
-    "moment": 25009,
+    "solo": 18821,
+    "moment": 25008,
     "gemeinsam": 17660,
     "einzel": 13148
   },
@@ -108,48 +108,48 @@
   "zuege": {
     "solo": {
       "anfang": {
-        "kern": 18857,
+        "kern": 18821,
         "modul": 3372,
         "karten": 0,
-        "gesamt": 22229
+        "gesamt": 22193
       },
       "mitte": {
-        "kern": 18857,
+        "kern": 18821,
         "modul": 0,
         "karten": 0,
-        "gesamt": 18857
+        "gesamt": 18821
       },
       "mitteTeilen": {
-        "kern": 18857,
+        "kern": 18821,
         "modul": 7354,
         "karten": 0,
-        "gesamt": 26211
+        "gesamt": 26175
       },
       "abschluss": {
-        "kern": 18857,
+        "kern": 18821,
         "modul": 19096,
         "karten": 0,
-        "gesamt": 37953
+        "gesamt": 37917
       }
     },
     "moment": {
       "anfang": {
-        "kern": 25009,
+        "kern": 25008,
         "modul": 6948,
         "karten": 0,
-        "gesamt": 31957
+        "gesamt": 31956
       },
       "mitte": {
-        "kern": 25009,
+        "kern": 25008,
         "modul": 0,
         "karten": 0,
-        "gesamt": 25009
+        "gesamt": 25008
       },
       "abschluss": {
-        "kern": 25009,
+        "kern": 25008,
         "modul": 4869,
         "karten": 0,
-        "gesamt": 29878
+        "gesamt": 29877
       }
     },
     "gemeinsam": {
