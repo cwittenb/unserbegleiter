@@ -61,6 +61,6 @@ describe("PRV-7m · Engine", () => {
     const T = D.momentTeile("Anna", "Bernd");
     expect(gesehen[0][0]).toBe(gesehen[1][0]);
     expect(gesehen[0][1]).toBe(T.begruessung + T.ankommen + T.aufdeckung);   // BG-1 · Begrüßung nur im Startzug
-    expect(gesehen[1][1]).toBe(T.ankommen + T.aufdeckung + T.auftrag + T.abschluss);   // AP-1 · ab dem Abschluss auch der Auftragsteil
+    expect(gesehen[1][1]).toBe(T.auftrag + T.ankommen + T.aufdeckung + T.abschluss);   // AP-1 · ab dem Abschluss auch der Auftragsteil
   });
 });

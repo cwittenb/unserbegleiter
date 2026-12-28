@@ -235,7 +235,10 @@ export function phaseMoment(messages, signale) {
 /** Kern = kern-a + kern-b + Themenrahmen; Modul = aktive Teile in Textreihenfolge. */
 export function bloeckeMoment(teile, phase) {
   const kern = teile["kern-a"] + teile["kern-b"] + (teile.rahmen || "");
-  const modul = (phase.begruessung && teile.begruessung ? teile.begruessung : "") + (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.auftrag && teile.auftrag ? teile.auftrag : "") + (phase.abschluss ? teile.abschluss : "");
+  /* AP-1 · Der Auftragsteil steht VOR den Phasenmodulen: Vor AP-1 stand er am Ende des
+     Kerns, also vor Ankommen/Aufdeckung. Hinter der Aufdeckung zog er sie in Lauf 1 und 2
+     zu den Aufträgen (MRV-01: Wir-Differenz übergangen, Sichten im selben Satz). */
+  const modul = (phase.auftrag && teile.auftrag ? teile.auftrag : "") + (phase.begruessung && teile.begruessung ? teile.begruessung : "") + (phase.ankommen ? teile.ankommen : "") + (phase.aufdeckung ? teile.aufdeckung : "") + (phase.abschluss ? teile.abschluss : "");
   return modul ? [kern, modul] : [kern];
 }
 

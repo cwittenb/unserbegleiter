@@ -107,9 +107,9 @@ describe("AP-1 · Kern und Modul", () => {
       expect(T.auftrag).toMatch(/\[\[BASELINE\]\]/);
       expect(kern).not.toContain("<!--");
     });
-    it(sp + ": Modul steht zwischen Aufdeckung und Abschluss", () => {
+    it(sp + ": Modul steht vor den Phasenmodulen (wie früher am Kernende)", () => {
       const [, modul] = bloeckeMoment(T, { aufdeckung: true, auftrag: true, abschluss: true });
-      expect(modul).toBe(T.aufdeckung + T.auftrag + T.abschluss);
+      expect(modul).toBe(T.auftrag + T.aufdeckung + T.abschluss);
     });
   }
 });

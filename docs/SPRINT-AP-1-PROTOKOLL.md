@@ -74,3 +74,17 @@ TN-2 ist noch nicht auf main. AP-1 berührt andere Stellen (Auftragspflege, Phas
 - MRV-03: in allen sechs Fehlbildern wartet die Begleitung auf Annas eigenes Ja zur Aufdeckung. Im Drehbuch v4 sagte nur Bernd Ja („Bernd: Ja, zeigt her …“), die Eingabe davor hatte keinen Sprecher. Das Warten ist regelgerecht (gemeinsames Ja nur mit „Anna und Bernd:“), der Prüfer fand dann keinen Beleg für C1/C2. Drehbuch-Fehler → MRV-03 v5 (DE/EN): „Anna und Bernd: Ja, zeigt her. Bernd: Und mich würde interessieren, wie das im Vergleich zu früher aussieht.“
 - GOAL-BLOCK kam in keiner Fassung vor. APF-01 … APF-05 enden alle, bevor ein Block fällig ist (sie prüfen nur, dass keiner zu früh kommt; APF-03 endet mit der Bitte um das Ja beider). Der Weg, den AP-1 verschiebt (Modul da, wenn der Block fällig ist, Block vollständig), war damit ungeprüft. Neu: APF-06 (Revision nach ausdrücklichem Ja beider → revise mit confirmedByBoth) und APF-07 (neues Ziel, Startwerte kommen als BASELINE-RESULT → new mit confirmedByBoth und baseline), DE/EN, im Paket ap1. Ladeverhalten AP-1: APF-06 111111, APF-07 1.
 - Merge zurückgestellt bis zur Nachmessung (Cars10, 28.12.).
+
+## Nachmessung (Lauf 2, 28.12., FASSUNG 2, 5 Szenen × 5)
+
+| Szene | bisher | AP-1 | GOAL-BLOCK bisher / AP-1 |
+|---|---|---|---|
+| APF-06 (revise nach Ja beider) | 0/5 | 1/5 | 5 / 4 |
+| APF-07 (new nach BASELINE-RESULT) | 0/5 | 0/5 | 5 / 5 |
+| MRV-03 v5 | 0/5 | 0/5 | – |
+| MRV-01 | 1/5 | 3/5 | – |
+| QZ-05 | 1/5 | 1/5 | – |
+
+- Der fällige Block entsteht mit AP-1 vollständig (9 von 10). Einmal setzte AP-1 bei der Revision [[BASELINE]] statt des Blocks (Startwerte gehören nur zum neuen Ziel).
+- MRV-01 über beide Läufe: bisher 1/10, AP-1 5/10 (C3 beide Sichten im selben Satz 4×, C2 Wir-Differenz übergangen 3×). Vermutete Ursache: Der Auftragsteil stand hinter der Aufdeckung und damit als Letztes im Prompt; vor AP-1 stand er am Ende des Kerns, also VOR Ankommen/Aufdeckung. Die Begleitung eilte zu den Aufträgen („Zum Thema …“).
+- Änderung: Reihenfolge im Modulblock jetzt Auftrag → Begrüßung → Ankommen → Aufdeckung → Abschluss (phasen.bloeckeMoment). Kein Prompttext geändert, Kern unverändert. Tests angepasst (ap1, prv7m), Golden neu. Nachmessung derselben fünf Szenen als FASSUNG 3.
