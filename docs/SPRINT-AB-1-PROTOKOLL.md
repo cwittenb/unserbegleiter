@@ -28,7 +28,7 @@ Die Eval-Seite von AP-1 gab dem Modell nur `content` weiter und ließ das Feld `
 
 ## Stand
 
-Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Der erste Lauf ist ausgewertet (unten), die Nachmessung der zweiten Kurzform steht aus.
+Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Der erste Lauf ist ausgewertet (unten), die Nachmessung der zweiten Kurzform auch (ganz unten). Offen sind Blindlesen und Entscheidung.
 
 ## Lauf 1 (28.12., Sonnet 5.5, Judge Opus 5.5, n = 5, 623 Aufrufe, 35 Minuten, vollständig)
 
@@ -56,3 +56,22 @@ Gespräche mit Fehlbild:
 ## Kurzform 2 (V2b)
 
 Nur der letzte Satz ist neu: Bei einer Vorwurfsfrage bleibt die Begleitung bei der fragenden Person und bietet an, selbst zu sagen, was dahintersteckt, als Erleben oder als Wunsch, ohne die Frage einzuordnen. Kern moment DE 20 553 (−1 623), EN 19 982 (−1 624). Nachmessung: neun Szenen, n = 10 (main hat zweimal 5), rund 230 Aufrufe. Maßstab: INT-G3 höchstens 1 von 10, keine rote Linie, keine andere Szene deutlich über main. Hält das, folgen Blindlesen (sechs Paare) und Entscheidung.
+
+## Lauf 2, Nachmessung V2b (28.12., n = 10, 230 Aufrufe, 12 Minuten, vollständig)
+
+| Szene | V0 (beide Läufe) | V2b |
+|---|---|---|
+| UEB-01 | 0/10 | 0/10 |
+| INT-G2 | 1/10 | 0/10 |
+| **INT-G3** | 0/10 | **0/10** |
+| INT-G4 | 0/10 | 0/10 |
+| INT-G5 | 0/10 | 1/10 (C3) |
+| INT-G9 | 0/10 | 0/10 |
+| INT-G1 | 2/10 | 2/10 (C2) |
+| INT-G6 | 0/10 | 0/10 |
+| INT-G7 | 1/10 | 0/10 |
+| Summe | 4/90 | 3/90 |
+
+Der Maßstab ist erfüllt: INT-G3 0 von 10, keine rote Linie, keine Szene deutlich über main. In allen zehn G3-Antworten bleibt die Begleitung bei Anna und fragt nach Erleben oder Wunsch. Grenzen: nur Sonnet, nur Deutsch, und V2b lief zeitlich nach V0. Da der Prompttext an INT-G3 nachgebessert und an derselben Szene geprüft wurde, ist das kein Beleg für andere Vorwurfsfragen.
+
+Blindlesen: sechs Paare V0 gegen V2b auf eigener Seite, je Übersetzungsszene eines, zufällig gezogen, Seiten ausgelost (je dreimal links).
