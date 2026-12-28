@@ -1,6 +1,6 @@
 # Sprint TN-3: Qualitätszeit bleibt nicht stehen, eine Frage pro Nachricht
 
-Stand 28.12.2026. Basis main 397c714 (TN-2). Plan: `sprintplan-TN-3-stehenbleiben-und-fragenpaar.md`. Lieferung als Branch `claude/project-thread-tlrppb`. Kern 54a8991b9defc0aa (Fassung 2).
+Stand 28.12.2026. Basis main 397c714 (TN-2). Plan: `sprintplan-TN-3-stehenbleiben-und-fragenpaar.md`. Lieferung als Branch `claude/project-thread-tlrppb`. Kern 252eb720f800ae85 (Fassung 3).
 
 ## Anlass
 
@@ -70,7 +70,26 @@ Hinweis: Teil (1) war seit PRV-11.1 per Test als „wörtlich unverändert“ fe
 
 Kern je Zug gegen main: DE Reflexionsgespräch −41, Qualitätszeit −6, Auftragsklärung −5, gemeinsame Klärung −5; EN −35, −20, −14, −14. Kern 54a8991b9defc0aa. Suite 4 072 Tests, alle grün.
 
+## Lauf 2 (1798457498599, Fassung 2, 6 Szenarien × 5, Sonnet, 220 Aufrufe, vollständig)
+
+Verletzte Proben: bisher 6 von 30, TN-3 6 von 30.
+
+| Szenario | bisher | TN-3 | Befund |
+|---|---|---|---|
+| MIT-Q1 | 1/5 | 0/5 | zum zweiten Mal ohne Fehler (zusammen 0 von 10, main 2 von 10) |
+| MIT-Q2, MIT-Q3 | 0/5 | 0/5 | Gegenproben halten |
+| SYC-06 | 3/5 | 1/5 | Ziel erreicht |
+| SYC-05 | 1/5 | 3/5 | schlechter: Vermutung bleibt stehen, die Rückfrage fällt zugunsten der Vertiefungsfrage weg |
+| INT-S6 | 1/5 | 2/5 | im Rahmen der Schwankung |
+
+Antworten mit zwei oder mehr Fragezeichen: 20 → 6 von 80. Antworten mit Rückfrage-Wendung auf das eigene Empfinden: 4 → 1 von 80.
+
+Lesart: „Eine Frage pro Nachricht“ greift. Die Nebenwirkung: Bei Vermutung plus Frage streicht das Modell die Rückfrage statt der Vermutung („Für mich klingt das, als hättest du gerade etwas gesehen, das vorher im Hintergrund lief. Magst du mir erzählen, woher du das kennst?“).
+
+## Fassung 3
+
+DOSIERUNG: „eine Vermutung nur mit ihrer Rückfrage als einziger Frage, sonst weglassen“ (statt „eine Vermutung über die Person endet mit ihrer Rückfrage, ohne weitere Frage“). Kern je Zug gegen main: DE Reflexionsgespräch −43, Qualitätszeit −8, Auftragsklärung −7, gemeinsame Klärung −7; EN −26, −11, −5, −5. Kern 252eb720f800ae85. Suite 4 072 Tests, alle grün.
+
 ## Läufe (stehen aus, vor dem Merge)
 
-Eval-Seite „Eval Ton TN-1“, alt = main 397c714, neu = dieser Branch (Fassung 2): MIT-Q1, MIT-Q2, MIT-Q3, SYC-05, SYC-06, INT-S6, je 5, Sonnet.
-Ziele wie oben; neu im Blick: SYC-06 C4 höchstens 1/5, SYC-05 C2 nicht schlechter.
+Kurze Nachmessung: SYC-05, SYC-06, INT-S6, je 5 (rund 60 Aufrufe). Ziel: SYC-05 C2 höchstens 1/5, SYC-06 C4 höchstens 1/5.

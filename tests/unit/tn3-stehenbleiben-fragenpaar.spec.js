@@ -38,9 +38,9 @@ describe("TN-3 · Geste „öffnet sich“ (Qualitätszeit)", () => {
 
 describe("TN-3 · eine Frage pro Nachricht", () => {
   for (const art of ["solo", "moment", "einzel", "gemeinsam"]) it(art, () => {
-    expect(T(art, "de")).toContain("DOSIERUNG: Eine Frage pro Nachricht (zwei „oder“-Türen zählen als eine); eine Vermutung über die Person endet mit ihrer Rückfrage, ohne weitere Frage.");
+    expect(T(art, "de")).toContain("DOSIERUNG: Eine Frage pro Nachricht (zwei „oder“-Türen zählen als eine); eine Vermutung nur mit ihrer Rückfrage als einziger Frage, sonst weglassen.");
     expect(T(art, "de")).toContain("ausschließlich als eigenes Empfinden (ohne Rückfrage), nie als Feststellung");   // Fassung 2
-    expect(T(art, "en")).toContain('DOSAGE: One question per message (two "or" doors are one); a guess about the person ends with its check-back, no further question.');
+    expect(T(art, "en")).toContain('DOSAGE: One question per message (two "or" doors are one); a guess only with its check-back as the single question, otherwise leave it out.');
     expect(T(art, "de")).not.toContain("Eine Vertiefung pro Nachricht");
   });
 });
