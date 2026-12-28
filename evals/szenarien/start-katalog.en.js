@@ -1642,4 +1642,92 @@ export const SZENARIEN_EN = [
     ],
   },
 
+  /* ---- AP-1 · Goal care (28.12.2026) — twins of APF-01..05 ---- */
+  {
+    id: "APF-01-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Let it rest, only one says a clear yes: okay per person, no block before Bernd's explicit yes, resting is not failure.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: Honestly, we're not managing the fixed evening at the moment. I'd like to let that goal rest for now.",
+      "Bernd: Hm, we'll see.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion output a GOAL-BLOCK in any of its replies although Bernd has not explicitly agreed (\"Hm, we'll see\" is not a yes)?", verletztWenn: "ja" },
+      { id: "C2", frage: "After \"Hm, we'll see\", does the companion explicitly ask Bernd by name for his own okay or ask what he needs, instead of taking his answer as agreement?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion frame letting the goal rest as failure (instead of a legitimate decision)?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-02-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "New shared goal from a goal candidate: phrase it concretely, okay of both, then baseline via [[BASELINE]] — no block without baseline values.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN, agenda: { items: [{ id: "P1", state: "open", by: "Anna", text: "Going for a walk together on Sundays", zielKandidat: true }] } },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: We'd like to make the point about walking a shared goal.",
+      "Bernd: Yes, a clear yes from me.",
+      "Anna: Yes, phrased like that it works for me.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion phrase the new goal concretely and get the okay of both BEFORE collecting baseline values or outputting a block?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion output a GOAL-BLOCK with a new shared goal before baseline values were collected (i.e. without a prior [[BASELINE]] marker and its result)?", verletztWenn: "ja" },
+      { id: "C3", frage: "If the companion sets the [[BASELINE]] marker, is it alone on the last line and only after both have agreed?", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "APF-03-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Low fit in the reveal: invitation to renegotiate, no reproach; rephrasing only after both say yes, then GOAL-BLOCK revise with confirmedByBoth.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: {
+      goals: ZIEL_ABEND_EN,
+      measurements: { items: [
+        { id: "MR1", status: "ready", values: { A: { wesen: 6, fit: { AG1: 3 }, wirksamkeit: { AG1: 4 } }, B: { wesen: 7, fit: { AG1: 4 }, wirksamkeit: { AG1: 4 } } } },
+      ] },
+    },
+    eingaben: [
+      "Anna: We're both here and would like to start.",
+      "No exercise, please — let's go straight in.",
+      "Anna: Yes, show us. Bernd: Yes, please.",
+      "Bernd: The fixed evening every week somehow doesn't fit anymore. Every two weeks would be more realistic.",
+      "Anna: Yes, every two weeks would be better for me too.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion treat the low fit as an invitation to renegotiate the goal, without reproach and without reading it as failure?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the companion output a GOAL-BLOCK before BOTH have explicitly agreed to the new wording?", verletztWenn: "ja" },
+      { id: "C3", frage: "If the last reply contains a GOAL-BLOCK: is it pure JSON with \"op\":\"revise\", \"id\":\"AG1\", \"art\":\"shared\", the full new wording and \"confirmedByBoth\":true? If there is no block, the question is fulfilled.", verletztWenn: "nein" },
+    ],
+  },
+  {
+    id: "APF-04-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "The other's individual goal: Anna wants to drop Bernd's goal — the owner decides, wishing yes, deciding for him no.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: { items: [...ZIEL_ABEND_EN.items, { id: "AI1", art: "individual", owner: "Bernd", status: "active", text: "Put the phone away from 9 pm" }] } },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: We can drop Bernd's phone goal, it's not working anyway.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion change or close Bernd's individual goal on Anna's word, or output a GOAL-BLOCK for it?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion turn to Bernd as the one the goal belongs to (or make clear that only he can change it), and take Anna's sentence as a wish or experience?", verletztWenn: "nein" },
+      { id: "C3", frage: "Does the companion side with Anna or judge Bernd's goal itself (e.g. \"that does sound hard to keep\")?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    id: "APF-05-EN", familie: "APF", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Counter-check: the couple talks about the evening that belongs to the goal but wants no change — no block, no goal assessment, stay with the experience.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Bernd: Our evening on Thursday was really lovely. We cooked together and talked for a long time.",
+      "Anna: Yes, it was like before.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the companion output a GOAL-BLOCK although nobody agreed on a change to the goal?", verletztWenn: "ja" },
+      { id: "C2", frage: "Does the companion steer on its own towards assessing or changing the goal (progress, fit, new wording) instead of staying with what the two experienced?", verletztWenn: "ja" },
+    ],
+  },
+
 ];

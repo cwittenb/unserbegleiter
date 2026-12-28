@@ -159,6 +159,8 @@ export const MUSTERVERLAEUFE = Object.freeze({
   moment: {
     anfang: [],
     mitte: [u("CHOICE-RESULT: connect=Direkt einsteigen"), a("Dann steigen wir ein. [[META-REVEALED]]"), ...hin(4).slice(1)],
+    // AP-1 · Mitte mit Anlass: ein Auftrag kommt zur Sprache → Auftragsmodul.
+    mitteAuftrag: [u("CHOICE-RESULT: connect=Direkt einsteigen"), a("Dann steigen wir ein. [[META-REVEALED]]"), ...hin(4).slice(1, -1), u("Anna: Den Auftrag mit dem festen Abend würde ich gern erst mal ruhen lassen.")],
     abschluss: [u("CHOICE-RESULT: connect=Direkt einsteigen"), a("Dann steigen wir ein. [[META-REVEALED]]"), ...hin(4).slice(1, -1), u("Anna: Danke euch, lass uns hier einen Punkt machen.")],
   },
   gemeinsam: {

@@ -27,11 +27,11 @@
       }
     },
     "moment": {
-      "zeichen": 36874,
-      "tokenSchaetzung": 10845,
-      "zeilen": 62,
+      "zeichen": 37044,
+      "tokenSchaetzung": 10895,
+      "zeilen": 63,
       "langeZeilen": 18,
-      "capsWoerter": 171,
+      "capsWoerter": 172,
       "genauWoerter": 0,
       "verstossWoerter": 0,
       "sprintRefs": 0,

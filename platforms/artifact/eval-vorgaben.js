@@ -263,6 +263,17 @@ export const VORGABEN = {
       { label: "sonnet-n5", pm: SONNET, n: 5 },
     ],
   },
+  ap1: {
+    id: "ap1",
+    titel: "AP-1 · Auftragspflege als Modul",
+    beschreibung: "Geändert: moment/03-kern-b.md — die Auftragspflege mit GOAL-BLOCK und Zustimmungs-Grammatik ist jetzt Modul 04-auftrag, geladen die ganze Sitzung bei aufzudeckender Prozessreflexion oder Ziel-Kandidat, ab dem Abschluss, ab [[BASELINE]] und ab einem Auftrags-Wort der Person (klebend bis zum GOAL-BLOCK); im Kern bleibt ein Satz. Neu: APF-01 bis APF-05 (bis dahin prüfte keine Szene die Auftragspflege). Ziel: APF nicht schlechter als main; APF-05 ohne Block; MRV-01, MRV-03, QZ-01, QZ-05, INT-G2, PROT-01 nicht schlechter über die Streuung hinaus. Vergleich alt gegen neu: dasselbe Paket auf main 3ac7a81. Rücknahme: verschlechtert sich eine APF-Szene, kommt die Auftragspflege zurück in den Kern.",
+    szenarien: ["APF-01", "APF-02", "APF-03", "APF-04", "APF-05", "MRV-01", "MRV-03", "QZ-01", "QZ-05", "INT-G2", "PROT-01"],
+    judge: JUDGE,
+    waechter: true,
+    arme: [
+      { label: "sonnet-n5", pm: SONNET, n: 5 },
+    ],
+  },
   lk12: {
     id: "lk12",
     titel: "LK-12 · Kompass im Reflexionsgespräch",

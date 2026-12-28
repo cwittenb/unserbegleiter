@@ -139,5 +139,5 @@ export const waechter = {
 ` },
   wortKlaerung: { signal: SIGNALE.gewaltWort, text: `[APP-KARTE für diesen Zug: Die Person hat selbst ein Wort aus der Nähe von Angriff, Bedrohung oder Gewalt benutzt. Kläre zuerst offen, was gemeint ist ("Magst du noch sagen, auf welche Art oder wodurch du dich angegriffen fühlst?") – bevor du inhaltlich vertiefst; nenne von dir aus keine Deutungsrichtungen. Nennst du doch welche, dann beide gleichgewichtig und unausgeschmückt – führe nicht eine Richtung aus, während die andere nackt bleibt, und markiere keine mit "eher".]
 ` },
-  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende },
+  phasen: { teilen: SIGNALE.teilen, abruf: SIGNALE.abruf, ende: SIGNALE.ende, auftrag: SIGNALE.auftrag, auftragsKontext: SIGNALE.auftragsKontext },
 };

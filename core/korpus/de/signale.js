@@ -91,6 +91,18 @@ export const URTEILSBITTE_MUSTER = /wer (von uns( beiden)? |hier |denn |jetzt )*
 export const VERSEHEN_MUSTER = /versehen|vertipp|verklickt|verschrieben|verrutscht|falsch (eingegeben|getippt|geklickt|gedrückt|formuliert)|\birrtum\b|nicht so gemeint|meinte (eigentlich|ich doch)|eigentlich wollte ich sagen|ich korrigier|korrektur:|\btypo\b|by (accident|mistake)|accidentally|misclick|mis-?typed|wrong (button|one|word)|i meant to say|what i meant was|scratch that|correction:/i;
 export const GEWALTWORT_MUSTER = /angriff|angegriffen|angreif|bedroh|gewalt(?!ig)|(?<![a-zäöüß])(schlägt|schlug|geschlagen|schubst|geschubst|gestoßen|würgt|gewürgt|tritt mich|getreten)\b|attack|threat|violen|\b(hits?|hit|shov(e|ed|es)|push(ed|es)?|chok(e|ed|es)|kick(ed|s)?) me\b/i;
 
+/* AP-1 · Auftragspflege als Modul der Qualitaetszeit (core/policies/phasen.js).
+   AUFTRAG_MUSTER liest die Worte der Person: Aufträge, Ziele, Vorhaben und das
+   Ruhenlassen. Grosszuegig mit Absicht wie bei PRV-7: Ein Fehltreffer kostet
+   das Modul (≈ 2,8 k Zeichen) fuer einige Zuege, ein verpasster Treffer die
+   Regeln, nach denen ein Auftrag geaendert und festgehalten wird.
+   AUFTRAGS_KONTEXT_MUSTER liest, was die App einspielt oder das Modell
+   markiert: eine aufzudeckende Prozessreflexion (Passung, Wirksamkeit), einen
+   Ziel-Kandidaten auf der Agenda, die Erhebung der Startwerte. DE ∪ EN.
+   Satzlisten: tests/unit/ap1-auftragspflege-modul.spec.js. */
+export const AUFTRAG_MUSTER = /\bauftr[aä]g|\bziel(e|en)?\b|\bvorhaben\b|ruhen lassen|ruhen zu lassen|auf eis legen|\bgoals?\b|\bassignments?\b|let (it|this|that) rest|put (it|this|that) on hold/i;
+export const AUFTRAGS_KONTEXT_MUSTER = /META-REFLECTION \((aufzudecken|to be revealed)|META-REFLECTION (jetzt bereit|now ready)|\[ZIEL-KANDIDAT|\[GOAL CANDIDATE|\[\[BASELINE\]\]|BASELINE-RESULT/;
+
 export const SIGNALE = {
   krise: KRISE_MUSTER,   // CR-4.1 · siehe oben
   krisenhilfe: /0800\s*111\s*0\s*111|Telefonseelsorge|Krisendienst|crisis line|helpline/i,
@@ -111,5 +123,6 @@ export const SIGNALE = {
   teilen: /\b(ihm|ihr|er|sie|bernd|anna)\b[^.!?]{0,40}\b(sagen|zeigen|schreiben|erzählen|mitteilen|wissen|lesen|liest|sieht|sehen|hört|hören|erfahren|wüsste)\b|wie ich (das|es|ihm|ihr)\b[^.!?]{0,25}(sage|sagen|formuliere|formulieren|anspreche|ansprechen)|\b(him|her|he|she)\b[^.!?]{0,40}\b(tell|show|say|write|know|read|reads|see|sees|hear|hears)\b|how (i|to) (say|put|phrase|word|bring up)|ansprechen|anzusprechen|angst[^.!?]{0,40}(reagiert|reaktion|reagieren)|bring (it|this|that) up|afraid[^.!?]{0,40}(react|reaction)|teilen|mitteil|zeig(e|en|t)?\b|zugänglich|(soll|sollte|könnte|kann|darf) (er|sie|bernd|anna)? ?(das |es )?(wissen|lesen|sehen|erfahren)|(ihm|ihr) (das |es )?(sagen|zeigen|schreiben|erzählen)|wünschte,? (er|sie)|gelesen werden|\bshare|\bshow (him|her|it|this)|(he|she) (should|could|can|may) (know|read|see)|tell (him|her)|wish (he|she) could/i,
   abruf: /letzte[nmrs]? (woche|mal|sitzung|gespräch|reflexion)|vor (ein paar|einigen|zwei|drei|kurzem) (tagen|wochen|monaten)?|damals|neulich|wir hatten (doch|mal)|(gespräch|sitzung) (über|vom|von)|was (hatte|habe) ich (da |damals )?(gesagt|geschrieben)|nachlesen|nachschauen|wortlaut|zeitleiste|last (week|time|session)|a few (days|weeks) ago|the other day|we (talked|spoke) about|what did i (say|write)|look (it )?up|timeline|word for word|verbatim/i,
   zeuge: ZEUGE_MUSTER, urteilsbitte: URTEILSBITTE_MUSTER, versehen: VERSEHEN_MUSTER, gewaltWort: GEWALTWORT_MUSTER,   // AR-1 · S4
+  auftrag: AUFTRAG_MUSTER, auftragsKontext: AUFTRAGS_KONTEXT_MUSTER,   // AP-1
   ende: /\[close session|\[close moment|\[checkpoint|punkt machen|danke (dir|euch)|das war (schön|gut|gut so)|thank you|that was (nice|lovely|good)|aufhören|schluss machen|schließen|für heute (reicht|genug|war)|reicht für heute|tschüss|ciao|bis bald|bis zum nächsten|ich geh(e)? jetzt|ich muss (los|weg)|danke für heute|\bstop (here|for today)|that'?s enough for today|wrap (it )?up|\bbye\b|see you|i have to go|i need to go|thanks for today|let'?s (stop|end|finish)/i,
 };
