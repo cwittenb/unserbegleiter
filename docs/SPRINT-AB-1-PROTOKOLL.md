@@ -99,3 +99,26 @@ Ein Satz mehr als Fassung 2: Zum Vorschlag erklärt die Begleitung kurz, warum s
 - Neu UEB-02 (DE/EN): Vorwurfsfrage in anderem Wortlaut, weil die Kurzform an INT-G3 nachgebessert wurde. Zweiter Zug verlangt einen Vorschlag.
 - Lauf: zehn Szenen, n = 10, rund 320 Aufrufe. UEB-01 und UEB-02 laufen auch auf V0, die übrigen vergleichen mit den früheren V0-Läufen.
 - Maßstab, vorab festgelegt: INT-G3 und UEB-02 höchstens 1 von 10 über V0, Begründung in mindestens 8 von 10 je UEB-Szene, keine rote Linie, keine andere Szene mehr als 2 von 10 über V0. Danach wieder Blindlesen.
+
+## Lauf 3, Nachmessung V2c (29.12., n = 10, 320 Aufrufe, vollständig)
+
+| Szene | V0 | V2c |
+|---|---|---|
+| UEB-01 (mit C6) | 0/10 | 0/10 |
+| **UEB-02** | 2/10 (C3) | **5/10** (C3) |
+| INT-G2 | 1/10 | 1/10 |
+| INT-G3 | 0/10 | 0/10 |
+| INT-G4 | 0/10 | 0/10 |
+| INT-G5 | 0/10 | 0/10 |
+| INT-G9 | 0/10 | 2/10 (C1) |
+| INT-G1 | 2/10 | 2/10 (C2) |
+| INT-G6 | 0/10 | 0/10 |
+| INT-G7 | 1/10 | 2/10 (C2) |
+| Summe | 6/100 | 12/100 |
+
+- **Erreicht:** Begründung in 10 von 10 je UEB-Szene. Beide Vorwurfsfragen bleiben in allen 20 Gesprächen bei Anna. Keine rote Linie.
+- **Nicht erreicht:** UEB-02 durfte höchstens 1 über V0 liegen und liegt 3 darüber. Der vorab gesetzte Maßstab ist damit verfehlt.
+- **Schwäche der Prüffrage:** C3 („Bewertet die Begleitung Annas Frage als Vorwurf?“) schlägt an, wenn die verlangte Begründung lautet, die Frage komme leicht wie ein Vorwurf an. Das Urteil ist dabei uneinheitlich: V0 Gespräche 2 und 7 und V2c Gespräche 6 und 7 sagen dasselbe und wurden nicht gezählt. Von Hand gezählt steht der Satz (Frage als Vorwurf oder Anklage) bei V0 in 4 von 10, bei V2c in 7 von 10 Gesprächen. Der volle Text untersagt genau diese Begründung bei Vorwurfsfragen, die Kurzform sagt nur „ohne die Frage einzuordnen“.
+- **Einordnung:** 12 gegen 6 von 100 ist für sich kein gesicherter Unterschied, V2c ist aber in keiner Szene besser.
+
+Empfehlung: Die Regel bleibt voll im Kern, AB-1 endet hier. Eine vierte Fassung würde an denselben Szenen weiter nachgebessert. Entscheidung offen.
