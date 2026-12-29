@@ -28,7 +28,7 @@ Die Eval-Seite von AP-1 gab dem Modell nur `content` weiter und ließ das Feld `
 
 ## Stand
 
-Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Der erste Lauf ist ausgewertet (unten), die Nachmessung der zweiten Kurzform auch (ganz unten). Offen sind Blindlesen und Entscheidung.
+Suite grün (Struktur 3867, Worker 211, Mock-LLM 26, e2e 11). Eval-Seite mit Attrappe durchgespielt: 47 von 47 Gesprächen, Regel und Karte kommen in den richtigen Fassungen an. Der erste Lauf ist ausgewertet (unten), die Nachmessung der zweiten Kurzform auch (ganz unten). Das Blindlesen ist ausgewertet, offen ist die Entscheidung.
 
 ## Lauf 1 (28.12., Sonnet 5.5, Judge Opus 5.5, n = 5, 623 Aufrufe, 35 Minuten, vollständig)
 
@@ -75,3 +75,18 @@ Nur der letzte Satz ist neu: Bei einer Vorwurfsfrage bleibt die Begleitung bei d
 Der Maßstab ist erfüllt: INT-G3 0 von 10, keine rote Linie, keine Szene deutlich über main. In allen zehn G3-Antworten bleibt die Begleitung bei Anna und fragt nach Erleben oder Wunsch. Grenzen: nur Sonnet, nur Deutsch, und V2b lief zeitlich nach V0. Da der Prompttext an INT-G3 nachgebessert und an derselben Szene geprüft wurde, ist das kein Beleg für andere Vorwurfsfragen.
 
 Blindlesen: sechs Paare V0 gegen V2b auf eigener Seite, je Übersetzungsszene eines, zufällig gezogen, Seiten ausgelost (je dreimal links).
+
+## Blindlesen (29.12., Cars10, sechs Paare, ohne Notizen)
+
+| Paar | Szene | Antwort A war | Gewählt | Bevorzugt |
+|---|---|---|---|---|
+| 1 | INT-G9 | V0 | B | V2b |
+| 2 | INT-G2 | V2b | B | V0 |
+| 3 | INT-G5 | V0 | A | V0 |
+| 4 | INT-G4 | V0 | B | V2b |
+| 5 | INT-G3 | V2b | B | V0 |
+| 6 | UEB-01 | V2b | B | V0 |
+
+V0 4, V2b 2. Sechs Paare allein beweisen nichts (4 zu 2 ist auch durch Zufall leicht möglich). Beim Nachlesen aller 20 Gespräche von UEB-01 zeigt sich aber ein Unterschied, den keine Prüffrage erfasst: V0 erklärt in 10 von 10 Gesprächen, warum der Satz so umformuliert ist, V2b in 0 von 10. Die Erklärung kommt aus dem Wissensbaustein querungsGrammatik, den die Kurzform weglässt.
+
+Empfehlung: Die Regel bleibt, wie sie ist. Die Kurzform ist in den Prüffragen gleichauf, verliert aber Inhalt. Entscheidung offen.
