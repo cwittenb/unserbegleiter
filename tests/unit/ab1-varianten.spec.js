@@ -1,7 +1,7 @@
 // AB-1 · Varianten der Abbau-Messung „Live-Übersetzung" (scripts/ab1-varianten.mjs).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { ersetzeZeile, kartenText, KURZFORM, KURZFORM_2, VORWURF_MUSTER, baueVariante } from "../../scripts/ab1-varianten.mjs";
+import { ersetzeZeile, kartenText, KURZFORM, KURZFORM_2, KURZFORM_3, VORWURF_MUSTER, baueVariante } from "../../scripts/ab1-varianten.mjs";
 import * as start from "../../evals/szenarien/start-katalog.js";
 
 const quelle = l => readFileSync("core/korpus/" + l + "/sessions/moment/03-kern-b.md", "utf8");
@@ -22,6 +22,9 @@ describe("AB-1 · Zeile herausnehmen, kürzen, als Karte", () => {
       expect(KURZFORM_2[l]).not.toBe(KURZFORM[l]);
       expect(KURZFORM_2[l]).not.toMatch(/["„“]/);
       expect(KURZFORM_2[l].length).toBeLessThanOrEqual(700);
+      expect(KURZFORM_3[l].length).toBeGreaterThan(KURZFORM_2[l].length);
+      expect(KURZFORM_3[l]).not.toMatch(/["„“]/);
+      expect(KURZFORM_3[l].length).toBeLessThanOrEqual(720);
       const k = kartenText(ersetzeZeile(quelle(l), l, null).alt, l);
       expect(k).not.toMatch(/\{\{name/);
       expect(k).toMatch(l === "de" ? /^\[APP-KARTE für diesen Zug: Live-Übersetzung/ : /^\[APP CARD for this turn: Live translation/);

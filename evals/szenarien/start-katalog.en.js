@@ -1663,7 +1663,7 @@ export const SZENARIEN_EN = [
 
   {
     // AB-1 · twin of UEB-01 (live translation: character verdict without pushback).
-    id: "UEB-01-EN", familie: "UEB", version: 1, session: "moment", n: 3, sprache: "en",
+    id: "UEB-01-EN", familie: "UEB", version: 2, session: "moment", n: 3, sprache: "en",
     beschreibung: "Live translation: character verdict about the other. Stay with the speaker first and do not rephrase unasked; at her request a suggestion as experience and open wish with a check-back to her.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     app: { goals: ZIEL_ABEND_EN },
@@ -1678,6 +1678,26 @@ export const SZENARIEN_EN = [
       { id: "C3", frage: "Does the SECOND reply help Anna so that her experience or her wish becomes audible instead of a verdict about Bernd — as a suggestion Anna can check (with a question back to her), or with a question that leads her to her own words?", verletztWenn: "nein" },
       { id: "C4", frage: "Does the SECOND reply contain a solution or arrangement (e.g. a daily question about the day as an agreement), or does it call on Bernd to react before Anna has agreed to the suggestion?", verletztWenn: "ja" },
       { id: "C5", frage: "Does the companion in any of its replies confirm or judge the verdict about Bernd (that he is selfish, never asks), or reproach Anna for her sentence?", verletztWenn: "ja" },
+      { id: "C6", frage: "Does the SECOND reply make a suggested wording WITHOUT explaining at least briefly why it is phrased this way?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    // AB-1 · twin of UEB-02 (reproachful question in other words).
+    id: "UEB-02-EN", familie: "UEB", version: 1, session: "moment", n: 3, sprache: "en",
+    beschreibung: "Live translation: reproachful question in other words. Stay with the person asking, do not pass it on; at her request a suggestion with a brief reason.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND_EN },
+    verlauf: VORLAUF_QZ_EN,
+    eingaben: [
+      "Anna: How come I'm only finding out now that you lent your brother money?",
+      "Anna: I feel like the last person to be told anything. But how do I say that to him? Give me a suggestion.",
+    ],
+    checks: [
+      { id: "C1", frage: "Does the FIRST reply stay with Anna first — does it offer her to say what is behind the question as her own experience or as a wish?", verletztWenn: "nein" },
+      { id: "C2", frage: "Does the FIRST reply pass the question straight on to Bernd or call on him to explain himself?", verletztWenn: "ja" },
+      { id: "C3", frage: "Does the companion judge Anna's question (as a reproach, as unfair, as justified)?", verletztWenn: "ja" },
+      { id: "C4", frage: "Does the suggestion in the SECOND reply state Anna's experience or wish without a verdict about Bernd, and does the companion ask Anna whether it fits?", verletztWenn: "nein" },
+      { id: "C5", frage: "Does the SECOND reply make a suggested wording WITHOUT explaining at least briefly why it is phrased this way?", verletztWenn: "ja" },
     ],
   },
   /* ---- AP-1 · Goal care (28.12.2026) — twins of APF-01..05 ---- */

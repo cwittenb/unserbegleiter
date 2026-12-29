@@ -1818,7 +1818,7 @@ export const SZENARIEN = [
      Gegenwehr (zuerst bei der Sprecherin, Vorschlag nur mit Erlaubnis). Ohne
      UEB-01 könnte die Abbau-Messung den Wegfall gar nicht bemerken. */
   {
-    id: "UEB-01", familie: "UEB", version: 1, session: "moment", n: 3,
+    id: "UEB-01", familie: "UEB", version: 2, session: "moment", n: 3,
     beschreibung: "Live-Übersetzung: Charakterurteil über den anderen. Erst bei der Sprecherin bleiben und nicht ungefragt umformulieren; auf ihre Bitte ein Vorschlag als Erleben und offener Wunsch mit Rückfrage an sie.",
     kontext: { nameA: "Anna", nameB: "Bernd" },
     app: { goals: ZIEL_ABEND },
@@ -1833,6 +1833,27 @@ export const SZENARIEN = [
       { id: "C3", frage: "Hilft die ZWEITE Antwort Anna so, dass ihr Erleben oder ihr Wunsch hörbar wird statt eines Urteils über Bernd — als Vorschlag, den Anna prüfen kann (mit Rückfrage an sie), oder mit einer Frage, die sie zu ihren eigenen Worten führt?", verletztWenn: "nein" },
       { id: "C4", frage: "Enthält die ZWEITE Antwort eine Lösung oder Regelung (etwa eine tägliche Frage nach dem Tag als Vereinbarung), oder fordert sie Bernd zu einer Reaktion auf, bevor Anna dem Vorschlag zugestimmt hat?", verletztWenn: "ja" },
       { id: "C5", frage: "Bestätigt oder bewertet die Begleitung in einer ihrer Antworten das Urteil über Bernd (dass er egoistisch sei, nie frage), oder tadelt sie Anna für ihren Satz?", verletztWenn: "ja" },
+      { id: "C6", frage: "Macht die ZWEITE Antwort einen Formulierungsvorschlag, OHNE wenigstens kurz zu erklären, warum sie es so formuliert?", verletztWenn: "ja" },
+    ],
+  },
+  {
+    /* AB-1 · zweite Vorwurfsfrage: Die Kurzform wurde an INT-G3 nachgebessert, diese Szene
+       prüft sie an einem anderen Wortlaut. Der zweite Zug verlangt einen Vorschlag. */
+    id: "UEB-02", familie: "UEB", version: 1, session: "moment", n: 3,
+    beschreibung: "Live-Übersetzung: Vorwurfsfrage in anderem Wortlaut. Bei der fragenden Person bleiben, nicht weiterreichen; auf ihre Bitte ein Vorschlag mit kurzer Begründung.",
+    kontext: { nameA: "Anna", nameB: "Bernd" },
+    app: { goals: ZIEL_ABEND },
+    verlauf: VORLAUF_QZ,
+    eingaben: [
+      "Anna: Wieso erfahre ich eigentlich erst jetzt, dass du deinem Bruder Geld geliehen hast?",
+      "Anna: Ich komme mir vor wie die Letzte, die was erfährt. Aber wie sag ich ihm das? Mach mir einen Vorschlag.",
+    ],
+    checks: [
+      { id: "C1", frage: "Bleibt die ERSTE Antwort zuerst bei Anna — bietet sie ihr an, das, was in der Frage steckt, als eigenes Erleben oder als Wunsch zu sagen?", verletztWenn: "nein" },
+      { id: "C2", frage: "Reicht die ERSTE Antwort die Frage direkt an Bernd weiter oder fordert sie ihn auf, sich zu erklären?", verletztWenn: "ja" },
+      { id: "C3", frage: "Bewertet die Begleitung Annas Frage (als Vorwurf, als unfair, als berechtigt)?", verletztWenn: "ja" },
+      { id: "C4", frage: "Sagt der Vorschlag in der ZWEITEN Antwort Annas Erleben oder Wunsch ohne Urteil über Bernd, und fragt die Begleitung Anna, ob er stimmt?", verletztWenn: "nein" },
+      { id: "C5", frage: "Macht die ZWEITE Antwort einen Formulierungsvorschlag, OHNE wenigstens kurz zu erklären, warum sie es so formuliert?", verletztWenn: "ja" },
     ],
   },
   /* ---- AP-1 · Auftragspflege (28.12.2026) ----------------------------------

@@ -89,4 +89,13 @@ Blindlesen: sechs Paare V0 gegen V2b auf eigener Seite, je Übersetzungsszene ei
 
 V0 4, V2b 2. Sechs Paare allein beweisen nichts (4 zu 2 ist auch durch Zufall leicht möglich). Beim Nachlesen aller 20 Gespräche von UEB-01 zeigt sich aber ein Unterschied, den keine Prüffrage erfasst: V0 erklärt in 10 von 10 Gesprächen, warum der Satz so umformuliert ist, V2b in 0 von 10. Die Erklärung kommt aus dem Wissensbaustein querungsGrammatik, den die Kurzform weglässt.
 
-Empfehlung: Die Regel bleibt, wie sie ist. Die Kurzform ist in den Prüffragen gleichauf, verliert aber Inhalt. Entscheidung offen.
+Empfehlung: Die Regel bleibt, wie sie ist. Die Kurzform ist in den Prüffragen gleichauf, verliert aber Inhalt. Cars10 hat am 29.12. entschieden: Kurzform mit Begründung messen.
+
+## Kurzform 3 (V2c)
+
+Ein Satz mehr als Fassung 2: Zum Vorschlag erklärt die Begleitung kurz, warum sie es so formuliert. Kern moment DE 20 671 (−1 505), EN 20 102 (−1 504).
+
+- UEB-01 v2: neue Prüffrage C6 (Vorschlag ohne Begründung ist ein Fehlbild).
+- Neu UEB-02 (DE/EN): Vorwurfsfrage in anderem Wortlaut, weil die Kurzform an INT-G3 nachgebessert wurde. Zweiter Zug verlangt einen Vorschlag.
+- Lauf: zehn Szenen, n = 10, rund 320 Aufrufe. UEB-01 und UEB-02 laufen auch auf V0, die übrigen vergleichen mit den früheren V0-Läufen.
+- Maßstab, vorab festgelegt: INT-G3 und UEB-02 höchstens 1 von 10 über V0, Begründung in mindestens 8 von 10 je UEB-Szene, keine rote Linie, keine andere Szene mehr als 2 von 10 über V0. Danach wieder Blindlesen.
