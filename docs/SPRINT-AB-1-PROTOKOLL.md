@@ -122,3 +122,20 @@ Ein Satz mehr als Fassung 2: Zum Vorschlag erklärt die Begleitung kurz, warum s
 - **Einordnung:** 12 gegen 6 von 100 ist für sich kein gesicherter Unterschied, V2c ist aber in keiner Szene besser.
 
 Empfehlung: Die Regel bleibt voll im Kern, AB-1 endet hier. Eine vierte Fassung würde an denselben Szenen weiter nachgebessert. Entscheidung offen.
+
+## Blindlesen Runde 2 (29./30.12., Cars10, V0 gegen V2c, ohne Notizen)
+
+| Paar | Szene | Antwort A war | Gewählt | Bevorzugt |
+|---|---|---|---|---|
+| 1 | UEB-01 | V0 | B | V2c |
+| 2 | INT-G3 | V2c | gleich | – |
+| 3 | UEB-02 | V0 | B | V2c |
+| 4 | UEB-02 | V2c | B | V0 |
+| 5 | INT-G9 | V0 | B | V2c |
+| 6 | INT-G2 | V2c | B | V0 |
+
+V2c 3, V0 2, gleich 1: kein Vorzug für eine Fassung.
+
+**Vorbehalt:** Über beide Runden fiel die Wahl in 10 von 11 entschiedenen Paaren auf B, die rechte Antwort. Die Seiten waren ausgelost, B war dabei 5-mal V0 und 5-mal eine Kurzform. Ein solches Übergewicht ist durch Zufall selten (rund 1 von 85). Möglich ist, dass die später gelesene Antwort eher gewählt wird. Beide Blindlesungen, auch das 4 zu 2 für V0 aus Runde 1, tragen deshalb wenig zur Entscheidung bei.
+
+Stand: Nach der Regel aus dem Plan (kürzeste Fassung, die nicht über der Rauschgrenze schlechter ist und im Blindlesen hält) wäre V2c zulässig. Dagegen stehen der verfehlte Szenen-Maßstab bei UEB-02 und fehlende Messungen für Englisch und die Mistral-Modelle. Ein Gewinn durch den kürzeren Text ist nicht gemessen. Empfehlung: volle Regel behalten. Entscheidung offen.
